@@ -1137,3 +1137,7 @@ header.top .wrap{padding-left:16px;padding-right:16px}
 
 /* v63: short answer line above the calculator card */
 .quick-answer{margin:10px 0 14px;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;font-size:14.5px;color:var(--ink);line-height:1.5}
+
+/* v65: keep side spacing on legal, 404 and policy pages on phones */
+.legal-wrap{padding-left:16px;padding-right:16px}
+@media (max-width:640px){ .legal-wrap{padding-left:14px;padding-right:14px} }
