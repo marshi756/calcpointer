@@ -1124,3 +1124,16 @@ header.top .logo i svg{display:block}
 .wrap{padding-left:16px;padding-right:16px}
 header.top .wrap{padding-left:16px;padding-right:16px}
 @media (max-width:640px){ .wrap{padding-left:14px;padding-right:14px} }
+
+/* v62: Related calculators styled like the colourful More calculators box */
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.rel-grid a.rl{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.rel-grid a.rl:hover{border-color:var(--blue);background:var(--field)}
+.rel-grid a.rl i{font-style:normal;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:0 0 auto;background:#E0F2FE}
+.rel-grid a.rl:nth-child(4n+2) i{background:#DCFCE7}
+.rel-grid a.rl:nth-child(4n+3) i{background:#FEF3C7}
+.rel-grid a.rl:nth-child(4n+4) i{background:#EDE9FE}
+@media (max-width:640px){.rel-grid{grid-template-columns:1fr}}
+
+/* v63: short answer line above the calculator card */
+.quick-answer{margin:10px 0 14px;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;font-size:14.5px;color:var(--ink);line-height:1.5}

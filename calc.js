@@ -440,7 +440,7 @@ def('currency',{ f:[
   if(isNaN(v.amt)||!RATES[v.from]||!RATES[v.to]) return NEED;
   var r=RATES[v.to]/RATES[v.from], rows=[['Converted amount',X.M(v.amt*r,null,v.to),1],['Exchange rate','1 '+v.from+' = '+X.N(r,r<1?5:4)+' '+v.to],['Inverse rate','1 '+v.to+' = '+X.N(1/r,1/r<1?5:4)+' '+v.from]];
   [10,100,1000,10000].forEach(function(a){ rows.push([X.N(a,0)+' '+v.from,X.M(a*r,null,v.to)]); });
-  rows.push(['Rates',RMETA.live?X.T('Rates from open.er-api.com, updated {t}',{t:RMETA.upd}):'Built-in approximate rates (live service not reachable)']);
+  rows.push(['Rates',RMETA.live?X.T('Rate as of {t} (open.er-api.com)',{t:RMETA.upd}):'Built-in approximate rates (live service not reachable)']);
   return rows; }});
 
 def('gst',{ f:[
@@ -663,7 +663,8 @@ def('gold',{ f:[
   if(!(p>0)) return {err:'The live '+(silver?'silver':'gold')+' price is not available right now. Please try again in a few minutes.'};
   var fraction=silver?(parseFloat(v.k)/1000):(parseFloat(v.k)/24);
   var pure=grams*fraction, total=pure*p, M=function(n){ return X.M(n,null,v.c); };
-  var source=(silver?'Silver price from gold-api.com (indicative)':'Gold price from gold-api.com (indicative)');
+  var stamp=METALS&&METALS.t?(' · as of '+new Date(METALS.t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})):'';
+  var source=(silver?'Silver price from gold-api.com (indicative)':'Gold price from gold-api.com (indicative)')+stamp;
   if(silver){
     return [['Value of your silver',M(total),1],['Pure price per gram',M(p)],['Price per tola',M(p*11.6638038)],['Price per troy ounce',M(p*31.1034768)],
       ['Pure silver in your piece',X.N(pure,2)+' g'],['Price used',source]];
