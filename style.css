@@ -1141,3 +1141,18 @@ header.top .wrap{padding-left:16px;padding-right:16px}
 /* v65: keep side spacing on legal, 404 and policy pages on phones */
 .legal-wrap{padding-left:16px;padding-right:16px}
 @media (max-width:640px){ .legal-wrap{padding-left:14px;padding-right:14px} }
+
+/* v67: bigger icons and clearer, bolder text for phone reading */
+.rel-grid a.rl i,.side .rl i{width:44px;height:44px;font-size:22px;border-radius:12px}
+.rel-grid a.rl{font-size:15.5px;font-weight:800;padding:12px 14px;gap:12px}
+.side .rl{font-size:15.5px;font-weight:800}
+.quick-answer{font-size:15.5px;font-weight:600}
+.quick-answer b{font-weight:900}
+.f label:not(.ck){font-size:14.5px;font-weight:800}
+article h2{font-weight:800}
+article p,article li{font-size:16px;line-height:1.6}
+.result .small-note,.result .note{font-size:13px}
+@media (max-width:640px){
+  .rel-grid a.rl i,.side .rl i{width:48px;height:48px;font-size:24px}
+  article h3,article h4{font-weight:800}
+}
