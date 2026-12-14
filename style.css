@@ -1168,3 +1168,14 @@ article p,article li{font-size:16px;line-height:1.6}
 /* v69: small labels under the hero icons */
 .hero-art span{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .hero-art span::after{content:attr(data-l);display:block;margin-top:4px;font-size:10.5px;font-weight:800;color:#dbeafe;letter-spacing:.02em;white-space:nowrap}
+
+/* v70: keep the extra homepage sections in one card, aligned with the About card */
+.extras-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0}
+.extras-card section{margin:0 0 16px}
+.extras-card h2{font-weight:800}
+.extras-card p,.extras-card li{font-size:15.5px;line-height:1.6}
+.extras-card .steps{padding-left:20px}
+
+/* v71: clear dropdown arrow inside the homepage country selector */
+body.home .country-select{-webkit-appearance:none;appearance:none;background-color:#fff;background-repeat:no-repeat !important;background-position:right 14px center !important;background-size:20px 20px !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230F766E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;border:1.5px solid #0F766E;cursor:pointer}
+body.home .country-select:focus{outline:none;box-shadow:0 0 0 3px rgba(15,118,110,.2)}
