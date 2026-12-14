@@ -1156,3 +1156,15 @@ article p,article li{font-size:16px;line-height:1.6}
   .rel-grid a.rl i,.side .rl i{width:48px;height:48px;font-size:24px}
   article h3,article h4{font-weight:800}
 }
+
+/* v68: homepage how-it-works, trust and FAQ blocks */
+.home-extras{margin:18px 0}
+.home-extras h2{font-weight:800}
+.home-extras .steps{padding-left:20px;line-height:1.7;font-size:15.5px}
+.home-extras details{border-bottom:1px solid var(--line);padding:10px 0}
+.home-extras summary{cursor:pointer;font-size:15px}
+.home-extras p{font-size:15.5px;line-height:1.6}
+
+/* v69: small labels under the hero icons */
+.hero-art span{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-art span::after{content:attr(data-l);display:block;margin-top:4px;font-size:10.5px;font-weight:800;color:#dbeafe;letter-spacing:.02em;white-space:nowrap}
