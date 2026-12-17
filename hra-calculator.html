@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HRA Exemption Calculator India (Section 10(13A)) | CalcPointer</title><meta name="description" content="Calculate tax-free House Rent Allowance under Section 10(13A) for metro and non-metro cities, with a worked example."><meta property="og:type" content="website"><meta property="og:title" content="Terms of Use and Disclaimer | CalcPointer"><meta property="og:description" content="Terms of use and disclaimer for CalcPointer calculators."><meta property="og:url" content="https://calcpointer.com/terms.html"><meta name="theme-color" content="#0B1B3A"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=53"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="google-adsense-account" content="ca-pub-9098954460540267">
+<meta property="og:image" content="https://calcpointer.com/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><link rel="canonical" href="https://calcpointer.com/hra-calculator.html">
+</head><body class="c-daily"><header class="top"><div class="wrap"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/><path d="M10 20v-5h4v5"/></svg></i>CalcPointer</a><nav class="hnav" id="main-nav" aria-label="Main"><a href="/#money">Money</a><a href="/#shop">Tax &amp; Pay</a><a href="/#gulf">Gulf &amp; India</a><a href="/#health">Health</a><a href="/#math">Student</a><span class="lang lang-m"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span></nav><span class="lang lang-d"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span><button class="iconbtn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button><span id="cur-slot"></span><button class="iconbtn" id="cp-theme" type="button" aria-label="Dark mode">◐</button></div></header><div class="wrap"><main id="main">
+<section class="legal-wrap">
+<h1>HRA Exemption Calculator India (Section 10(13A))</h1>
+<p class="quick-answer"><b>Quick answer:</b> Enter your yearly basic salary plus DA, the HRA you receive, the rent you pay and your city type. The calculator shows how much HRA is tax-free and how much is taxable.</p>
+<div class="calc-card" style="padding:20px;border-radius:12px;border:1px solid rgba(128,128,128,0.2);margin-top:16px;">
+<label>Annual basic salary + DA (₹)<input type="number" id="hra-basic" value="600000" min="0" style="width:100%;padding:10px;margin:8px 0 14px;"></label>
+<label>Annual HRA received from employer (₹)<input type="number" id="hra-rec" value="240000" min="0" style="width:100%;padding:10px;margin:8px 0 14px;"></label>
+<label>Total annual rent paid (₹)<input type="number" id="hra-rent" value="180000" min="0" style="width:100%;padding:10px;margin:8px 0 14px;"></label>
+<label>City type<select id="hra-city" style="width:100%;padding:10px;margin:8px 0 14px;"><option value="0.50" selected>Metro: Delhi, Mumbai, Kolkata or Chennai (50%)</option><option value="0.40">Non-metro: all other cities (40%)</option></select></label>
+<button type="button" onclick="calcHRA()" style="padding:12px 20px;background:#0B1B3A;color:#fff;border:none;border-radius:8px;cursor:pointer;width:100%;font-weight:800;">Calculate HRA exemption</button>
+<div id="hra-result" style="margin-top:18px;padding:16px;background:rgba(11,27,58,0.06);border-radius:8px;font-size:1.05rem;"></div>
+</div>
+
+<section class="content-block">
+<h2>How HRA exemption is calculated</h2>
+<p>Under Section 10(13A) of the Income Tax Act, the tax-free part of your House Rent Allowance is the <b>lowest</b> of three amounts:</p>
+<ol>
+<li>The HRA you actually receive from your employer in the year.</li>
+<li>50% of your basic salary plus DA for metro cities, or 40% for non-metro cities.</li>
+<li>Actual rent paid minus 10% of your basic salary plus DA.</li>
+</ol>
+<p>Whatever HRA is left after this exempt amount is added to your taxable salary.</p>
+<h3>Worked example</h3>
+<p>Basic plus DA is ₹6,00,000 a year. HRA received is ₹2,40,000. Rent paid is ₹1,80,000. The city is non-metro.</p>
+<ul>
+<li>HRA received: ₹2,40,000</li>
+<li>40% of basic plus DA: ₹2,40,000</li>
+<li>Rent minus 10% of basic: ₹1,80,000 − ₹60,000 = ₹1,20,000</li>
+<li><b>Exempt HRA (lowest of the three):</b> ₹1,20,000</li>
+<li><b>Taxable HRA:</b> ₹2,40,000 − ₹1,20,000 = ₹1,20,000</li>
+</ul>
+</section>
+
+<section class="content-block">
+<h2>Important points</h2>
+<ul>
+<li>Only metro cities under the rule are Delhi, Mumbai, Kolkata and Chennai. Other cities, including Bengaluru and Hyderabad, use 40%.</li>
+<li>HRA exemption applies only under the Old Tax Regime. Under the New Tax Regime, HRA is generally not exempt.</li>
+<li>If you live in your own house or do not pay rent, the rent-based limit is zero, so the exemption is nil.</li>
+<li>Rent receipts and your landlord's PAN may be needed if the annual rent is above ₹1,00,000.</li>
+</ul>
+</section>
+
+<section class="content-block">
+<h2>Frequently asked questions</h2>
+<details><summary><b>Is basic salary only used for HRA?</b></summary><p>The rule uses basic salary plus DA, and any commission that is fixed as a percentage of salary. Other allowances are not included.</p></details>
+<details><summary><b>Can I claim HRA if my parents own the house?</b></summary><p>Yes, if you pay rent to your parents, you can claim exemption. Keep a rent agreement and proof of payment, and check the rules with your tax adviser.</p></details>
+<details><summary><b>Is this calculator an official tax filing tool?</b></summary><p>No. It is an estimate for general information. Use your employer's payroll, Form 16 and a qualified tax professional for filing.</p></details>
+</section>
+
+<section class="content-block related-tools">
+<h2>Related calculators</h2>
+<div class="rel-grid">
+<a class="rl" href="/gratuity-calculator.html"><i>🇮🇳</i>Gratuity Calculator India</a>
+<a class="rl" href="/gst-vat-calculator.html"><i>🧾</i>GST Calculator</a>
+<a class="rl" href="/sip-calculator.html"><i>🌱</i>SIP Calculator</a>
+<a class="rl" href="/fd-rd-calculator.html"><i>🏛️</i>FD and RD Calculator</a>
+</div>
+</section>
+</main></div><footer><div class="wrap"><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a></nav><div>&copy; 2026 CalcPointer. Results are estimates for general information only and are not financial, tax, legal or medical advice.</div></div></footer><script src="/calc.js?v=53" defer></script><script src="slider-sync.js?v=53" defer></script>
+<script src="/menu.js?v=73" defer></script><script>
+function calcHRA(){
+  var basic=parseFloat(document.getElementById('hra-basic').value)||0;
+  var rec=parseFloat(document.getElementById('hra-rec').value)||0;
+  var rent=parseFloat(document.getElementById('hra-rent').value)||0;
+  var rate=parseFloat(document.getElementById('hra-city').value)||0.40;
+  var c1=rec, c2=basic*rate, c3=Math.max(0, rent-0.10*basic);
+  var exempt=Math.max(0,Math.min(c1,c2,c3));
+  var taxable=Math.max(0, rec-exempt);
+  var f=function(n){return '₹'+Math.round(n).toLocaleString('en-IN');};
+  document.getElementById('hra-result').innerHTML='<div><b>Tax-free (exempt) HRA:</b> '+f(exempt)+'</div><div><b>Taxable HRA:</b> '+f(taxable)+'</div><div style="font-size:.85rem;margin-top:8px;opacity:.8">Estimate only. Check with your tax adviser.</div>';
+}
+calcHRA();
+</script></body></html>
