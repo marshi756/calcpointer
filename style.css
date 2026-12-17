@@ -1192,3 +1192,25 @@ header.top .wrap{position:relative}
   .hnav.open{display:flex}
   .hnav a{font-size:16px;padding:6px 0}
 }
+
+/* v75: no lonely last card in homepage category rows (odd counts span the full row) */
+body.home .cat-sec .grid > *:last-child:nth-child(odd){grid-column:1 / -1}
+
+/* v76: header fix. Phone: ☰ opens the links and the language switch. Desktop: links and language in one line. */
+header.top .menu-btn{display:none}
+header.top .lang-m{display:none}
+header.top .lang-d{display:flex}
+@media (max-width:759px){
+  header.top .wrap{position:relative}
+  header.top .menu-btn{display:inline-flex !important}
+  header.top .lang-d{display:none !important}
+  header.top .hnav{display:none !important}
+  header.top .hnav.open{display:flex !important;position:absolute !important;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:12px;padding:16px;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.14);z-index:999}
+  header.top .hnav a{font-size:16px;padding:6px 0}
+  header.top .hnav .lang-m{display:flex !important;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid var(--line);order:9}
+}
+@media (min-width:760px){
+  header.top .menu-btn{display:none !important}
+  header.top .lang-m{display:none !important}
+  header.top .hnav{display:flex !important}
+}
