@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UK Stamp Duty Calculator (SDLT) England and NI | CalcPointer</title><meta name="description" content="Estimate UK Stamp Duty Land Tax (SDLT) for England and Northern Ireland using standard residential rates, with a worked example."><meta property="og:type" content="website"><meta property="og:title" content="Terms of Use and Disclaimer | CalcPointer"><meta property="og:description" content="Terms of use and disclaimer for CalcPointer calculators."><meta property="og:url" content="https://calcpointer.com/terms.html"><meta name="theme-color" content="#0B1B3A"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=76"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="google-adsense-account" content="ca-pub-9098954460540267">
+<meta property="og:image" content="https://calcpointer.com/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><link rel="canonical" href="https://calcpointer.com/uk-stamp-duty-calculator.html">
+</head><body class="c-daily"><header class="top"><div class="wrap"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/><path d="M10 20v-5h4v5"/></svg></i>CalcPointer</a><nav class="hnav" id="main-nav" aria-label="Main"><a href="/#money">Money</a><a href="/#shop">Tax &amp; Pay</a><a href="/#gulf">Gulf &amp; India</a><a href="/#health">Health</a><a href="/#math">Student</a><span class="lang lang-m"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span></nav><span class="lang lang-d"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span><button class="iconbtn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button><span id="cur-slot"></span><button class="iconbtn" id="cp-theme" type="button" aria-label="Dark mode">◐</button></div></header><div class="wrap"><main id="main" class="gpa-page">
+<h1>UK Stamp Duty Calculator (England and Northern Ireland)</h1>
+<p class="lede">Estimate Stamp Duty Land Tax (SDLT) on a home purchase, using the standard residential rates for a buyer buying their only home.</p>
+<p class="quick-answer"><b>Quick answer:</b> Enter the property price. The calculator applies each band's rate only to the part of the price inside that band, then adds the results.</p>
+
+<div class="panel">
+<label>Property price (£)<input type="number" id="sd-price" value="300000" min="0" step="1000" style="width:100%;padding:10px;margin:8px 0 14px;"></label>
+<button type="button" class="primary" onclick="calcSDLT()">Calculate stamp duty</button>
+<div id="sd-result" style="margin-top:16px;"></div>
+</div>
+
+<div class="note">This shows the standard rates for a main home. It does not include the higher rates for additional homes, the non-UK resident surcharge, first-time buyer relief, or the Scottish (LBTT) and Welsh (LTT) taxes. Confirm the figure with your solicitor or conveyancer.</div>
+
+<h2>The standard residential rates</h2>
+<p>For residential property in England and Northern Ireland bought from 1 April 2025, the standard SDLT rates for a buyer whose purchase is their only home are: 0% on the first £125,000, 2% from £125,001 to £250,000, 5% from £250,001 to £925,000, 10% from £925,001 to £1.5 million, and 12% above £1.5 million.</p>
+
+<h2>How the calculation works</h2>
+<p>SDLT is charged in slices, not on the full price. Each band rate applies only to the amount inside that band. Add the tax from each slice to get the total.</p>
+<p>Total SDLT = sum of (rate × the part of the price inside each band).</p>
+
+<h2>Worked example</h2>
+<p>A home costs £300,000.</p>
+<ul>
+<li>First £125,000 at 0%: £0</li>
+<li>£125,001 to £250,000 (£125,000) at 2%: £2,500</li>
+<li>£250,001 to £300,000 (£50,000) at 5%: £2,500</li>
+<li><b>Total SDLT:</b> £5,000</li>
+</ul>
+<p>The tax is £5,000, which is about 1.67% of the price. The effective rate is lower than the top band rate because the lower slices carry lower rates.</p>
+
+<h2>Things that change the amount</h2>
+<ul>
+<li><b>Additional homes:</b> If you already own another home, higher rates apply to the whole price, so the bill is much bigger.</li>
+<li><b>Non-UK residents:</b> An extra 2% surcharge can apply.</li>
+<li><b>First-time buyers:</b> Relief may reduce or remove the tax for qualifying purchases. Check the current limits on GOV.UK.</li>
+<li><b>Scotland and Wales:</b> These nations have their own taxes with different bands.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<details><summary><b>Who pays stamp duty?</b></summary><p>In England and Northern Ireland, SDLT is paid by the buyer. It is normally settled through the solicitor or conveyancer before completion.</p></details>
+<details><summary><b>Is stamp duty charged on the whole price?</b></summary><p>No. It is charged in bands. Only the part of the price inside each band is taxed at that band's rate.</p></details>
+<details><summary><b>Do I pay stamp duty on a cheap home?</b></summary><p>Under the standard rates, no tax is due on the first £125,000. Check the current thresholds on GOV.UK because relief rules can change.</p></details>
+<details><summary><b>Is this calculator an official tool?</b></summary><p>No. It is an estimate based on the standard rates. The official figures and rules are on GOV.UK.</p></details>
+
+<section class="content-block related-tools">
+<h2>Related calculators</h2>
+<div class="rel-grid">
+<a class="rl" href="/home-affordability-calculator.html"><i>🏡</i>Home Affordability Calculator</a>
+<a class="rl" href="/mortgage-calculator.html"><i>🏠</i>Mortgage Calculator</a>
+<a class="rl" href="/loan-calculator.html"><i>🏦</i>Loan Calculator</a>
+<a class="rl" href="/gpa-calculator.html"><i>🎓</i>GPA Calculator</a>
+</div>
+</section>
+</main>
+
+</div><footer><div class="wrap"><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a></nav><div>&copy; 2026 CalcPointer. Results are estimates for general information only and are not financial, tax, legal or medical advice.</div></div></footer><script src="/calc.js?v=53" defer></script><script src="slider-sync.js?v=53" defer></script>
+<script src="/menu.js?v=76" defer></script><script>
+(function () {
+  var rows = document.getElementById('rows');
+  var add = document.getElementById('add');
+  var sample = document.getElementById('sample');
+  var error = document.getElementById('error');
+  var gpa = document.getElementById('gpa');
+  var credits = document.getElementById('credits');
+  var points = document.getElementById('points');
+  var scale = {'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'F':0.0};
+  function addRow(name, grade, cr) {
+    var tr = document.createElement('tr');
+    var tdName = document.createElement('td');
+    var inName = document.createElement('input'); inName.type='text'; inName.placeholder='Course name'; inName.value=name||''; inName.setAttribute('aria-label','Course name');
+    tdName.appendChild(inName);
+    var tdGrade = document.createElement('td');
+    var sel = document.createElement('select'); sel.setAttribute('aria-label','Grade');
+    Object.keys(scale).forEach(function (g) { var o=document.createElement('option'); o.value=g; o.textContent=g; sel.appendChild(o); });
+    sel.value = grade || 'A'; tdGrade.appendChild(sel);
+    var tdCr = document.createElement('td');
+    var inCr = document.createElement('input'); inCr.type='number'; inCr.min='0'; inCr.step='any'; inCr.value = cr===undefined?'3':cr; inCr.setAttribute('aria-label','Credit hours');
+    tdCr.appendChild(inCr);
+    var tdRemove = document.createElement('td');
+    var remove = document.createElement('button'); remove.type='button'; remove.className='remove'; remove.textContent='x'; remove.setAttribute('aria-label','Remove this course');
+    remove.addEventListener('click', function () { tr.parentNode.removeChild(tr); calculate(); });
+    tdRemove.appendChild(remove);
+    tr.appendChild(tdName); tr.appendChild(tdGrade); tr.appendChild(tdCr); tr.appendChild(tdRemove);
+    rows.appendChild(tr);
+    [inName, sel, inCr].forEach(function (el) { el.addEventListener('input', calculate); el.addEventListener('change', calculate); });
+  }
+  function calculate() {
+    error.textContent = '';
+    var trs = rows.querySelectorAll('tr'); var totalPoints=0, totalCredits=0, problem='';
+    Array.prototype.forEach.call(trs, function (tr) {
+      var sel = tr.querySelector('select'); var inCr = tr.querySelector('input[type="number"]');
+      var cr = parseFloat(inCr.value); if (isNaN(cr)) return;
+      if (cr < 0) problem = 'Credit hours cannot be negative.';
+      totalCredits += cr; totalPoints += scale[sel.value] * cr;
+    });
+    if (problem) { error.textContent = problem; return; }
+    if (trs.length === 0 || totalCredits === 0) { gpa.textContent='Add your courses'; credits.textContent=''; points.textContent=''; return; }
+    var result = totalPoints / totalCredits;
+    gpa.textContent = 'GPA: ' + result.toFixed(2);
+    credits.textContent = 'Total credit hours: ' + totalCredits.toFixed(1) + '.';
+    points.textContent = 'Total quality points: ' + totalPoints.toFixed(2) + '.';
+  }
+  add.addEventListener('click', function () { addRow('', 'A', '3'); calculate(); });
+  sample.addEventListener('click', function () { rows.innerHTML=''; addRow('Mathematics','A','4'); addRow('English','B','3'); addRow('Chemistry','B+','4'); addRow('History','C','3'); calculate(); });
+  sample.click();
+})();
+</script>
+<script>
+function calcSDLT(){
+  var p=parseFloat(document.getElementById('sd-price').value)||0;
+  var bands=[[125000,0],[250000,0.02],[925000,0.05],[1500000,0.10],[Infinity,0.12]];
+  var tax=0,prev=0;
+  for(var i=0;i<bands.length;i++){
+    var top=bands[i][0],rate=bands[i][1];
+    if(p>prev){ tax+=(Math.min(p,top)-prev)*rate; }
+    prev=top;
+  }
+  tax=Math.round(tax);
+  var eff=p>0?(tax/p*100).toFixed(2):'0.00';
+  document.getElementById('sd-result').innerHTML='<div><b>Stamp duty (SDLT):</b> £'+tax.toLocaleString('en-GB')+'</div><div style="margin-top:6px;opacity:.85">Effective rate: '+eff+'% of the price.</div>';
+}
+calcSDLT();
+</script>
+</body></html>

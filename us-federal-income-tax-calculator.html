@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>US Federal Income Tax Estimator 2026 (Single, Married, Head of Household) | CalcPointer</title><meta name="description" content="Estimate US federal income tax for 2026 for single, married filing jointly and head of household filers, with standard deductions, brackets and worked examples."><meta property="og:type" content="website"><meta property="og:title" content="Terms of Use and Disclaimer | CalcPointer"><meta property="og:description" content="Terms of use and disclaimer for CalcPointer calculators."><meta property="og:url" content="https://calcpointer.com/terms.html"><meta name="theme-color" content="#0B1B3A"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=76"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="google-adsense-account" content="ca-pub-9098954460540267">
+<meta property="og:image" content="https://calcpointer.com/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><link rel="canonical" href="https://calcpointer.com/us-federal-income-tax-calculator.html">
+</head><body class="c-daily"><header class="top"><div class="wrap"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/><path d="M10 20v-5h4v5"/></svg></i>CalcPointer</a><nav class="hnav" id="main-nav" aria-label="Main"><a href="/#money">Money</a><a href="/#shop">Tax &amp; Pay</a><a href="/#gulf">Gulf &amp; India</a><a href="/#health">Health</a><a href="/#math">Student</a><span class="lang lang-m"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span></nav><span class="lang lang-d"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span><button class="iconbtn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button><span id="cur-slot"></span><button class="iconbtn" id="cp-theme" type="button" aria-label="Dark mode">◐</button></div></header><div class="wrap"><main id="main" class="gpa-page">
+<h1>US Federal Income Tax Estimator (2026)</h1>
+<p class="lede">Estimate your federal income tax for tax year 2026, which is filed in 2027. Choose your filing status: single, married filing jointly, or head of household.</p>
+<p class="quick-answer"><b>Quick answer:</b> Pick your filing status and enter yearly wages. The calculator subtracts the standard deduction for that status, then taxes each part of the income at its bracket rate.</p>
+
+<div class="panel">
+<label>Filing status
+<select id="us-status" style="width:100%;padding:10px;margin:8px 0 14px;">
+<option value="single" selected>Single</option>
+<option value="mfj">Married filing jointly (married couple)</option>
+<option value="hoh">Head of household</option>
+</select></label>
+<label>Annual wages or salary (US$)<input type="number" id="us-income" value="60000" min="0" step="100" style="width:100%;padding:10px;margin:8px 0 14px;"></label>
+<button type="button" class="primary" onclick="calcUS()">Estimate federal tax</button>
+<div id="us-result" style="margin-top:16px;"></div>
+</div>
+
+<div class="note">This is a federal estimate only. It does not include state or local income tax, Social Security and Medicare, tax credits, itemized deductions, investment income, or the separate married filing separately rules. Use irs.gov or a tax professional to file.</div>
+
+<h2>Standard deduction for 2026</h2>
+<p>The standard deduction reduces the income that is taxed. For 2026 it is $16,100 for a single filer, $32,200 for married couples filing jointly, and $24,150 for a head of household.</p>
+
+<h2>2026 tax brackets by filing status</h2>
+<table><thead><tr><th>Rate</th><th>Single</th><th>Married filing jointly</th><th>Head of household</th></tr></thead><tbody>
+<tr><td>10%</td><td>Up to $12,400</td><td>Up to $24,800</td><td>Up to $17,700</td></tr>
+<tr><td>12%</td><td>$12,401 to $50,400</td><td>$24,801 to $100,800</td><td>$17,701 to $67,450</td></tr>
+<tr><td>22%</td><td>$50,401 to $105,700</td><td>$100,801 to $211,400</td><td>$67,451 to $105,700</td></tr>
+<tr><td>24%</td><td>$105,701 to $201,775</td><td>$211,401 to $403,550</td><td>$105,701 to $201,750</td></tr>
+<tr><td>32%</td><td>$201,776 to $256,225</td><td>$403,551 to $512,450</td><td>$201,751 to $256,200</td></tr>
+<tr><td>35%</td><td>$256,226 to $640,600</td><td>$512,451 to $768,700</td><td>$256,201 to $640,600</td></tr>
+<tr><td>37%</td><td>Over $640,600</td><td>Over $768,700</td><td>Over $640,600</td></tr>
+</tbody></table>
+
+<h2>How the calculation works</h2>
+<p>Federal income tax is progressive. Taxable income is wages minus the standard deduction for your filing status, and it cannot go below zero. Each bracket rate applies only to the part of taxable income inside that bracket. The tax from each part is added together.</p>
+<p>Taxable income = wages minus standard deduction.</p>
+
+<h2>Worked example: single filer</h2>
+<p>Wages are $60,000. Taxable income is $60,000 minus $16,100, which is $43,900.</p>
+<ul><li>First $12,400 at 10%: $1,240</li><li>From $12,401 to $43,900 ($31,500) at 12%: $3,780</li><li><b>Estimated tax:</b> $5,020</li></ul>
+<p>The effective rate is about 8.4% of wages. The marginal rate, the rate on the last dollar, is 12%.</p>
+
+<h2>Worked example: married couple filing jointly</h2>
+<p>Combined wages are $100,000. Taxable income is $100,000 minus $32,200, which is $67,800.</p>
+<ul><li>First $24,800 at 10%: $2,480</li><li>From $24,801 to $67,800 ($43,000) at 12%: $5,160</li><li><b>Estimated tax:</b> $7,640</li></ul>
+<p>Married filing jointly uses wider brackets and a larger deduction, so the total tax can be lower than two single filers pay separately. The result depends on both incomes, so compare the options with a tax professional.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary><b>What is the difference between single and married filing jointly?</b></summary><p>Married couples who file together have a larger standard deduction ($32,200) and wider brackets. This often lowers the total tax, but not always, so compare both options.</p></details>
+<details><summary><b>What is head of household?</b></summary><p>It is for unmarried taxpayers who pay more than half the cost of keeping up a home for a qualifying person. It has its own deduction ($24,150) and brackets.</p></details>
+<details><summary><b>Do I pay 37% on all my income?</b></summary><p>No. The 37% rate applies only to taxable income above the top threshold for your status.</p></details>
+<details><summary><b>Are these official figures?</b></summary><p>The deductions and brackets are the 2026 IRS inflation adjustments. This calculator gives an estimate. Confirm on irs.gov.</p></details>
+
+<section class="content-block related-tools">
+<h2>Related calculators</h2>
+<div class="rel-grid">
+<a class="rl" href="/uk-stamp-duty-calculator.html"><i>🏠</i>UK Stamp Duty Calculator</a>
+<a class="rl" href="/mortgage-calculator.html"><i>🏡</i>Mortgage Calculator</a>
+<a class="rl" href="/hourly-to-salary-calculator.html"><i>💼</i>Hourly to Salary Calculator</a>
+<a class="rl" href="/compound-interest-calculator.html"><i>📈</i>Compound Interest Calculator</a>
+</div>
+</section>
+</main>
+
+</div><footer><div class="wrap"><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a></nav><div>&copy; 2026 CalcPointer. Results are estimates for general information only and are not financial, tax, legal or medical advice.</div></div></footer><script src="/calc.js?v=53" defer></script><script src="slider-sync.js?v=53" defer></script>
+<script src="/menu.js?v=76" defer></script><script>
+var TAX={"single": {"sd": 16100, "b": [[12400, 0.1], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [null, 0.37]]}, "mfj": {"sd": 32200, "b": [[24800, 0.1], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [null, 0.37]]}, "hoh": {"sd": 24150, "b": [[17700, 0.1], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [null, 0.37]]}};
+function calcUS(){
+  var st=document.getElementById("us-status").value;
+  var w=parseFloat(document.getElementById("us-income").value)||0;
+  var t=TAX[st]; var ti=Math.max(0,w-t.sd); var tot=0, prev=0;
+  for(var i=0;i<t.b.length;i++){
+    var top=t.b[i][0], r=t.b[i][1];
+    var hi=(top===null)?ti:Math.min(ti,top);
+    if(hi>prev) tot+=(hi-prev)*r;
+    if(top===null||ti<=top) break;
+    prev=top;
+  }
+  tot=Math.round(tot);
+  var eff=w>0?(tot/w*100).toFixed(1):"0.0";
+  var names={single:"Single",mfj:"Married filing jointly",hoh:"Head of household"};
+  document.getElementById("us-result").innerHTML="<div><b>Filing status:</b> "+names[st]+"</div><div><b>Standard deduction:</b> $"+t.sd.toLocaleString("en-US")+"</div><div><b>Taxable income:</b> $"+Math.round(ti).toLocaleString("en-US")+"</div><div style=\"margin-top:6px\"><b>Estimated federal income tax:</b> $"+tot.toLocaleString("en-US")+"</div><div style=\"margin-top:4px;opacity:.85\">Effective rate: "+eff+"% of wages.</div>";
+}
+calcUS();
+</script>
+</body></html>

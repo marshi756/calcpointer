@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPA Calculator: Semester and Cumulative GPA | CalcPointer</title><meta name="description" content="Free GPA calculator for students. Enter letter grades and credit hours to get your semester GPA on a 4.0 scale. Runs in your browser."><meta property="og:type" content="website"><meta property="og:title" content="Terms of Use and Disclaimer | CalcPointer"><meta property="og:description" content="Terms of use and disclaimer for CalcPointer calculators."><meta property="og:url" content="https://calcpointer.com/terms.html"><meta name="theme-color" content="#0B1B3A"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css?v=76"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="google-adsense-account" content="ca-pub-9098954460540267">
+<meta property="og:image" content="https://calcpointer.com/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><link rel="canonical" href="https://calcpointer.com/gpa-calculator.html">
+</head><body class="c-daily"><header class="top"><div class="wrap"><a class="logo" href="/"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13V10.5"/><path d="M10 20v-5h4v5"/></svg></i>CalcPointer</a><nav class="hnav" id="main-nav" aria-label="Main"><a href="/#money">Money</a><a href="/#shop">Tax &amp; Pay</a><a href="/#gulf">Gulf &amp; India</a><a href="/#health">Health</a><a href="/#math">Student</a><span class="lang lang-m"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span></nav><span class="lang lang-d"><a href="/privacy.html" hreflang="en" lang="en" class="on" aria-current="true">English</a><a href="/ar.html" hreflang="ar" lang="ar">العربية</a><a href="/hi.html" hreflang="hi" lang="hi">हिन्दी</a></span><button class="iconbtn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button><span id="cur-slot"></span><button class="iconbtn" id="cp-theme" type="button" aria-label="Dark mode">◐</button></div></header><div class="wrap"><main id="main" class="gpa-page">
+<h1>GPA Calculator</h1>
+<p class="lede">Add each course, choose its letter grade, and enter its credit hours. The tool calculates your grade point average on the common 4.0 scale.</p>
+<p class="quick-answer"><b>Quick answer:</b> Your GPA is the total quality points divided by the total credit hours. Add each course's grade and credits below to see it.</p>
+
+<div class="panel">
+<table aria-label="Courses">
+<thead><tr><th scope="col">Course name</th><th scope="col">Grade</th><th scope="col">Credit hours</th><th scope="col">Remove</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<button type="button" id="add" class="primary">Add course</button>
+<button type="button" id="sample">Load example</button>
+<p class="error" id="error" aria-live="polite"></p>
+<div aria-live="polite">
+<div class="headline" id="gpa">Add your courses</div>
+<p class="detail" id="credits"></p>
+<p class="detail" id="points"></p>
+</div>
+</div>
+
+<div class="note">Grade scales differ between schools and countries. This calculator uses the common A to F scale with plus and minus grades on a 4.0 maximum. Check your institution's grading table before you use the figure in an application.</div>
+
+<h2>The formula</h2>
+<p>Each letter grade has a grade point value. For example, an A is 4.0, a B is 3.0, and a C is 2.0 on the standard scale. A course's quality points are its grade points multiplied by its credit hours. GPA is the total quality points divided by the total credit hours.</p>
+<p>GPA = sum of (grade points multiplied by credit hours) divided by the sum of credit hours.</p>
+
+<h2>Example</h2>
+<p>A student takes four courses: Mathematics with an A and 4 credits, English with a B and 3 credits, Chemistry with a B plus and 4 credits, and History with a C and 3 credits. The quality points are 16, 9, 13.2 and 6. The total is 44.2. The total credits are 14. The GPA is 44.2 divided by 14, which is about 3.16.</p>
+
+<h2>Semester and cumulative GPA</h2>
+<p>A semester GPA uses only the courses taken in one term. A cumulative GPA combines every term. To find a cumulative GPA by hand, add the quality points for all terms and divide by the total credits for all terms. Averaging two semester GPAs gives the wrong answer if the semesters had different numbers of credits, so use the totals.</p>
+<p>Courses with a pass-only grade, or courses that carry no grade points, may be excluded from GPA by your school. Check the rule before you enter them.</p>
+
+<h2>Who uses a GPA calculator?</h2>
+<p>Students check their standing before the end of term and plan how to improve. Students applying for scholarships, internships or further study compare their GPA with the entry requirements. Parents check progress reports. Advisers and teachers use the same calculation to explain results to students.</p>
+
+<h2>Tips for accurate results</h2>
+<p>Enter the credit hours for each course exactly as your transcript shows them, because a course with more credits has a bigger effect on the result. Use the grade that the course was awarded, including plus and minus marks, if your scale uses them. A single course with a high number of credits can change your GPA more than several small ones.</p>
+<p>Keep a copy of the table when you finish. If your school uses a different scale, such as one with 5.0 or 10.0 as the top grade, convert the figure using the school's rules instead of this tool.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary><b>Does a failed course count in GPA?</b></summary><p>In most systems, an F is entered with zero grade points and its credits do count. Some schools have special rules for retaken courses, so check the policy.</p></details>
+<details><summary><b>Can I convert a percentage into a GPA?</b></summary><p>Not with this tool. Every school has its own conversion table, so use the one your school publishes.</p></details>
+<details><summary><b>Why does a plus or minus change my GPA?</b></summary><p>On the standard scale, a B plus is worth more than a B, which is worth more than a B minus. Small changes add up over many courses.</p></details>
+<details><summary><b>Is my data stored?</b></summary><p>No. The calculation runs in your browser, and nothing you enter is sent or saved.</p></details>
+
+<section class="content-block related-tools">
+<h2>Related calculators</h2>
+<div class="rel-grid">
+<a class="rl" href="/cgpa-to-percentage-calculator.html"><i>🎓</i>CGPA to Percentage Calculator</a>
+<a class="rl" href="/percentage-calculator.html"><i>🧮</i>Percentage Calculator</a>
+<a class="rl" href="/date-difference-calculator.html"><i>📅</i>Date Difference Calculator</a>
+<a class="rl" href="/compound-interest-calculator.html"><i>📈</i>Compound Interest Calculator</a>
+</div>
+</section>
+</main>
+</div><footer><div class="wrap"><nav aria-label="Footer"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a><a href="/sitemap.xml">Sitemap</a></nav><div>&copy; 2026 CalcPointer. Results are estimates for general information only and are not financial, tax, legal or medical advice.</div></div></footer><script src="/calc.js?v=53" defer></script><script src="slider-sync.js?v=53" defer></script>
+<script src="/menu.js?v=76" defer></script><script>
+(function () {
+  var rows = document.getElementById('rows');
+  var add = document.getElementById('add');
+  var sample = document.getElementById('sample');
+  var error = document.getElementById('error');
+  var gpa = document.getElementById('gpa');
+  var credits = document.getElementById('credits');
+  var points = document.getElementById('points');
+  var scale = {'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'F':0.0};
+  function addRow(name, grade, cr) {
+    var tr = document.createElement('tr');
+    var tdName = document.createElement('td');
+    var inName = document.createElement('input'); inName.type='text'; inName.placeholder='Course name'; inName.value=name||''; inName.setAttribute('aria-label','Course name');
+    tdName.appendChild(inName);
+    var tdGrade = document.createElement('td');
+    var sel = document.createElement('select'); sel.setAttribute('aria-label','Grade');
+    Object.keys(scale).forEach(function (g) { var o=document.createElement('option'); o.value=g; o.textContent=g; sel.appendChild(o); });
+    sel.value = grade || 'A'; tdGrade.appendChild(sel);
+    var tdCr = document.createElement('td');
+    var inCr = document.createElement('input'); inCr.type='number'; inCr.min='0'; inCr.step='any'; inCr.value = cr===undefined?'3':cr; inCr.setAttribute('aria-label','Credit hours');
+    tdCr.appendChild(inCr);
+    var tdRemove = document.createElement('td');
+    var remove = document.createElement('button'); remove.type='button'; remove.className='remove'; remove.textContent='x'; remove.setAttribute('aria-label','Remove this course');
+    remove.addEventListener('click', function () { tr.parentNode.removeChild(tr); calculate(); });
+    tdRemove.appendChild(remove);
+    tr.appendChild(tdName); tr.appendChild(tdGrade); tr.appendChild(tdCr); tr.appendChild(tdRemove);
+    rows.appendChild(tr);
+    [inName, sel, inCr].forEach(function (el) { el.addEventListener('input', calculate); el.addEventListener('change', calculate); });
+  }
+  function calculate() {
+    error.textContent = '';
+    var trs = rows.querySelectorAll('tr'); var totalPoints=0, totalCredits=0, problem='';
+    Array.prototype.forEach.call(trs, function (tr) {
+      var sel = tr.querySelector('select'); var inCr = tr.querySelector('input[type="number"]');
+      var cr = parseFloat(inCr.value); if (isNaN(cr)) return;
+      if (cr < 0) problem = 'Credit hours cannot be negative.';
+      totalCredits += cr; totalPoints += scale[sel.value] * cr;
+    });
+    if (problem) { error.textContent = problem; return; }
+    if (trs.length === 0 || totalCredits === 0) { gpa.textContent='Add your courses'; credits.textContent=''; points.textContent=''; return; }
+    var result = totalPoints / totalCredits;
+    gpa.textContent = 'GPA: ' + result.toFixed(2);
+    credits.textContent = 'Total credit hours: ' + totalCredits.toFixed(1) + '.';
+    points.textContent = 'Total quality points: ' + totalPoints.toFixed(2) + '.';
+  }
+  add.addEventListener('click', function () { addRow('', 'A', '3'); calculate(); });
+  sample.addEventListener('click', function () { rows.innerHTML=''; addRow('Mathematics','A','4'); addRow('English','B','3'); addRow('Chemistry','B+','4'); addRow('History','C','3'); calculate(); });
+  sample.click();
+})();
+</script>
+</body></html>
