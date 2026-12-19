@@ -1214,3 +1214,32 @@ header.top .lang-d{display:flex}
   header.top .lang-m{display:none !important}
   header.top .hnav{display:flex !important}
 }
+
+/* v79: Arabic and Hindi headers have longer menu words. Give the language switch its own clear row on desktop so it never gets squeezed. */
+@media (min-width:760px){
+  html[lang="ar"] header.top .wrap,
+  html[lang="hi"] header.top .wrap{flex-wrap:wrap;row-gap:8px}
+  html[lang="ar"] header.top .hnav,
+  html[lang="hi"] header.top .hnav{flex-wrap:nowrap;white-space:nowrap;gap:14px}
+  html[lang="ar"] header.top .lang-d,
+  html[lang="hi"] header.top .lang-d{display:flex !important;order:9;width:100%;justify-content:flex-end;flex-shrink:0;white-space:nowrap;margin:0}
+  html[lang="ar"] header.top .lang-d a,
+  html[lang="hi"] header.top .lang-d a{font-size:14px;padding:6px 12px}
+}
+
+/* v80: Arabic "Why CalcPointer" block. Right-to-left, wraps inside the card, no sideways overflow. */
+html[lang="ar"] .cp-ar-note{direction:rtl;text-align:right;max-width:100%;box-sizing:border-box;margin:24px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere}
+html[lang="ar"] .cp-ar-note h2{font-weight:800;margin:0 0 10px}
+html[lang="ar"] .cp-ar-note p{font-size:15.5px;line-height:1.8;margin:0 0 12px}
+html[lang="ar"] .cp-ar-note details{border-bottom:1px solid var(--line);padding:10px 0}
+html[lang="ar"] .cp-ar-note summary{cursor:pointer;font-weight:800}
+html[lang="ar"] .cp-ar-note details p{margin:8px 0 0}
+html[lang="ar"] main,html[lang="ar"] .extras-card{max-width:100%;overflow-wrap:anywhere}
+
+/* v81: Hindi "What is CalcPointer" block sits inside its card and wraps, like the Arabic one */
+html[lang="hi"] .cp-hi-note{max-width:100%;box-sizing:border-box;margin:24px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere}
+html[lang="hi"] .cp-hi-note h2{font-weight:800;margin:0 0 10px}
+html[lang="hi"] .cp-hi-note p{font-size:15.5px;line-height:1.8;margin:0 0 12px}
+html[lang="hi"] .cp-hi-note details{border-bottom:1px solid var(--line);padding:10px 0}
+html[lang="hi"] .cp-hi-note summary{cursor:pointer;font-weight:800}
+html[lang="hi"] main,html[lang="hi"] .extras-card{max-width:100%;overflow-wrap:anywhere}
