@@ -902,7 +902,8 @@ function initHeader(){
       var n=dark?'light':'dark'; d.setAttribute('data-theme',n); ss('cp_theme',n); }); }
   if(ADS_ON) document.documentElement.classList.add('ads-on');
   var chips=document.querySelectorAll('.cn'), popBox=$('cp-popular'), popSec=$('popular');
-  if(chips.length&&popBox){
+  if(chips.length){ [].forEach.call(chips,function(c){ c.classList.toggle('on',c.getAttribute('data-cur')===R.cur); c.addEventListener('click',function(){ var cur=c.getAttribute('data-cur'); R.cur=cur; ss('cp_cur',cur); var sel=$('cp-cur'); if(sel) sel.value=cur; [].forEach.call(chips,function(x){ x.classList.toggle('on',x.getAttribute('data-cur')===cur); }); }); }); }
+  if(false&&chips.length&&popBox){
     var POP={SAR:['saudi-end-of-service-calculator','gold-rate-calculator','saudi-overtime-pay-calculator','zakat-calculator','hijri-gregorian-date-converter','currency-converter','gst-vat-calculator','loan-calculator'],
       AED:['uae-gratuity-calculator','gold-rate-calculator','currency-converter','gst-vat-calculator','loan-calculator','hijri-gregorian-date-converter','hourly-to-salary-calculator','time-zone-converter'],
       QAR:['qatar-end-of-service-calculator','gold-rate-calculator','currency-converter','loan-calculator','hijri-gregorian-date-converter','gst-vat-calculator','time-zone-converter','gas-fuel-cost-calculator'],
@@ -921,17 +922,20 @@ function initHeader(){
       AUD:['mortgage-calculator','loan-calculator','discount-and-sales-tax-calculator','gst-vat-calculator','unit-converter','currency-converter','bmi-calculator','gas-fuel-cost-calculator']};
     var tmap={}; [].forEach.call(document.querySelectorAll('.cat-sec .tile'),function(a){ tmap[(a.getAttribute('href')||'').split('/').pop().replace('.html','').replace(/^(ar|hi)-/,'')]=a; });
     var showPop=function(cur){ [].forEach.call(chips,function(c){ c.classList.toggle('on',c.getAttribute('data-cur')===cur); }); popBox.innerHTML='';
-      (POP[cur]||POP.USD).forEach(function(f){ var a=tmap[f]; if(a) popBox.appendChild(a.cloneNode(true)); }); if(!window.CP_APPLY_TAB || window.CP_ACTIVE_TAB==='popular') popSec.hidden=!popBox.children.length; };
+      (POP[cur]||POP.USD).forEach(function(f){ var a=tmap[f]; if(a) popBox.appendChild(a.cloneNode(true)); }); popSec.hidden=!popBox.children.length; };
     [].forEach.call(chips,function(c){ c.addEventListener('click',function(){ var cur=c.getAttribute('data-cur'); R.cur=cur; ss('cp_cur',cur); var sel=$('cp-cur'); if(sel) sel.value=cur; showPop(cur); popSec.scrollIntoView({behavior:'smooth',block:'start'}); }); });
     showPop(R.cur);
   }
   var es=$('eos-switch'); if(es) es.addEventListener('change',function(){ if(es.value) location.href=es.value; });
   var q=$('cp-search');
-  if(q){ var tiles=[].slice.call(document.querySelectorAll('.cat-sec:not(#popular) .tile')), secs=[].slice.call(document.querySelectorAll('.cat-sec:not(#popular)')), none=$('cp-none');
-    q.addEventListener('input',function(){ var s=q.value.trim().toLowerCase(), n=0;
-      if(!s){ tiles.forEach(function(a){ a.hidden=false; }); if(none) none.hidden=true; if(window.CP_APPLY_TAB){ window.CP_APPLY_TAB(); } else { secs.forEach(function(sec){ sec.hidden=false; }); if(popSec&&popBox&&popBox.children.length) popSec.hidden=false; } return; }
-      tiles.forEach(function(a){ var ok=(a.getAttribute('data-k')||'').indexOf(s)>-1; a.hidden=!ok; if(ok) n++; });
-      secs.forEach(function(sec){ sec.hidden=!sec.querySelector('.tile:not([hidden])'); }); if(popSec) popSec.hidden=true; if(none) none.hidden=n>0; }); }
+  if(q){ var sWrap=$('cp-search-wrap'), dWrap=$('cp-dir-wrap'), sGrid=$('cp-search-grid'), sCount=$('cp-search-count'), none=$('cp-none');
+    if(sWrap && dWrap && sGrid){
+      var sTiles=[].slice.call(sGrid.querySelectorAll('.tile'));
+      q.addEventListener('input',function(){ var s=q.value.trim().toLowerCase(), n=0;
+        if(!s){ sWrap.hidden=true; dWrap.hidden=false; if(none) none.hidden=true; return; }
+        sTiles.forEach(function(a){ var ok=(a.getAttribute('data-k')||'').indexOf(s)>-1; a.hidden=!ok; if(ok) n++; });
+        sWrap.hidden=false; dWrap.hidden=true; if(sCount) sCount.textContent='('+n+')'; if(none) none.hidden=n>0; });
+    } }
 }
 
 function miniBar(){

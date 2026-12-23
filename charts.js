@@ -45,23 +45,25 @@
         '<div class="cp-bar-seg b" style="flex-grow:'+Math.max(0.02,1-p).toFixed(4)+'"></div>'+
       '</div>'+
       '<div class="cp-bar-meta">'+
-        '<span><i style="background:#38BDF8"></i>'+L.principal+' '+pPct+'%</span>'+
-        '<span><i style="background:#FBBF24"></i>'+L.interest+' '+iPct+'%</span>'+
+        '<span><i style="background:#2563EB"></i>'+L.principal+' '+pPct+'%</span>'+
+        '<span><i style="background:#F59E0B"></i>'+L.interest+' '+iPct+'%</span>'+
       '</div>';
     panel.insertBefore(bar,res);
 
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    var trackClr=dark?'#334155':'#E2E8F0', inkClr=dark?'#F8FAFC':'#0F172A', subClr=dark?'#94A3B8':'#475569';
     var wrap=document.createElement('div'); wrap.id='cp-donut'; wrap.className='donut-wrap';
     wrap.innerHTML=
-      '<svg viewBox="0 0 140 140" width="144" height="144" role="img" aria-label="'+L.principal+' '+pPct+'%, '+L.interest+' '+iPct+'%">'+
-        '<circle cx="70" cy="70" r="54" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/>'+
-        '<circle cx="70" cy="70" r="54" fill="none" stroke="#38BDF8" stroke-width="16" stroke-linecap="butt" stroke-dasharray="'+(C*p).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 70 70)"/>'+
-        '<circle cx="70" cy="70" r="54" fill="none" stroke="#FBBF24" stroke-width="16" stroke-linecap="butt" stroke-dasharray="'+(C*(1-p)).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-C*p).toFixed(2)+'" transform="rotate(-90 70 70)"/>'+
-        '<text x="70" y="66" text-anchor="middle" font-size="21" font-weight="800" fill="#fff">'+iPct+'%</text>'+
-        '<text x="70" y="85" text-anchor="middle" font-size="11" fill="#CBD5E1">'+L.interestShort+'</text>'+
+      '<svg viewBox="0 0 140 140" width="136" height="136" role="img" aria-label="'+L.principal+' '+pPct+'%, '+L.interest+' '+iPct+'%">'+
+        '<circle cx="70" cy="70" r="54" fill="none" stroke="'+trackClr+'" stroke-width="15"/>'+
+        '<circle cx="70" cy="70" r="54" fill="none" stroke="#2563EB" stroke-width="15" stroke-linecap="butt" stroke-dasharray="'+(C*p).toFixed(2)+' '+C.toFixed(2)+'" transform="rotate(-90 70 70)"/>'+
+        '<circle cx="70" cy="70" r="54" fill="none" stroke="#F59E0B" stroke-width="15" stroke-linecap="butt" stroke-dasharray="'+(C*(1-p)).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-C*p).toFixed(2)+'" transform="rotate(-90 70 70)"/>'+
+        '<text x="70" y="66" text-anchor="middle" font-size="20" font-weight="800" fill="'+inkClr+'">'+iPct+'%</text>'+
+        '<text x="70" y="84" text-anchor="middle" font-size="11" fill="'+subClr+'">'+L.interestShort+'</text>'+
       '</svg>'+
       '<div class="donut-legend">'+
-        '<div><i style="background:#38BDF8"></i>'+L.principal+' <b>'+pPct+'%</b></div>'+
-        '<div><i style="background:#FBBF24"></i>'+L.interest+' <b>'+iPct+'%</b></div>'+
+        '<div><i style="background:#2563EB"></i>'+L.principal+' <b>'+pPct+'%</b></div>'+
+        '<div><i style="background:#F59E0B"></i>'+L.interest+' <b>'+iPct+'%</b></div>'+
       '</div>';
     panel.insertBefore(wrap,res);
   }

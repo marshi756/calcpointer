@@ -107,11 +107,23 @@
     var h=(location.hash||'').slice(1);
     if(h && bar.querySelector('[data-tab="'+h+'"]')) apply(h); else apply('popular');
   }
+  function initOmniMore(){
+    document.querySelectorAll('.omni-more').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        var card=btn.closest('.omni-cat'); if(!card) return;
+        var expanded=btn.getAttribute('aria-expanded')==='true';
+        var next=!expanded;
+        card.querySelectorAll('.omni-extra').forEach(function(li){ li.hidden=!next; });
+        btn.setAttribute('aria-expanded',next?'true':'false');
+        btn.textContent=next?(btn.getAttribute('data-less')||'Show less'):(btn.getAttribute('data-more')||'Show all');
+      });
+    });
+  }
   function init(){
     var L=getLabels();
     initDrawer(L);
     initThemeSync(L);
-    initCatTabs();
+    initOmniMore();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
