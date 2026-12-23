@@ -1,5 +1,12 @@
-/* CalcPointer: adds a "Copy result" button next to the Print / Save as PDF button in the result card. */
+/* CalcPointer: localized "Copy result" button inside the result card. */
 (function(){
+  function getLang(){ return (document.documentElement.lang||'en').slice(0,2); }
+  function labels(){
+    var l=getLang();
+    if(l==='ar') return { copy:'📋 نسخ النتيجة', ok:'✓ تم النسخ', fail:'النسخ غير متاح' };
+    if(l==='hi') return { copy:'📋 परिणाम कॉपी करें', ok:'✓ कॉपी किया गया', fail:'कॉपी उपलब्ध नहीं' };
+    return { copy:'📋 Copy result', ok:'✓ Copied', fail:'Copy not available' };
+  }
   function resultText(){
     var label=(document.getElementById('bigl')||{}).textContent||'';
     var big=(document.getElementById('big')||{}).textContent||'';
@@ -21,17 +28,25 @@
     });
   }
   function build(){
+    if(!document.body) return;
     var print=document.querySelector('.btn-print');
     if(!print || document.getElementById('cp-copy')) return;
-    var b=document.createElement('button'); b.type='button'; b.id='cp-copy'; b.className='btn-print';
-    b.textContent='📋 Copy result';
+    var L=labels();
+    var b=document.createElement('button'); b.type='button'; b.id='cp-copy'; b.className='copy-result-btn';
+    b.textContent=L.copy;
     b.addEventListener('click',function(){
-      copy(resultText()).then(function(){ b.textContent='✓ Copied'; setTimeout(function(){ b.textContent='📋 Copy result'; },1800); },
-                              function(){ b.textContent='Copy not available'; setTimeout(function(){ b.textContent='📋 Copy result'; },1800); });
+      copy(resultText()).then(function(){ b.textContent=L.ok; setTimeout(function(){ b.textContent=L.copy; },1800); },
+                              function(){ b.textContent=L.fail; setTimeout(function(){ b.textContent=L.copy; },1800); });
     });
     print.insertAdjacentElement('afterend',b);
-    b.style.marginLeft='8px';
   }
-  if(document.readyState==='loading') if(document.body) document.addEventListener('DOMContentLoaded',function(){setTimeout(build,0);}); else setTimeout(build,0);
-  new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',function(){
+      build();
+      if(document.body) new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
+    });
+  } else {
+    build();
+    if(document.body) new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
+  }
 })();

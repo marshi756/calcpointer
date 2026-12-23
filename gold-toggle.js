@@ -5,8 +5,8 @@
     var row=sel.closest('.f'); if(!row) return;
     row.style.display='none';
     var box=document.createElement('div'); box.id='cp-metal'; box.className='metal-switch'; box.setAttribute('role','tablist');
-    box.innerHTML='<button type="button" role="tab" data-v="gold"><span class="dot gold"></span>Gold</button>'+
-                  '<button type="button" role="tab" data-v="silver"><span class="dot silver"></span>Silver</button>';
+    var _lg=(document.documentElement.lang||'en').slice(0,2); var _g=_lg==='ar'?'ذهب':_lg==='hi'?'सोना':'Gold'; var _s=_lg==='ar'?'فضة':_lg==='hi'?'चाँदी':'Silver';
+    box.innerHTML='<button type="button" role="tab" data-v="gold"><span class="dot gold"></span>'+_g+'</button>'+'<button type="button" role="tab" data-v="silver"><span class="dot silver"></span>'+_s+'</button>';
     row.parentNode.insertBefore(box,row);
     function paint(){
       box.querySelectorAll('button').forEach(function(b){
