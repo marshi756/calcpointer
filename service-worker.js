@@ -1,4 +1,4 @@
-const CACHE = 'calcpointer-v3';
+const CACHE = 'calcpointer-v4';
 const PRECACHE = ['/', '/index.html', '/style.css', '/calc.js', '/manifest.json'];
 
 self.addEventListener('install', (e) => {
