@@ -1,11 +1,87 @@
 {
   "cleanUrls": false,
-  "redirects": [
+  "trailingSlash": false,
+  "headers": [
     {
-      "source": "/index.html",
-      "destination": "/",
-      "permanent": true
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
     },
+    {
+      "source": "/ads.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/rules.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
     {
       "source": "/:path*",
       "has": [
@@ -25,6 +101,11 @@
     {
       "source": "/age-calculator",
       "destination": "/age-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar",
+      "destination": "/ar.html",
       "permanent": true
     },
     {
@@ -73,11 +154,6 @@
       "permanent": true
     },
     {
-      "source": "/ar",
-      "destination": "/ar.html",
-      "permanent": true
-    },
-    {
       "source": "/bmi-calculator",
       "destination": "/bmi-calculator.html",
       "permanent": true
@@ -85,6 +161,11 @@
     {
       "source": "/calorie-calculator",
       "destination": "/calorie-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/car-loan-calculator",
+      "destination": "/car-loan-calculator.html",
       "permanent": true
     },
     {
@@ -133,6 +214,11 @@
       "permanent": true
     },
     {
+      "source": "/gpa-calculator",
+      "destination": "/gpa-calculator.html",
+      "permanent": true
+    },
+    {
       "source": "/gratuity-calculator",
       "destination": "/gratuity-calculator.html",
       "permanent": true
@@ -145,6 +231,11 @@
     {
       "source": "/gulf-end-of-service-comparison",
       "destination": "/gulf-end-of-service-comparison.html",
+      "permanent": true
+    },
+    {
+      "source": "/hi",
+      "destination": "/hi.html",
       "permanent": true
     },
     {
@@ -188,18 +279,28 @@
       "permanent": true
     },
     {
-      "source": "/hi",
-      "destination": "/hi.html",
-      "permanent": true
-    },
-    {
       "source": "/hijri-gregorian-date-converter",
       "destination": "/hijri-gregorian-date-converter.html",
       "permanent": true
     },
     {
+      "source": "/home-affordability-calculator",
+      "destination": "/home-affordability-calculator.html",
+      "permanent": true
+    },
+    {
       "source": "/hourly-to-salary-calculator",
       "destination": "/hourly-to-salary-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/hra-calculator",
+      "destination": "/hra-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
       "permanent": true
     },
     {
@@ -238,6 +339,11 @@
       "permanent": true
     },
     {
+      "source": "/paint-calculator",
+      "destination": "/paint-calculator.html",
+      "permanent": true
+    },
+    {
       "source": "/percent-change-calculator",
       "destination": "/percent-change-calculator.html",
       "permanent": true
@@ -273,6 +379,11 @@
       "permanent": true
     },
     {
+      "source": "/recipe-scaler",
+      "destination": "/recipe-scaler.html",
+      "permanent": true
+    },
+    {
       "source": "/saudi-end-of-service-calculator",
       "destination": "/saudi-end-of-service-calculator.html",
       "permanent": true
@@ -288,6 +399,11 @@
       "permanent": true
     },
     {
+      "source": "/saudi-vacation-salary-calculator",
+      "destination": "/saudi-vacation-salary-calculator.html",
+      "permanent": true
+    },
+    {
       "source": "/savings-goal-calculator",
       "destination": "/savings-goal-calculator.html",
       "permanent": true
@@ -300,6 +416,16 @@
     {
       "source": "/square-footage-calculator",
       "destination": "/square-footage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "permanent": true
+    },
+    {
+      "source": "/tile-calculator",
+      "destination": "/tile-calculator.html",
       "permanent": true
     },
     {
@@ -323,23 +449,33 @@
       "permanent": true
     },
     {
+      "source": "/uk-stamp-duty-calculator",
+      "destination": "/uk-stamp-duty-calculator.html",
+      "permanent": true
+    },
+    {
       "source": "/unit-converter",
       "destination": "/unit-converter.html",
       "permanent": true
     },
     {
+      "source": "/unit-price-calculator",
+      "destination": "/unit-price-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/us-federal-income-tax-calculator",
+      "destination": "/us-federal-income-tax-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/whats-new",
+      "destination": "/whats-new.html",
+      "permanent": true
+    },
+    {
       "source": "/zakat-calculator",
       "destination": "/zakat-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/car-loan-calculator",
-      "destination": "/car-loan-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/home-affordability-calculator",
-      "destination": "/home-affordability-calculator.html",
       "permanent": true
     }
   ]

@@ -25,6 +25,7 @@ var CUR = {
 var FB = { USD:1, INR:88, SAR:3.75, AED:3.6725, GBP:0.75, EUR:0.86, CAD:1.38, AUD:1.52, QAR:3.64, KWD:0.306, BHD:0.376, OMR:0.385,
   SGD:1.3, NZD:1.7, CHF:0.8, JPY:150, CNY:7.1, HKD:7.8, MYR:4.2, THB:32.5, PKR:281, BDT:122, LKR:300, NPR:141, PHP:58, IDR:16500, KRW:1400, TRY:41, EGP:48, ZAR:17.5 };
 var RATES = FB, RMETA = { live:false, upd:'' };
+window.CP_RATES = RATES; window.CP_RMETA = RMETA;
 var EU = ['DE','FR','ES','IT','NL','BE','AT','PT','IE','FI','GR','SK','SI','LT','LV','EE','LU','MT','CY','HR'];
 
 /* ---------- RULES: every tax rate, cap and legal constant lives here ----------
@@ -34,7 +35,7 @@ var RULES = { verified:'2026-10-11', banner:'',
   gst:[['5','India GST 5%'],['18','India GST 18%'],['40','India GST 40%'],['3','India GST 3% (gold)'],['15','Saudi Arabia VAT 15%'],['5','UAE VAT 5%'],['10','Bahrain VAT 10%'],['5','Oman VAT 5%'],['20','UK VAT 20%'],['19','Germany VAT 19%'],['5','Canada GST 5%'],['10','Australia GST 10%'],['9','Singapore GST 9%']],
   zakat:{gold_g:85,silver_g:595,rate:2.5},
   oman:{law_date:'2023-07-31'},
-  ads:{on:false,client:'ca-pub-9098954460540267',slots:{below:'8237075406',side:''}},
+  ads:{on:false,client:'ca-pub-9098954460540267',slots:{below:'',side:''}},
   caps:{gratuity_in:2000000,uae_months:24,kuwait_months:18},
   metals:{auto:true}
 };
@@ -725,14 +726,14 @@ def('cgpa',{ f:[
 /* ---------- live exchange rates ---------- */
 function loadRates(done){
   var c=null; try { c=JSON.parse(sg('cp_rates')||'null'); } catch(e){}
-  if(c&&c.r&&Date.now()-c.t<3600e3){ RATES=c.r; RMETA={live:true,upd:c.u}; done(); return; }
-  if(c&&c.r){ RATES=c.r; RMETA={live:true,upd:c.u}; }
+  if(c&&c.r&&Date.now()-c.t<3600e3){ RATES=c.r; RMETA={live:true,upd:c.u}; window.CP_RATES=RATES; window.CP_RMETA=RMETA; try{window.dispatchEvent(new CustomEvent('cp:rates'));}catch(e){} done(); return; }
+  if(c&&c.r){ RATES=c.r; RMETA={live:true,upd:c.u}; window.CP_RATES=RATES; window.CP_RMETA=RMETA; }
   if(typeof fetch==='undefined'){ RMETA={live:false,upd:RMETA.upd||''}; done(); return; }
   fetch('https://open.er-api.com/v6/latest/USD').then(function(r){ return r.json(); }).then(function(j){
     if(j&&j.result==='success'&&j.rates&&j.rates.INR){ RATES=j.rates; var u=(j.time_last_update_utc||'').replace(/ \+0000$/,' UTC'); RMETA={live:true,upd:u};
-      ss('cp_rates',JSON.stringify({t:Date.now(),r:j.rates,u:u})); }
-    else { RMETA={live:false,upd:RMETA.upd||''}; }
-    done(); }).catch(function(){ RMETA={live:false,upd:RMETA.upd||''}; done(); });
+      ss('cp_rates',JSON.stringify({t:Date.now(),r:j.rates,u:u})); window.CP_RATES=RATES; window.CP_RMETA=RMETA; try{window.dispatchEvent(new CustomEvent('cp:rates'));}catch(e){} }
+    else { RMETA={live:false,upd:RMETA.upd||''}; window.CP_RATES=RATES; window.CP_RMETA=RMETA; try{window.dispatchEvent(new CustomEvent('cp:rates'));}catch(e){} }
+    done(); }).catch(function(){ RMETA={live:false,upd:RMETA.upd||''}; window.CP_RATES=RATES; window.CP_RMETA=RMETA; try{window.dispatchEvent(new CustomEvent('cp:rates'));}catch(e){} done(); });
 }
 
 /* ---------- live rules (law, tax rates, caps) ---------- */

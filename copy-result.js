@@ -32,6 +32,6 @@
     print.insertAdjacentElement('afterend',b);
     b.style.marginLeft='8px';
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(build,0);}); else setTimeout(build,0);
+  if(document.readyState==='loading') if(document.body) document.addEventListener('DOMContentLoaded',function(){setTimeout(build,0);}); else setTimeout(build,0);
   new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
 })();
