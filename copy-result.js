@@ -1,4 +1,4 @@
-/* CalcPointer: localized "Copy result" button inside the result card. */
+/* CalcPointer: localized "Copy result" button + side-by-side action bar inside Live Summary card. */
 (function(){
   function getLang(){ return (document.documentElement.lang||'en').slice(0,2); }
   function labels(){
@@ -32,13 +32,17 @@
     var print=document.querySelector('.btn-print');
     if(!print || document.getElementById('cp-copy')) return;
     var L=labels();
+    var bar=document.createElement('div'); bar.className='cp-result-actions';
     var b=document.createElement('button'); b.type='button'; b.id='cp-copy'; b.className='copy-result-btn';
     b.textContent=L.copy;
     b.addEventListener('click',function(){
       copy(resultText()).then(function(){ b.textContent=L.ok; setTimeout(function(){ b.textContent=L.copy; },1800); },
                               function(){ b.textContent=L.fail; setTimeout(function(){ b.textContent=L.copy; },1800); });
     });
-    print.insertAdjacentElement('afterend',b);
+    var parent=print.parentNode;
+    parent.insertBefore(bar,print);
+    bar.appendChild(print);
+    bar.appendChild(b);
   }
   if(document.readyState==='loading'){
     document.addEventListener('DOMContentLoaded',function(){
