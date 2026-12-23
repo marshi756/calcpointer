@@ -1,5 +1,6 @@
-/* CalcPointer: glowing active-track range sliders + non-destructive currency/unit input affix badges. */
+/* CalcPointer: zero-lag glowing active-track range sliders + currency/unit affix badges (scoped strictly to #form). */
 (function(){
+  var busy=false, raf=0;
   function niceStep(max){ if(max>=1000) return Math.pow(10,Math.floor(Math.log10(max))-2); if(max>=100) return 1; if(max>=10) return 0.1; return 0.01; }
   function niceMax(v){
     if(v===0) return 100;
@@ -11,7 +12,7 @@
     var max=parseFloat(r.max); if(isNaN(max)||max<=min) max=min+100;
     var val=parseFloat(r.value); if(isNaN(val)) val=min;
     var pct=Math.max(0,Math.min(100,((val-min)/(max-min))*100));
-    r.style.setProperty('--pct',pct.toFixed(2)+'%');
+    r.style.setProperty('--pct',pct.toFixed(1)+'%');
   }
   function parseAffix(labelText){
     if(!labelText) return null;
@@ -29,11 +30,7 @@
     var info=parseAffix(lblEl.textContent||'');
     var box=input.parentElement && input.parentElement.classList && input.parentElement.classList.contains('cp-input-box') ? input.parentElement : null;
     if(!info){
-      if(box){
-        var p=box.parentNode;
-        p.insertBefore(input,box);
-        box.remove();
-      }
+      if(box){ var p=box.parentNode; p.insertBefore(input,box); box.remove(); }
       return;
     }
     if(!box){
@@ -42,13 +39,10 @@
       box.appendChild(input);
     }
     var badge=box.querySelector('.cp-affix');
-    if(!badge){
-      badge=document.createElement('span');
-      badge.setAttribute('aria-hidden','true');
-      box.appendChild(badge);
-    }
-    badge.className='cp-affix'+(info.side==='suffix'?' suffix':'');
-    badge.textContent=info.text;
+    if(!badge){ badge=document.createElement('span'); badge.setAttribute('aria-hidden','true'); box.appendChild(badge); }
+    var cls='cp-affix'+(info.side==='suffix'?' suffix':'');
+    if(badge.className!==cls) badge.className=cls;
+    if(badge.textContent!==info.text) badge.textContent=info.text;
     if(info.side==='prefix' && box.firstChild!==badge) box.insertBefore(badge,input);
     if(info.side==='suffix' && box.lastChild!==badge) box.appendChild(badge);
   }
@@ -77,7 +71,7 @@
     wrap.appendChild(row);
     paintTrack(r);
     r.addEventListener('input',function(){
-      hi.textContent=r.max;
+      if(hi.textContent!==String(r.max)) hi.textContent=r.max;
       paintTrack(r);
       input.value=r.value;
       input.dispatchEvent(new Event('input',{bubbles:true}));
@@ -92,12 +86,27 @@
     });
     if(lblEl){
       try{
-        new MutationObserver(function(){ syncAffix(input,wrap); }).observe(lblEl,{childList:true,characterData:true,subtree:true});
+        new MutationObserver(function(){ if(busy) return; busy=true; syncAffix(input,wrap); busy=false; }).observe(lblEl,{childList:true,characterData:true});
       }catch(e){}
     }
   }
-  function scan(){ document.querySelectorAll('.f input[type="number"]').forEach(enhance); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',scan); else scan();
-  setTimeout(scan,0); window.addEventListener('load',scan);
-  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+  function scan(){
+    if(busy) return;
+    busy=true;
+    try{ document.querySelectorAll('#form .f input[type="number"], .f input[type="number"]').forEach(enhance); }
+    finally{ busy=false; }
+  }
+  function schedule(){
+    if(raf) return;
+    raf=requestAnimationFrame(function(){ raf=0; scan(); });
+  }
+  function start(){
+    scan();
+    var form=document.getElementById('form');
+    if(form){
+      new MutationObserver(schedule).observe(form,{childList:true});
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+  window.addEventListener('load',schedule);
 })();

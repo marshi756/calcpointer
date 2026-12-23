@@ -23,5 +23,5 @@
     paint();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(build,0);}); else setTimeout(build,0);
-  new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
+  var _f=document.getElementById('form'); if(_f && !document.getElementById('cp-metal')){ var _mo=new MutationObserver(function(){ build(); if(document.getElementById('cp-metal')) _mo.disconnect(); }); _mo.observe(_f,{childList:true}); }
 })();

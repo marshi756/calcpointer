@@ -1,5 +1,6 @@
-/* CalcPointer: localized visual breakdown progress bar + principal vs interest donut chart. */
+/* CalcPointer: zero-lag localized breakdown progress bar + donut chart (rAF throttled + change memoized). */
 (function(){
+  var lastKey='', raf=0;
   function getLabels(){
     var l=(document.documentElement.lang||'en').slice(0,2);
     if(l==='ar') return { principal:'أصل المبلغ', interest:'الفائدة', interestShort:'فائدة' };
@@ -19,17 +20,24 @@
   }
   function draw(){
     var res=document.getElementById('res'), panel=res&&res.parentNode; if(!res||!panel) return;
-    var old=document.getElementById('cp-donut'); if(old) old.remove();
-    var oldBar=document.getElementById('cp-bar'); if(oldBar) oldBar.remove();
     var rows=rowsOf(res);
     var interest=pick(rows,/interest|returns|gain|profit|ब्याज|लाभ|रिटर्न|الفائدة|الأرباح|العائد/i,/share|rate|%|दर|प्रतिशत|نسبة/i);
     var principal=pick(rows,/invested|principal|put in|deposit|paid in|you pay in|total paid|निवेश|मूलधन|जमा|अصل|المودع|المبلغ المستثمر/i,/share|%/i);
-    if(!(interest>=0) || !(principal>0)) return;
+    if(!(interest>=0) || !(principal>0)){
+      lastKey='';
+      var old0=document.getElementById('cp-donut'); if(old0) old0.remove();
+      var oldB0=document.getElementById('cp-bar'); if(oldB0) oldB0.remove();
+      return;
+    }
+    var key=Math.round(principal*100)+':'+Math.round(interest*100);
+    if(key===lastKey) return;
+    lastKey=key;
+    var old=document.getElementById('cp-donut'); if(old) old.remove();
+    var oldBar=document.getElementById('cp-bar'); if(oldBar) oldBar.remove();
     var L=getLabels();
     var total=principal+interest, p=principal/total, C=2*Math.PI*54;
     var pPct=Math.round(p*100), iPct=100-pPct;
 
-    /* Sleek visual breakdown progress bar right above #res */
     var bar=document.createElement('div'); bar.id='cp-bar'; bar.className='cp-bar-wrap';
     bar.innerHTML=
       '<div class="cp-bar-track" role="img" aria-label="'+L.principal+' '+pPct+'%, '+L.interest+' '+iPct+'%">'+
@@ -42,7 +50,6 @@
       '</div>';
     panel.insertBefore(bar,res);
 
-    /* Donut chart breakdown */
     var wrap=document.createElement('div'); wrap.id='cp-donut'; wrap.className='donut-wrap';
     wrap.innerHTML=
       '<svg viewBox="0 0 140 140" width="144" height="144" role="img" aria-label="'+L.principal+' '+pPct+'%, '+L.interest+' '+iPct+'%">'+
@@ -58,10 +65,11 @@
       '</div>';
     panel.insertBefore(wrap,res);
   }
+  function schedule(){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; draw(); }); }
   function start(){
     var res=document.getElementById('res'); if(!res) return;
-    new MutationObserver(function(){ draw(); }).observe(res,{childList:true,subtree:true});
+    new MutationObserver(schedule).observe(res,{childList:true});
     draw();
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(start,0); }); else setTimeout(start,0);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();

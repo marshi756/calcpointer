@@ -1,4 +1,4 @@
-/* CalcPointer: slide-out mobile navigation drawer + smooth Light/Dark theme toggle sync. */
+/* CalcPointer: slide-out mobile drawer + smooth Light/Dark sync + instant homepage category tabs. */
 (function(){
   function getLabels(){
     var l=(document.documentElement.lang||'en').slice(0,2);
@@ -67,10 +67,51 @@
     nav.addEventListener('click',function(e){ if(e.target.tagName==='A') set(false); });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') set(false); });
   }
+  function initCatTabs(){
+    var bar=document.getElementById('cp-cat-tabs');
+    if(!bar) return;
+    var tabs=[].slice.call(bar.querySelectorAll('.cp-tab'));
+    var secs=[].slice.call(document.querySelectorAll('.cat-sec'));
+    var active='popular';
+    function apply(tab){
+      if(tab) active=tab;
+      window.CP_ACTIVE_TAB=active;
+      tabs.forEach(function(b){
+        var on=b.getAttribute('data-tab')===active;
+        b.classList.toggle('on',on);
+        b.setAttribute('aria-selected',on?'true':'false');
+      });
+      var q=document.getElementById('cp-search');
+      if(q && q.value.trim()) return;
+      secs.forEach(function(sec){
+        if(active==='all'){ sec.hidden=false; return; }
+        sec.hidden=(sec.id!==active);
+      });
+    }
+    window.CP_APPLY_TAB=function(){ apply(active); };
+    bar.addEventListener('click',function(e){
+      var b=e.target.closest('.cp-tab');
+      if(!b) return;
+      var q=document.getElementById('cp-search');
+      if(q && q.value){ q.value=''; q.dispatchEvent(new Event('input',{bubbles:true})); }
+      apply(b.getAttribute('data-tab'));
+    });
+    // Wire hero quick-access pills to activate matching category tab cleanly
+    document.querySelectorAll('.pills a[href^="#"]').forEach(function(a){
+      a.addEventListener('click',function(){
+        var id=(a.getAttribute('href')||'').slice(1);
+        if(bar.querySelector('[data-tab="'+id+'"]')) apply(id);
+      });
+    });
+    // Respect hash links like /#gulf
+    var h=(location.hash||'').slice(1);
+    if(h && bar.querySelector('[data-tab="'+h+'"]')) apply(h); else apply('popular');
+  }
   function init(){
     var L=getLabels();
     initDrawer(L);
     initThemeSync(L);
+    initCatTabs();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();

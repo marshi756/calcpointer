@@ -1,4 +1,4 @@
-/* CalcPointer: localized "Copy result" button + side-by-side action bar inside Live Summary card. */
+/* CalcPointer: localized "Copy result" button + side-by-side action bar (zero global observer overhead). */
 (function(){
   function getLang(){ return (document.documentElement.lang||'en').slice(0,2); }
   function labels(){
@@ -28,9 +28,9 @@
     });
   }
   function build(){
-    if(!document.body) return;
+    if(!document.body) return false;
     var print=document.querySelector('.btn-print');
-    if(!print || document.getElementById('cp-copy')) return;
+    if(!print || document.getElementById('cp-copy')) return !!document.getElementById('cp-copy');
     var L=labels();
     var bar=document.createElement('div'); bar.className='cp-result-actions';
     var b=document.createElement('button'); b.type='button'; b.id='cp-copy'; b.className='copy-result-btn';
@@ -43,14 +43,7 @@
     parent.insertBefore(bar,print);
     bar.appendChild(print);
     bar.appendChild(b);
+    return true;
   }
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',function(){
-      build();
-      if(document.body) new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
-    });
-  } else {
-    build();
-    if(document.body) new MutationObserver(build).observe(document.body,{childList:true,subtree:true});
-  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
 })();
