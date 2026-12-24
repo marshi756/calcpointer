@@ -2,464 +2,200 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://calcpointer.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/about.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/currency-converter.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/age-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/gold-price-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-currency-converter.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/compound-interest-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-gst-vat-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/sip-investment-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-hijri-gregorian-date-converter.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/retirement-savings-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-kuwait-end-of-service-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/mortgage-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-qatar-end-of-service-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/auto-loan-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-saudi-end-of-service-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/credit-card-payoff-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-saudi-overtime-pay-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/hourly-to-salary-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-uae-gratuity-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/salary-raise-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar-zakat-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/vat-sales-tax-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/ar.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <loc>https://calcpointer.com/profit-margin-roi-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://calcpointer.com/freelance-rate-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://calcpointer.com/bmi-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/calorie-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/car-loan-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/cgpa-to-percentage-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/compound-interest-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/contact.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/currency-converter.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/date-difference-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/discount-and-sales-tax-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/fd-rd-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/gas-fuel-cost-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/gold-rate-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/gpa-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/gratuity-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/gst-vat-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/gulf-end-of-service-comparison.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-bmi-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-currency-converter.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-fd-rd-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-gratuity-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-gst-vat-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-loan-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-percentage-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi-sip-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/hi.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/hijri-gregorian-date-converter.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/bmr-calorie-tdee-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/home-affordability-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/body-fat-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/hourly-to-salary-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/sleep-cycle-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/hra-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/electricity-cost-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/india-gratuity-guide.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/fuel-cost-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/india-gst-rates-guide.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/construction-area-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/investment-return-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/global-severance-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/kuwait-end-of-service-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://calcpointer.com/loan-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/mortgage-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/oman-bahrain-end-of-service-guide.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/paint-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/percent-change-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/percentage-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/pregnancy-due-date-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/privacy.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/qatar-end-of-service-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/qatar-kuwait-end-of-service-guide.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/quadratic-equation-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/recipe-scaler.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/saudi-end-of-service-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/saudi-end-of-service-guide.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/saudi-overtime-pay-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/saudi-vacation-salary-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://calcpointer.com/savings-goal-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/sip-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/percentage-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/square-footage-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/age-date-difference-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/terms.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/tile-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://calcpointer.com/time-zone-converter.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/tip-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/uae-gratuity-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/uae-gratuity-guide.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/uk-stamp-duty-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://calcpointer.com/unit-converter.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/unit-price-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/tip-bill-split-calculator.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/us-federal-income-tax-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://calcpointer.com/whats-new.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/about.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://calcpointer.com/zakat-calculator.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://calcpointer.com/contact.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://calcpointer.com/privacy.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://calcpointer.com/terms.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>

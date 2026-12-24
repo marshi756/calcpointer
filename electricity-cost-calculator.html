@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Electricity &amp; Appliance Power Cost Calculator | CalcPointer</title>
+  <meta name="description" content="Calculate electricity cost and kWh energy usage for home appliances, AC units, EV chargers, heaters, and PCs using your local per-kWh utility rate.">
+  <link rel="canonical" href="https://calcpointer.com/electricity-cost-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Home Electricity &amp; Appliance Power Cost Calculator | CalcPointer">
+  <meta property="og:description" content="Calculate electricity cost and kWh energy usage for home appliances, AC units, EV chargers, heaters, and PCs using your local per-kWh utility rate.">
+  <meta property="og:url" content="https://calcpointer.com/electricity-cost-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Home Electricity &amp; Appliance Power Cost Calculator | CalcPointer">
+  <meta name="twitter:description" content="Calculate electricity cost and kWh energy usage for home appliances, AC units, EV chargers, heaters, and PCs using your local per-kWh utility rate.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Home Electricity & Appliance Power Cost Calculator","url":"https://calcpointer.com/electricity-cost-calculator.html","applicationCategory":"Home, Auto & Energy","operatingSystem":"Web","description":"Calculate electricity cost and kWh energy usage for home appliances, AC units, EV chargers, heaters, and PCs using your local per-kWh utility rate.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Home, Auto & Energy","item":"https://calcpointer.com/#cat-home"},{"@type":"ListItem","position":3,"name":"Electricity Cost","item":"https://calcpointer.com/electricity-cost-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a typical standby device (“vampire power”) cost?","acceptedAnswer":{"@type":"Answer","text":"A single router, smart TV, or console idling at 10 watts continuously consumes 87.6 kWh/year—around $14 to $25 annually depending on local rates. Across a dozen devices, standby draw adds up fast."}},{"@type":"Question","name":"What is the difference between kW and kWh?","acceptedAnswer":{"@type":"Answer","text":"Kilowatt (kW) measures the rate of power draw at one instant (like speed in km/h). Kilowatt-hour (kWh) measures total energy consumed over time (like total distance traveled)."}},{"@type":"Question","name":"Do utility companies charge time-of-use rates?","acceptedAnswer":{"@type":"Answer","text":"Many utilities charge higher peak rates in late afternoon/evening and discounted off-peak rates overnight. Run dishwashers, laundry, and EV chargers during off-peak hours to cut costs significantly."}},{"@type":"Question","name":"How do I check actual real-world appliance wattage?","acceptedAnswer":{"@type":"Answer","text":"For plug-in devices, an inexpensive plug-in watt meter measures exact live draw and cumulative kWh over a 24-hour cycle—especially accurate for refrigerators and variable-speed PCs."}}]}</script>
+</head>
+<body data-calc="electricity">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Categories</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <label for="cp-cur" class="skip-link">Select currency</label>
+      <select id="cp-cur" class="cur-select" aria-label="Display currency"><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option></select>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/#cat-home">Home, Auto &amp; Energy</a> <span aria-hidden="true">/</span>
+      <span>Electricity Cost</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Home Electricity &amp; Appliance Power Cost Calculator</h1>
+      <p class="page-lead">Calculate electricity cost and kWh energy usage for home appliances, AC units, EV chargers, heaters, and PCs using your local per-kWh utility rate.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      
+    <div class="field">
+      <label for="f-watts">Appliance Power Rating</label>
+      <div class="input-wrap"><input type="number" id="f-watts" value="1500" min="1" max="50000" step="10" inputmode="decimal"><span class="affix end">W</span></div>
+      <input type="range" id="s-f-watts" data-sync="f-watts" min="1" max="5000" step="50" value="1500" aria-label="Appliance Power Rating slider">
+      
+    </div>
+      
+    <div class="field">
+      <label for="f-hours">Daily Usage Time</label>
+      <div class="input-wrap"><input type="number" id="f-hours" value="4" min="0.1" max="24" step="0.5" inputmode="decimal"><span class="affix end">hrs</span></div>
+      <input type="range" id="s-f-hours" data-sync="f-hours" min="0.1" max="24" step="0.5" value="4" aria-label="Daily Usage Time slider">
+      
+    </div>
+      
+    <div class="field">
+      <label for="f-rate">Electricity Rate (per kWh)</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-rate" value="0.18" min="0.01" max="5" step="0.01" inputmode="decimal">
+      </div>
+      
+      <div class="hint">Typical: US $0.16 · UK £0.24 · EU €0.32 · AU A$0.30</div>
+    </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Clear / Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-home" href="/fuel-cost-calculator.html" data-k="trip fuel cost &amp; mpg / l100km mileage calculator trip fuel cost one-way and round-trip gas cost across l/100km, km/l, and us mpg. fuel cost calculator gas trip mileage mpg l100km kml road trip petrol diesel economy commute home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-3-3"/></svg></span>
+    <span class="tool-body">
+      <strong>Trip Fuel Cost</strong>
+      <small>One-way and round-trip gas cost across L/100km, km/L, and US MPG.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/construction-area-calculator.html" data-k="concrete, flooring, tile &amp; paint area calculator construction &amp; area area (m² &amp; sq ft), concrete volume (m³ &amp; yd³), waste factor, and budget. construction area calculator concrete volume tile flooring paint square meters square feet cubic yard waste allowance home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+    <span class="tool-body">
+      <strong>Construction &amp; Area</strong>
+      <small>Area (m² &amp; sq ft), concrete volume (m³ &amp; yd³), waste factor, and budget.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/mortgage-calculator.html" data-k="mortgage &amp; home affordability calculator mortgage calculator monthly piti payment, total interest cost, and 28% suggested gross income. mortgage calculator home affordability loan payment piti down payment interest rate property tax insurance house finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>
+    <span class="tool-body">
+      <strong>Mortgage Calculator</strong>
+      <small>Monthly PITI payment, total interest cost, and 28% suggested gross income.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/auto-loan-calculator.html" data-k="auto loan &amp; monthly car payment calculator auto loan calculator monthly payment, trade-in tax credit, total interest, and all-in vehicle cost. auto loan calculator car payment vehicle finance trade in down payment apr sales tax monthly installment home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M3 17h18"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Auto Loan Calculator</strong>
+      <small>Monthly payment, trade-in tax credit, total interest, and all-in vehicle cost.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/savings-goal-calculator.html" data-k="savings goal &amp; emergency fund calculator savings goal find the exact monthly deposit needed to reach any target balance on time. savings goal calculator emergency fund monthly deposit target house deposit travel wedding apy finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Savings Goal</strong>
+      <small>Find the exact monthly deposit needed to reach any target balance on time.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Calculator</strong>
+      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/unit-converter.html" data-k="universal metric &amp; imperial unit converter unit converter convert length, distance, weight, temperature, floor area, and volume fast. unit converter metric imperial meters feet km miles kg lb celsius fahrenheit sqm sqft liters gallons everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M14 6l2 2M11 9l2 2M8 12l2 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Unit Converter</strong>
+      <small>Convert length, distance, weight, temperature, floor area, and volume fast.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/vat-sales-tax-calculator.html" data-k="global vat, gst &amp; sales tax calculator (add &amp; remove) vat / gst &amp; sales tax forward (add tax) and reverse (extract embedded tax) for any rate worldwide. vat calculator gst sales tax reverse vat remove add tax hst uk eu australia canada us invoice receipt tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3l-3 2-2-2-2 2-2-2-2 2-3-2z"/><path d="M9 9h6M9 13h6"/></svg></span>
+    <span class="tool-body">
+      <strong>VAT / GST &amp; Sales Tax</strong>
+      <small>Forward (add tax) and reverse (extract embedded tax) for any rate worldwide.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Converts any appliance wattage, daily runtime, and utility kWh tariff into daily, monthly, and annual electricity costs.</li><li>Shows total kilowatt-hours (kWh) consumed per day and per year so you can spot hidden energy hogs immediately.</li><li>Works globally in any currency—simply enter the per-kWh rate printed on your local power bill.</li><li>Ideal for estimating costs of air conditioners, EV chargers, space heaters, gaming PCs, refrigerators, and home-office setups.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Electricity Cost Calculator Works</h2>
+      <p>Electricity bills charge you by kilowatt-hours (kWh)—a unit measuring 1,000 watts of power running continuously for one hour. While small LED lightbulbs consume barely 8–10 watts, heating and cooling appliances like space heaters (1,500 W), dryers (3,000 W), and central AC units pull thousands of watts and quietly dominate monthly utility bills.</p><p>Find your device’s wattage printed on its rear nameplate, sticker, or spec sheet. If a label lists voltage (V) and amps (A) instead, simply multiply Volts × Amps to get Watts. Enter how many hours per day the appliance actually runs under load, followed by your utility price per kWh (for example, $0.16 in the US, £0.24 in the UK, €0.32 in the EU, or A$0.30 in Australia).</p><p>The calculator instantly outputs daily energy in kWh, monthly cost (30 days), and full annual cost (365 days). You can use that annual figure to calculate the real payback period of upgrading to an energy-efficient heat pump, inverter AC, or ENERGY STAR refrigerator.</p><p>Keep in mind that thermostatic appliances—like fridges, water heaters, and air conditioners—cycle their compressors on and off rather than running at full nameplate wattage 100% of the time.</p><p>When shopping for replacements, comparing annual kWh totals side by side makes it easy to spot higher-efficiency models whose lower utility bills repay a slightly higher upfront sticker price within just a few years.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">kWh per Day  = (Watts × Hours per Day) ÷ 1,000<br>Daily Cost   = kWh per Day × Rate per kWh<br>Monthly Cost = Daily Cost × 30  |  Annual Cost = Daily Cost × 365</div>
+      <p>If an appliance lists Amps and Volts, Watts = Volts × Amps (e.g., 120V × 10A = 1,200W).</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: Running a 1,500W Space Heater 6 Hours Daily at $0.18/kWh</h3><p style="margin:0;">Daily usage = (1,500 × 6) ÷ 1,000 = 9.0 kWh. Daily cost is $1.62, which adds up to $48.60 per month or $591/year if used year-round.</p></div><div class="example-box"><h3>Example 2: Gaming PC / Workstation (350W avg, 5 hrs/day, £0.24/kWh)</h3><p style="margin:0;">Daily consumption = 1.75 kWh. Cost per day is £0.42, monthly cost is £12.60, and annual electricity cost totals £153.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>How much does a typical standby device (“vampire power”) cost?</summary><p>A single router, smart TV, or console idling at 10 watts continuously consumes 87.6 kWh/year—around $14 to $25 annually depending on local rates. Across a dozen devices, standby draw adds up fast.</p></details><details class="faq-item"><summary>What is the difference between kW and kWh?</summary><p>Kilowatt (kW) measures the rate of power draw at one instant (like speed in km/h). Kilowatt-hour (kWh) measures total energy consumed over time (like total distance traveled).</p></details><details class="faq-item"><summary>Do utility companies charge time-of-use rates?</summary><p>Many utilities charge higher peak rates in late afternoon/evening and discounted off-peak rates overnight. Run dishwashers, laundry, and EV chargers during off-peak hours to cut costs significantly.</p></details><details class="faq-item"><summary>How do I check actual real-world appliance wattage?</summary><p>For plug-in devices, an inexpensive plug-in watt meter measures exact live draw and cumulative kWh over a 24-hour cycle—especially accurate for refrigerators and variable-speed PCs.</p></details>
+    </article>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Built for global accuracy.</span>
+      <span>Results are for educational planning &mdash; not financial, tax, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="/currencies.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>

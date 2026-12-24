@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip &amp; Restaurant Bill Split Calculator | CalcPointer</title>
+  <meta name="description" content="Calculate restaurant tip amounts, grand totals, and exact per-person bill splits in any global currency with instant sliders.">
+  <link rel="canonical" href="https://calcpointer.com/tip-bill-split-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Tip &amp; Restaurant Bill Split Calculator | CalcPointer">
+  <meta property="og:description" content="Calculate restaurant tip amounts, grand totals, and exact per-person bill splits in any global currency with instant sliders.">
+  <meta property="og:url" content="https://calcpointer.com/tip-bill-split-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tip &amp; Restaurant Bill Split Calculator | CalcPointer">
+  <meta name="twitter:description" content="Calculate restaurant tip amounts, grand totals, and exact per-person bill splits in any global currency with instant sliders.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tip & Restaurant Bill Split Calculator","url":"https://calcpointer.com/tip-bill-split-calculator.html","applicationCategory":"Everyday Utilities","operatingSystem":"Web","description":"Calculate restaurant tip amounts, grand totals, and exact per-person bill splits in any global currency with instant sliders.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Everyday Utilities","item":"https://calcpointer.com/#cat-tools"},{"@type":"ListItem","position":3,"name":"Tip & Bill Split","item":"https://calcpointer.com/tip-bill-split-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I tip on the pre-tax subtotal or after-tax total?","acceptedAnswer":{"@type":"Answer","text":"Etiquette guides generally recommend calculating gratuity on the pre-tax subtotal, though tipping on the total is also common for simplicity."}},{"@type":"Question","name":"What is typical tipping etiquette internationally?","acceptedAnswer":{"@type":"Answer","text":"North America expects 15%–20%; UK and Western Europe commonly round up or leave 10% when no service charge is added; Japan and much of East Asia generally do not expect tips."}}]}</script>
+</head>
+<body data-calc="tip">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Categories</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <label for="cp-cur" class="skip-link">Select currency</label>
+      <select id="cp-cur" class="cur-select" aria-label="Display currency"><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option></select>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/#cat-tools">Everyday Utilities</a> <span aria-hidden="true">/</span>
+      <span>Tip &amp; Bill Split</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Tip &amp; Restaurant Bill Split Calculator</h1>
+      <p class="page-lead">Calculate restaurant tip amounts, grand totals, and exact per-person bill splits in any global currency with instant sliders.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      
+    <div class="field">
+      <label for="f-bill">Bill Subtotal</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-bill" value="180" min="1" max="100000" step="1" inputmode="decimal">
+      </div>
+      
+      
+    </div>
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-tip">Tip Percentage</label>
+      <div class="input-wrap">
+        <input type="number" id="f-tip" value="18" min="0" max="50" step="1" inputmode="decimal">
+        <span class="affix end">%</span>
+      </div>
+      <input type="range" id="s-f-tip" data-sync="f-tip" min="0" max="30" step="1" value="18" aria-label="Tip Percentage slider">
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-people">Number of People</label>
+      <div class="input-wrap"><input type="number" id="f-people" value="4" min="1" max="50" step="1" inputmode="decimal"><span class="affix end">ppl</span></div>
+      
+      
+    </div>
+      </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Clear / Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-business" href="/vat-sales-tax-calculator.html" data-k="global vat, gst &amp; sales tax calculator (add &amp; remove) vat / gst &amp; sales tax forward (add tax) and reverse (extract embedded tax) for any rate worldwide. vat calculator gst sales tax reverse vat remove add tax hst uk eu australia canada us invoice receipt tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3l-3 2-2-2-2 2-2-2-2 2-3-2z"/><path d="M9 9h6M9 13h6"/></svg></span>
+    <span class="tool-body">
+      <strong>VAT / GST &amp; Sales Tax</strong>
+      <small>Forward (add tax) and reverse (extract embedded tax) for any rate worldwide.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Calculator</strong>
+      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
+    </span>
+  </a><a class="tool-card c-metals" href="/currency-converter.html" data-k="universal currency converter (165+ live rates) currency converter convert 165+ world currencies instantly with live mid-market fx rates and matrix. currency converter fx exchange rate usd eur gbp cad aud jpy inr sar aed live money transfer forex international currency &amp; metals">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg></span>
+    <span class="tool-body">
+      <strong>Currency Converter</strong>
+      <small>Convert 165+ world currencies instantly with live mid-market FX rates and matrix.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/fuel-cost-calculator.html" data-k="trip fuel cost &amp; mpg / l100km mileage calculator trip fuel cost one-way and round-trip gas cost across l/100km, km/l, and us mpg. fuel cost calculator gas trip mileage mpg l100km kml road trip petrol diesel economy commute home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-3-3"/></svg></span>
+    <span class="tool-body">
+      <strong>Trip Fuel Cost</strong>
+      <small>One-way and round-trip gas cost across L/100km, km/L, and US MPG.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/time-zone-converter.html" data-k="world time zone converter for remote teams time zone converter convert meeting and flight times globally with automatic day-shift indicators. time zone converter world clock utc gmt est pst london new york dubai tokyo sydney meeting planner everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+    <span class="tool-body">
+      <strong>Time Zone Converter</strong>
+      <small>Convert meeting and flight times globally with automatic day-shift indicators.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/unit-converter.html" data-k="universal metric &amp; imperial unit converter unit converter convert length, distance, weight, temperature, floor area, and volume fast. unit converter metric imperial meters feet km miles kg lb celsius fahrenheit sqm sqft liters gallons everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M14 6l2 2M11 9l2 2M8 12l2 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Unit Converter</strong>
+      <small>Convert length, distance, weight, temperature, floor area, and volume fast.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/age-date-difference-calculator.html" data-k="exact age &amp; date difference calculator age &amp; date difference years, months, days, weeks, and hours between any two calendar dates. age calculator date difference days between dates countdown birthday tenure duration weeks hours everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+    <span class="tool-body">
+      <strong>Age &amp; Date Difference</strong>
+      <small>Years, months, days, weeks, and hours between any two calendar dates.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/hourly-to-salary-calculator.html" data-k="hourly to annual salary &amp; paycheck calculator hourly to salary convert hourly wages to gross and net annual, monthly, and bi-weekly pay. hourly to salary calculator paycheck wage annual monthly biweekly net take home pay tax rate tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2M2 9h20"/></svg></span>
+    <span class="tool-body">
+      <strong>Hourly to Salary</strong>
+      <small>Convert hourly wages to gross and net annual, monthly, and bi-weekly pay.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Instantly splits restaurant bills, coffee rounds, or group travel expenses evenly across any party size.</li><li>Breaks down tip amount, grand total, tip per person, and final share per person in one clean card.</li><li>Works in any global currency using the header selector.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Tip &amp; Bill Split Calculator Works</h2>
+      <p>Dining with friends or colleagues is easier when everyone sees the exact split without awkward phone math. Enter the pre-tip bill subtotal, choose your preferred gratuity percentage (customary ranges run 10%–12% in Europe/UK service optional, 15%–20% in the US/Canada, and 0%–5% where service is included), and select the number of diners.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Tip Amount       = Bill × (Tip % ÷ 100)<br>Total per Person = (Bill + Tip Amount) ÷ Number of People</div>
+      <p>Check your receipt before tipping—some restaurants automatically add a service charge for larger parties.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example: $180 Dinner Split 4 Ways with 18% Tip</h3><p style="margin:0;">Tip = $32.40. Grand total = $212.40. Each person pays $53.10 ($45.00 food + $8.10 tip).</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>Should I tip on the pre-tax subtotal or after-tax total?</summary><p>Etiquette guides generally recommend calculating gratuity on the pre-tax subtotal, though tipping on the total is also common for simplicity.</p></details><details class="faq-item"><summary>What is typical tipping etiquette internationally?</summary><p>North America expects 15%–20%; UK and Western Europe commonly round up or leave 10% when no service charge is added; Japan and much of East Asia generally do not expect tips.</p></details>
+    </article>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Built for global accuracy.</span>
+      <span>Results are for educational planning &mdash; not financial, tax, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="/currencies.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>

@@ -12,54 +12,6 @@
         {
           "key": "Content-Type",
           "value": "application/xml; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/ads.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
-      "source": "/robots.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
-      "source": "/service-worker.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/rules.json",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, must-revalidate"
         }
       ]
     },
@@ -71,411 +23,350 @@
           "value": "nosniff"
         },
         {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(style.css|app.js|currencies.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
         }
       ]
     }
   ],
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.calcpointer.com"
-        }
-      ],
-      "destination": "https://calcpointer.com/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/about",
-      "destination": "/about.html",
-      "permanent": true
-    },
-    {
-      "source": "/age-calculator",
-      "destination": "/age-calculator.html",
-      "permanent": true
-    },
-    {
       "source": "/ar",
-      "destination": "/ar.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-currency-converter",
-      "destination": "/ar-currency-converter.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-gst-vat-calculator",
-      "destination": "/ar-gst-vat-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-hijri-gregorian-date-converter",
-      "destination": "/ar-hijri-gregorian-date-converter.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-kuwait-end-of-service-calculator",
-      "destination": "/ar-kuwait-end-of-service-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-qatar-end-of-service-calculator",
-      "destination": "/ar-qatar-end-of-service-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-saudi-end-of-service-calculator",
-      "destination": "/ar-saudi-end-of-service-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-saudi-overtime-pay-calculator",
-      "destination": "/ar-saudi-overtime-pay-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-uae-gratuity-calculator",
-      "destination": "/ar-uae-gratuity-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar-zakat-calculator",
-      "destination": "/ar-zakat-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/bmi-calculator",
-      "destination": "/bmi-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/calorie-calculator",
-      "destination": "/calorie-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/car-loan-calculator",
-      "destination": "/car-loan-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/cgpa-to-percentage-calculator",
-      "destination": "/cgpa-to-percentage-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/compound-interest-calculator",
-      "destination": "/compound-interest-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html",
-      "permanent": true
-    },
-    {
-      "source": "/currency-converter",
-      "destination": "/currency-converter.html",
-      "permanent": true
-    },
-    {
-      "source": "/date-difference-calculator",
-      "destination": "/date-difference-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/discount-and-sales-tax-calculator",
-      "destination": "/discount-and-sales-tax-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/fd-rd-calculator",
-      "destination": "/fd-rd-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/gas-fuel-cost-calculator",
-      "destination": "/gas-fuel-cost-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/gold-rate-calculator",
-      "destination": "/gold-rate-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/gpa-calculator",
-      "destination": "/gpa-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/gratuity-calculator",
-      "destination": "/gratuity-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/gst-vat-calculator",
-      "destination": "/gst-vat-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/gulf-end-of-service-comparison",
-      "destination": "/gulf-end-of-service-comparison.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi",
-      "destination": "/hi.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-bmi-calculator",
-      "destination": "/hi-bmi-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-currency-converter",
-      "destination": "/hi-currency-converter.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-fd-rd-calculator",
-      "destination": "/hi-fd-rd-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-gratuity-calculator",
-      "destination": "/hi-gratuity-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-gst-vat-calculator",
-      "destination": "/hi-gst-vat-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-loan-calculator",
-      "destination": "/hi-loan-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-percentage-calculator",
-      "destination": "/hi-percentage-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hi-sip-calculator",
-      "destination": "/hi-sip-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hijri-gregorian-date-converter",
-      "destination": "/hijri-gregorian-date-converter.html",
-      "permanent": true
-    },
-    {
-      "source": "/home-affordability-calculator",
-      "destination": "/home-affordability-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hourly-to-salary-calculator",
-      "destination": "/hourly-to-salary-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/hra-calculator",
-      "destination": "/hra-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/index.html",
       "destination": "/",
       "permanent": true
     },
     {
-      "source": "/india-gratuity-guide",
-      "destination": "/india-gratuity-guide.html",
+      "source": "/ar.html",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/india-gst-rates-guide",
-      "destination": "/india-gst-rates-guide.html",
+      "source": "/ar/:path*",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/investment-return-calculator",
-      "destination": "/investment-return-calculator.html",
+      "source": "/ar-currency-converter.html",
+      "destination": "/currency-converter.html",
       "permanent": true
     },
     {
-      "source": "/kuwait-end-of-service-calculator",
-      "destination": "/kuwait-end-of-service-calculator.html",
+      "source": "/ar-gst-vat-calculator.html",
+      "destination": "/vat-sales-tax-calculator.html",
       "permanent": true
     },
     {
-      "source": "/loan-calculator",
-      "destination": "/loan-calculator.html",
+      "source": "/ar-hijri-gregorian-date-converter.html",
+      "destination": "/age-date-difference-calculator.html",
       "permanent": true
     },
     {
-      "source": "/mortgage-calculator",
-      "destination": "/mortgage-calculator.html",
+      "source": "/ar-kuwait-end-of-service-calculator.html",
+      "destination": "/global-severance-calculator.html",
       "permanent": true
     },
     {
-      "source": "/oman-bahrain-end-of-service-guide",
-      "destination": "/oman-bahrain-end-of-service-guide.html",
+      "source": "/ar-qatar-end-of-service-calculator.html",
+      "destination": "/global-severance-calculator.html",
       "permanent": true
     },
     {
-      "source": "/paint-calculator",
-      "destination": "/paint-calculator.html",
+      "source": "/ar-saudi-end-of-service-calculator.html",
+      "destination": "/global-severance-calculator.html",
       "permanent": true
     },
     {
-      "source": "/percent-change-calculator",
-      "destination": "/percent-change-calculator.html",
+      "source": "/ar-saudi-overtime-pay-calculator.html",
+      "destination": "/hourly-to-salary-calculator.html",
       "permanent": true
     },
     {
-      "source": "/percentage-calculator",
+      "source": "/ar-uae-gratuity-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/ar-zakat-calculator.html",
       "destination": "/percentage-calculator.html",
       "permanent": true
     },
     {
-      "source": "/pregnancy-due-date-calculator",
-      "destination": "/pregnancy-due-date-calculator.html",
+      "source": "/hi",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/privacy",
-      "destination": "/privacy.html",
+      "source": "/hi.html",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/qatar-end-of-service-calculator",
-      "destination": "/qatar-end-of-service-calculator.html",
+      "source": "/hi/:path*",
+      "destination": "/",
       "permanent": true
     },
     {
-      "source": "/qatar-kuwait-end-of-service-guide",
-      "destination": "/qatar-kuwait-end-of-service-guide.html",
+      "source": "/hi-bmi-calculator.html",
+      "destination": "/bmi-calculator.html",
       "permanent": true
     },
     {
-      "source": "/quadratic-equation-calculator",
-      "destination": "/quadratic-equation-calculator.html",
+      "source": "/hi-currency-converter.html",
+      "destination": "/currency-converter.html",
       "permanent": true
     },
     {
-      "source": "/recipe-scaler",
-      "destination": "/recipe-scaler.html",
+      "source": "/hi-fd-rd-calculator.html",
+      "destination": "/compound-interest-calculator.html",
       "permanent": true
     },
     {
-      "source": "/saudi-end-of-service-calculator",
-      "destination": "/saudi-end-of-service-calculator.html",
+      "source": "/hi-gratuity-calculator.html",
+      "destination": "/global-severance-calculator.html",
       "permanent": true
     },
     {
-      "source": "/saudi-end-of-service-guide",
-      "destination": "/saudi-end-of-service-guide.html",
+      "source": "/hi-gst-vat-calculator.html",
+      "destination": "/vat-sales-tax-calculator.html",
       "permanent": true
     },
     {
-      "source": "/saudi-overtime-pay-calculator",
-      "destination": "/saudi-overtime-pay-calculator.html",
+      "source": "/hi-loan-calculator.html",
+      "destination": "/loan-calculator.html",
       "permanent": true
     },
     {
-      "source": "/saudi-vacation-salary-calculator",
-      "destination": "/saudi-vacation-salary-calculator.html",
+      "source": "/hi-percentage-calculator.html",
+      "destination": "/percentage-calculator.html",
       "permanent": true
     },
     {
-      "source": "/savings-goal-calculator",
-      "destination": "/savings-goal-calculator.html",
+      "source": "/hi-sip-calculator.html",
+      "destination": "/sip-investment-calculator.html",
       "permanent": true
     },
     {
-      "source": "/sip-calculator",
-      "destination": "/sip-calculator.html",
+      "source": "/gold-rate-calculator.html",
+      "destination": "/gold-price-calculator.html",
       "permanent": true
     },
     {
-      "source": "/square-footage-calculator",
-      "destination": "/square-footage-calculator.html",
+      "source": "/sip-calculator.html",
+      "destination": "/sip-investment-calculator.html",
       "permanent": true
     },
     {
-      "source": "/terms",
-      "destination": "/terms.html",
+      "source": "/car-loan-calculator.html",
+      "destination": "/auto-loan-calculator.html",
       "permanent": true
     },
     {
-      "source": "/tile-calculator",
-      "destination": "/tile-calculator.html",
+      "source": "/gst-vat-calculator.html",
+      "destination": "/vat-sales-tax-calculator.html",
       "permanent": true
     },
     {
-      "source": "/time-zone-converter",
-      "destination": "/time-zone-converter.html",
+      "source": "/discount-and-sales-tax-calculator.html",
+      "destination": "/vat-sales-tax-calculator.html",
       "permanent": true
     },
     {
-      "source": "/tip-calculator",
-      "destination": "/tip-calculator.html",
+      "source": "/calorie-calculator.html",
+      "destination": "/bmr-calorie-tdee-calculator.html",
       "permanent": true
     },
     {
-      "source": "/uae-gratuity-calculator",
-      "destination": "/uae-gratuity-calculator.html",
+      "source": "/gas-fuel-cost-calculator.html",
+      "destination": "/fuel-cost-calculator.html",
       "permanent": true
     },
     {
-      "source": "/uae-gratuity-guide",
-      "destination": "/uae-gratuity-guide.html",
+      "source": "/square-footage-calculator.html",
+      "destination": "/construction-area-calculator.html",
       "permanent": true
     },
     {
-      "source": "/uk-stamp-duty-calculator",
-      "destination": "/uk-stamp-duty-calculator.html",
+      "source": "/tile-calculator.html",
+      "destination": "/construction-area-calculator.html",
       "permanent": true
     },
     {
-      "source": "/unit-converter",
+      "source": "/paint-calculator.html",
+      "destination": "/construction-area-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/gratuity-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/saudi-end-of-service-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/uae-gratuity-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/qatar-end-of-service-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/kuwait-end-of-service-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/gulf-end-of-service-comparison.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/saudi-overtime-pay-calculator.html",
+      "destination": "/hourly-to-salary-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/saudi-vacation-salary-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/home-affordability-calculator.html",
+      "destination": "/mortgage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/investment-return-calculator.html",
+      "destination": "/compound-interest-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/fd-rd-calculator.html",
+      "destination": "/compound-interest-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/age-calculator.html",
+      "destination": "/age-date-difference-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/date-difference-calculator.html",
+      "destination": "/age-date-difference-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/percent-change-calculator.html",
+      "destination": "/percentage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/tip-calculator.html",
+      "destination": "/tip-bill-split-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/uk-stamp-duty-calculator.html",
+      "destination": "/mortgage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/us-federal-income-tax-calculator.html",
+      "destination": "/hourly-to-salary-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/hra-calculator.html",
+      "destination": "/hourly-to-salary-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/zakat-calculator.html",
+      "destination": "/percentage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/hijri-gregorian-date-converter.html",
+      "destination": "/age-date-difference-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/india-gratuity-guide.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/india-gst-rates-guide.html",
+      "destination": "/vat-sales-tax-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/saudi-end-of-service-guide.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/uae-gratuity-guide.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/qatar-kuwait-end-of-service-guide.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/oman-bahrain-end-of-service-guide.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/whats-new.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/cgpa-to-percentage-calculator.html",
+      "destination": "/percentage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/gpa-calculator.html",
+      "destination": "/percentage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/pregnancy-due-date-calculator.html",
+      "destination": "/age-date-difference-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/quadratic-equation-calculator.html",
+      "destination": "/percentage-calculator.html",
+      "permanent": true
+    },
+    {
+      "source": "/recipe-scaler.html",
       "destination": "/unit-converter.html",
       "permanent": true
     },
     {
-      "source": "/unit-price-calculator",
-      "destination": "/unit-price-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/us-federal-income-tax-calculator",
-      "destination": "/us-federal-income-tax-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/whats-new",
-      "destination": "/whats-new.html",
-      "permanent": true
-    },
-    {
-      "source": "/zakat-calculator",
-      "destination": "/zakat-calculator.html",
+      "source": "/unit-price-calculator.html",
+      "destination": "/profit-margin-roi-calculator.html",
       "permanent": true
     }
   ]

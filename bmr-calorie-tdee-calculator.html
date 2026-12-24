@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMR &amp; Daily Calorie Intake (TDEE) Calculator | CalcPointer</title>
+  <meta name="description" content="Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), fat-loss calories, muscle-gain target, and protein goal using Mifflin-St Jeor.">
+  <link rel="canonical" href="https://calcpointer.com/bmr-calorie-tdee-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="BMR &amp; Daily Calorie Intake (TDEE) Calculator | CalcPointer">
+  <meta property="og:description" content="Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), fat-loss calories, muscle-gain target, and protein goal using Mifflin-St Jeor.">
+  <meta property="og:url" content="https://calcpointer.com/bmr-calorie-tdee-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BMR &amp; Daily Calorie Intake (TDEE) Calculator | CalcPointer">
+  <meta name="twitter:description" content="Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), fat-loss calories, muscle-gain target, and protein goal using Mifflin-St Jeor.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BMR & Daily Calorie Intake (TDEE) Calculator","url":"https://calcpointer.com/bmr-calorie-tdee-calculator.html","applicationCategory":"Health & Wellness","operatingSystem":"Web","description":"Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), fat-loss calories, muscle-gain target, and protein goal using Mifflin-St Jeor.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Health & Wellness","item":"https://calcpointer.com/#cat-health"},{"@type":"ListItem","position":3,"name":"BMR & Calorie (TDEE)","item":"https://calcpointer.com/bmr-calorie-tdee-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to eat below my BMR when trying to lose weight?","acceptedAnswer":{"@type":"Answer","text":"Short-term moderate deficits slightly below maintenance are fine, though chronically eating very low calories (generally under 1,200 kcal/day for women or 1,500 kcal/day for men without medical supervision) risks fatigue, muscle loss, and nutrient gaps."}},{"@type":"Question","name":"Why does my weight fluctuate by 1–2 kg from day to day?","acceptedAnswer":{"@type":"Answer","text":"Daily scale swings reflect water retention, sodium intake, carbohydrate glycogen storage, digestion, and hormones—not rapid fat gain or loss. Track a 7-day rolling average instead of reacting to single mornings."}},{"@type":"Question","name":"Why is protein highlighted alongside calories?","acceptedAnswer":{"@type":"Answer","text":"Adequate protein (roughly 1.4–2.0 g per kg of body weight) keeps you fuller longer, burns slightly more energy during digestion, and preserves lean muscle tissue during a calorie deficit."}},{"@type":"Question","name":"Should I eat back all the calories my smartwatch reports for workouts?","acceptedAnswer":{"@type":"Answer","text":"Wearable calorie-burn estimates frequently overestimate workout expenditure by 20% to 40%. Since your activity multiplier already accounts for routine exercise, avoid automatically eating back logged exercise calories."}}]}</script>
+</head>
+<body data-calc="tdee">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Categories</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <label for="cp-cur" class="skip-link">Select currency</label>
+      <select id="cp-cur" class="cur-select" aria-label="Display currency"><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option><option value="undefined">undefined undefined</option></select>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/#cat-health">Health &amp; Wellness</a> <span aria-hidden="true">/</span>
+      <span>BMR &amp; Calorie (TDEE)</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>BMR &amp; Daily Calorie Intake (TDEE) Calculator</h1>
+      <p class="page-lead">Calculate your Basal Metabolic Rate (BMR), Total Daily Energy Expenditure (TDEE), fat-loss calories, muscle-gain target, and protein goal using Mifflin-St Jeor.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      <div class="seg" data-target="f-sex" role="group" aria-label="Sex">
+        <button type="button" class="active" data-v="m">Male</button>
+        <button type="button" data-v="f">Female</button>
+      </div>
+      <input type="hidden" id="f-sex" value="m">
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-age">Age</label>
+      <div class="input-wrap"><input type="number" id="f-age" value="30" min="14" max="100" step="1" inputmode="decimal"><span class="affix end">yrs</span></div>
+      
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-kg">Weight</label>
+      <div class="input-wrap"><input type="number" id="f-kg" value="80" min="25" max="300" step="0.5" inputmode="decimal"><span class="affix end">kg</span></div>
+      
+      
+    </div>
+      </div>
+      
+    <div class="field">
+      <label for="f-cm">Height</label>
+      <div class="input-wrap"><input type="number" id="f-cm" value="180" min="100" max="240" step="1" inputmode="decimal"><span class="affix end">cm</span></div>
+      
+      
+    </div>
+      <div class="field">
+        <label for="f-act">Weekly Activity Level</label>
+        <select id="f-act">
+          <option value="1.2">Sedentary (desk job, little exercise)</option>
+          <option value="1.375">Lightly active (1–3 days/week)</option>
+          <option value="1.55" selected>Moderately active (3–5 days/week)</option>
+          <option value="1.725">Very active (6–7 days/week)</option>
+          <option value="1.9">Athlete (physical job + hard training)</option>
+        </select>
+      </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Clear / Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-health" href="/bmi-calculator.html" data-k="bmi &amp; ideal body weight calculator (who) bmi calculator instant who body mass index score with healthy weight range in kg and lb. bmi calculator body mass index ideal weight who healthy range kg lb height weight health screening health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0L6 7zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span>
+    <span class="tool-body">
+      <strong>BMI Calculator</strong>
+      <small>Instant WHO Body Mass Index score with healthy weight range in kg and lb.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/body-fat-calculator.html" data-k="body fat percentage calculator (u.s. navy method) body fat percentage estimate body fat %, fat mass, and lean muscle mass using a tape measure. body fat calculator percentage lean mass fat mass navy method waist neck hip circumference fitness composition health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+    <span class="tool-body">
+      <strong>Body Fat Percentage</strong>
+      <small>Estimate body fat %, fat mass, and lean muscle mass using a tape measure.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/sleep-cycle-calculator.html" data-k="sleep cycle &amp; optimal wake-up time calculator sleep cycle plan bedtime or alarm times around complete 90-minute restorative cycles. sleep cycle calculator bedtime wake up alarm 90 minutes rem deep sleep groggy insomnia rest health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+    <span class="tool-body">
+      <strong>Sleep Cycle</strong>
+      <small>Plan bedtime or alarm times around complete 90-minute restorative cycles.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/unit-converter.html" data-k="universal metric &amp; imperial unit converter unit converter convert length, distance, weight, temperature, floor area, and volume fast. unit converter metric imperial meters feet km miles kg lb celsius fahrenheit sqm sqft liters gallons everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M14 6l2 2M11 9l2 2M8 12l2 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Unit Converter</strong>
+      <small>Convert length, distance, weight, temperature, floor area, and volume fast.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/age-date-difference-calculator.html" data-k="exact age &amp; date difference calculator age &amp; date difference years, months, days, weeks, and hours between any two calendar dates. age calculator date difference days between dates countdown birthday tenure duration weeks hours everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+    <span class="tool-body">
+      <strong>Age &amp; Date Difference</strong>
+      <small>Years, months, days, weeks, and hours between any two calendar dates.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Calculator</strong>
+      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/electricity-cost-calculator.html" data-k="home electricity &amp; appliance power cost calculator electricity cost estimate daily, monthly, and annual kwh usage and utility cost per appliance. electricity cost calculator kwh power watts appliance energy bill ev charger ac heater utility tariff home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Electricity Cost</strong>
+      <small>Estimate daily, monthly, and annual kWh usage and utility cost per appliance.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/fuel-cost-calculator.html" data-k="trip fuel cost &amp; mpg / l100km mileage calculator trip fuel cost one-way and round-trip gas cost across l/100km, km/l, and us mpg. fuel cost calculator gas trip mileage mpg l100km kml road trip petrol diesel economy commute home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-3-3"/></svg></span>
+    <span class="tool-body">
+      <strong>Trip Fuel Cost</strong>
+      <small>One-way and round-trip gas cost across L/100km, km/L, and US MPG.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Uses the clinically validated Mifflin-St Jeor equation to estimate both Resting BMR and Total Daily Energy Expenditure (TDEE).</li><li>Separates resting calorie burn from activity burn in the visual breakdown bar.</li><li>Provides actionable daily calorie targets for maintenance, steady fat loss (−500 kcal/day), and lean muscle gain (+300 kcal/day).</li><li>Includes a practical daily protein guideline (1.6 g/kg) to preserve lean muscle while dieting or training.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the BMR &amp; Calorie (TDEE) Calculator Works</h2>
+      <p>Understanding your daily calorie balance starts with two numbers: Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE). Your BMR is the energy your body burns purely to stay alive at complete rest—powering your brain, heart, lungs, cell repair, and body temperature regulation. Even if you stayed in bed all day, your body would burn this baseline amount.</p><p>Your TDEE adds everything else: walking, standing, fidgeting, digesting food, and structured workouts. This calculator computes BMR with the Mifflin-St Jeor formula—widely recognized in nutrition science as the most reliable equation for modern adults—and multiplies it by your chosen activity multiplier.</p><p>Be conservative when selecting your activity level. People with desk jobs who lift weights 3 or 4 times a week usually align best with “Lightly Active” or “Moderately Active,” rather than “Very Active.”</p><p>Use the fat-loss target (−500 kcal/day) for roughly 0.45 kg (1 lb) of expected weight loss per week, or the lean gain target (+300 kcal/day) to support muscle growth while limiting excess fat gain. Reassess your weight trend every 2 to 3 weeks and adjust by 150–200 calories if progress stalls.</p><p>Because body weight naturally shifts as you lose fat or build muscle, recalculate your TDEE every 5 to 8 kg of weight change to keep calorie and protein targets aligned with your current metabolism and weekly activity.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Men BMR   = (10 × kg) + (6.25 × cm) − (5 × age) + 5<br>Women BMR = (10 × kg) + (6.25 × cm) − (5 × age) − 161<br>TDEE      = BMR × Activity Multiplier (1.2 to 1.9)</div>
+      <p>Activity multipliers: 1.2 Sedentary · 1.375 Light · 1.55 Moderate · 1.725 Very Active · 1.9 Athlete.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: 30-Year-Old Man, 80 kg, 180 cm, Moderately Active</h3><p style="margin:0;">BMR = 800 + 1,125 − 150 + 5 = 1,780 kcal. Multiply by 1.55 for TDEE = 2,759 kcal/day. A moderate fat-loss target sits around 2,259 kcal/day with ~128 g of protein.</p></div><div class="example-box"><h3>Example 2: 28-Year-Old Woman, 62 kg, 165 cm, Lightly Active</h3><p style="margin:0;">BMR = 620 + 1,031 − 140 − 161 = 1,350 kcal. Multiply by 1.375 for TDEE = 1,856 kcal/day. A sustainable deficit target sits around 1,356 kcal/day.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>Is it safe to eat below my BMR when trying to lose weight?</summary><p>Short-term moderate deficits slightly below maintenance are fine, though chronically eating very low calories (generally under 1,200 kcal/day for women or 1,500 kcal/day for men without medical supervision) risks fatigue, muscle loss, and nutrient gaps.</p></details><details class="faq-item"><summary>Why does my weight fluctuate by 1–2 kg from day to day?</summary><p>Daily scale swings reflect water retention, sodium intake, carbohydrate glycogen storage, digestion, and hormones—not rapid fat gain or loss. Track a 7-day rolling average instead of reacting to single mornings.</p></details><details class="faq-item"><summary>Why is protein highlighted alongside calories?</summary><p>Adequate protein (roughly 1.4–2.0 g per kg of body weight) keeps you fuller longer, burns slightly more energy during digestion, and preserves lean muscle tissue during a calorie deficit.</p></details><details class="faq-item"><summary>Should I eat back all the calories my smartwatch reports for workouts?</summary><p>Wearable calorie-burn estimates frequently overestimate workout expenditure by 20% to 40%. Since your activity multiplier already accounts for routine exercise, avoid automatically eating back logged exercise calories.</p></details>
+    </article>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Built for global accuracy.</span>
+      <span>Results are for educational planning &mdash; not financial, tax, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="/currencies.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
