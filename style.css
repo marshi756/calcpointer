@@ -1762,10 +1762,54 @@ html[lang="ar"] #cur-slot select, html[lang="ar"] #cp-cur {
 .minibar { display: none; }
 
 /* ==========================================================================
-   Mobile Readability Upgrade (max-width: 768px)
+   Thick, Bold Icons (Global — sharp & prominent on every screen)
+   ========================================================================== */
+.omni-ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.omni-ic svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 2.5;
+}
+
+.omni-lic,
+.tile .ic,
+.rel-grid a.rl i {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-weight: 800;
+}
+.omni-lic svg,
+.tile .ic svg,
+.rel-grid a.rl i svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.5;
+}
+
+.search svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.5;
+}
+
+.omni-arr svg,
+#cp-theme svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2.5;
+}
+
+/* ==========================================================================
+   Extra-Bold Mobile Readability Upgrade (max-width: 768px)
    - 1-column full-width cards
-   - Larger, bolder typography (20px headings, 17px titles, 15px descriptions)
-   - Larger, thicker icons (24px-28px, stroke-width: 2.2) in 40px+ badges
+   - 21px (800) category titles, 17px (700, #090D16) tool links, 15px (500) descriptions
+   - Prominent 26px-28px category icons & 24px tool icons (stroke-width: 2.5)
    ========================================================================== */
 @media (max-width: 768px) {
   /* 1. Strict 1-column full-width cards */
@@ -1781,24 +1825,28 @@ html[lang="ar"] #cur-slot select, html[lang="ar"] #cp-cur {
     padding: 20px 18px;
   }
 
-  /* 2. Bigger & bolder mobile typography */
+  /* 2. Extra-bold mobile typography */
   .omni-cat-meta h3,
   .omni-sec-title,
   .rel-head h2 {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.25;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.24;
+    color: #090D16;
   }
 
   .omni-lt,
   .tile b,
   .rel-grid a.rl b {
     font-size: 17px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.32;
-    color: #0F172A;
+    color: #090D16;
   }
 
+  :root[data-theme="dark"] .omni-cat-meta h3,
+  :root[data-theme="dark"] .omni-sec-title,
+  :root[data-theme="dark"] .rel-head h2,
   :root[data-theme="dark"] .omni-lt,
   :root[data-theme="dark"] .tile b,
   :root[data-theme="dark"] .rel-grid a.rl b {
@@ -1812,6 +1860,7 @@ html[lang="ar"] #cur-slot select, html[lang="ar"] #cp-cur {
   .lead,
   .lede {
     font-size: 15px;
+    font-weight: 500;
     line-height: 1.5;
   }
 
@@ -1824,46 +1873,33 @@ html[lang="ar"] #cur-slot select, html[lang="ar"] #cp-cur {
 
   .omni-more {
     font-size: 15px;
+    font-weight: 700;
     min-height: 46px;
   }
 
-  /* 3. Larger, thicker monochrome icons inside 40px+ badges */
+  /* 3. Extra-prominent mobile category icons */
   .omni-ic {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
+    width: 50px;
+    height: 50px;
   }
   .omni-ic svg {
-    width: 26px;
-    height: 26px;
-    stroke-width: 2.2;
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.5;
   }
 
   .omni-lic,
   .tile .ic,
   .rel-grid a.rl i {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 42px;
+    height: 42px;
   }
   .omni-lic svg,
   .tile .ic svg,
   .rel-grid a.rl i svg {
     width: 24px;
     height: 24px;
-    stroke-width: 2.2;
-  }
-
-  .search svg {
-    width: 22px;
-    height: 22px;
-    stroke-width: 2.2;
-  }
-
-  .omni-arr svg {
-    width: 20px;
-    height: 20px;
-    stroke-width: 2.2;
+    stroke-width: 2.5;
   }
 }
 
