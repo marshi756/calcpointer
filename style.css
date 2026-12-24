@@ -1761,6 +1761,112 @@ html[lang="ar"] #cur-slot select, html[lang="ar"] #cp-cur {
 
 .minibar { display: none; }
 
+/* ==========================================================================
+   Mobile Readability Upgrade (max-width: 768px)
+   - 1-column full-width cards
+   - Larger, bolder typography (20px headings, 17px titles, 15px descriptions)
+   - Larger, thicker icons (24px-28px, stroke-width: 2.2) in 40px+ badges
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 1. Strict 1-column full-width cards */
+  .omni-dir,
+  .omni-list-2col,
+  .grid,
+  .rel-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .omni-cat {
+    padding: 20px 18px;
+  }
+
+  /* 2. Bigger & bolder mobile typography */
+  .omni-cat-meta h3,
+  .omni-sec-title,
+  .rel-head h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .omni-lt,
+  .tile b,
+  .rel-grid a.rl b {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.32;
+    color: #0F172A;
+  }
+
+  :root[data-theme="dark"] .omni-lt,
+  :root[data-theme="dark"] .tile b,
+  :root[data-theme="dark"] .rel-grid a.rl b {
+    color: var(--ink);
+  }
+
+  .omni-cat-meta p,
+  .tile small,
+  .rel-grid a.rl small,
+  .omni-hero .sub,
+  .lead,
+  .lede {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .omni-link {
+    gap: 14px;
+    padding: 12px 10px;
+    margin: 0 -10px;
+    min-height: 58px;
+  }
+
+  .omni-more {
+    font-size: 15px;
+    min-height: 46px;
+  }
+
+  /* 3. Larger, thicker monochrome icons inside 40px+ badges */
+  .omni-ic {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .omni-ic svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2.2;
+  }
+
+  .omni-lic,
+  .tile .ic,
+  .rel-grid a.rl i {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+  .omni-lic svg,
+  .tile .ic svg,
+  .rel-grid a.rl i svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.2;
+  }
+
+  .search svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2.2;
+  }
+
+  .omni-arr svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.2;
+  }
+}
+
 @media print {
   header.top, footer.cp-footer, .ad, .side, .search, .btn-print, .copy-result-btn, .cp-result-actions, .related-tools, .hnav, .nav-backdrop { display: none !important; }
   body { background: #FFFFFF; color: #000000; }
