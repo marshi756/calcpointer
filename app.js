@@ -82,19 +82,85 @@
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  function cleanupLegacySW() {
+  function initPWA() {
+    // 1. Register lightweight network-first service worker
     try {
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then(function (rs) {
-          rs.forEach(function (r) { r.unregister(); });
-        }).catch(function () {});
-      }
-      if (typeof caches !== 'undefined') {
-        caches.keys().then(function (ks) {
-          ks.forEach(function (k) { caches.delete(k); });
-        }).catch(function () {});
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
       }
     } catch (e) {}
+
+    // 2. Skip banner if already installed in standalone mode
+    var isStandalone = false;
+    try {
+      isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true;
+    } catch (e) {}
+    if (isStandalone) return;
+
+    var banner = document.getElementById('pwa-banner');
+    var installBtn = document.getElementById('pwa-install-btn');
+    var closeBtn = document.getElementById('pwa-close-btn');
+    var iosModal = document.getElementById('pwa-ios-modal');
+    var iosClose = document.getElementById('pwa-ios-close');
+    if (!banner || !installBtn || !closeBtn) return;
+
+    function isDismissed() {
+      var ts = parseInt(lsGet('cp_pwa_dismissed') || '0', 10);
+      return ts > 0 && (Date.now() - ts) < 7 * 24 * 60 * 60 * 1000;
+    }
+
+    var deferredPrompt = null;
+    var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+    var isSafariIOS = isIOS && !/crios|fxios|edgios|opios/i.test(navigator.userAgent || '');
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (!isDismissed()) {
+        banner.hidden = false;
+      }
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredPrompt = null;
+      banner.hidden = true;
+      lsSet('cp_pwa_dismissed', String(Date.now() + 365 * 24 * 60 * 60 * 1000));
+      showToast('CalcPointer installed on your device!');
+    });
+
+    if (isSafariIOS && !isDismissed()) {
+      banner.hidden = false;
+    }
+
+    installBtn.addEventListener('click', function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          deferredPrompt = null;
+          banner.hidden = true;
+          if (choice && choice.outcome !== 'accepted') {
+            lsSet('cp_pwa_dismissed', String(Date.now()));
+          }
+        }).catch(function () {
+          banner.hidden = true;
+        });
+      } else if (isSafariIOS && iosModal) {
+        iosModal.hidden = false;
+      }
+    });
+
+    closeBtn.addEventListener('click', function () {
+      banner.hidden = true;
+      lsSet('cp_pwa_dismissed', String(Date.now()));
+    });
+
+    if (iosClose && iosModal) {
+      iosClose.addEventListener('click', function () { iosModal.hidden = true; });
+      iosModal.addEventListener('click', function (ev) {
+        if (ev.target === iosModal) iosModal.hidden = true;
+      });
+    }
   }
 
   function getCountry() {
@@ -2423,7 +2489,7 @@
   }
 
   function boot() {
-    cleanupLegacySW();
+    initPWA();
     initCurrencies();
     initHeader();
     initCategoryAccordions();

@@ -16,17 +16,22 @@
   <meta name="twitter:title" content="Contact CalcPointer — Support &amp; Feedback">
   <meta name="twitter:description" content="Get in touch with the CalcPointer team for feedback, calculation questions, bug reports, or partnership inquiries.">
   <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
-  <meta name="theme-color" content="#2563EB">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CalcPointer">
   <meta name="google-adsense-account" content="ca-pub-9098954460540267">
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
   <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="/style.css?v=3.0">
+  <link rel="stylesheet" href="/style.css?v=3.1">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
 
 </head>
@@ -149,7 +154,23 @@
     </div>
   </div>
 </footer>
-<script src="/currencies.js?v=3.0" defer></script>
-<script src="/app.js?v=3.0" defer></script>
+<div class="pwa-banner" id="pwa-banner" role="region" aria-label="Install CalcPointer App" hidden>
+  <span class="pwa-banner-ic" aria-hidden="true">=</span>
+  <div class="pwa-banner-text">
+    <strong>Install CalcPointer App</strong>
+    <small>Instant home-screen access &bull; Works fast on mobile</small>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
+  <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install on iPhone / iPad</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
+  </div>
+</div>
+<script src="/currencies.js?v=3.1" defer></script>
+<script src="/app.js?v=3.1" defer></script>
 </body>
 </html>
