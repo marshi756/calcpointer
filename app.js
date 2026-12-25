@@ -727,6 +727,8 @@
       (out.label || 'Result') + ': ' + (out.big || '') + '\n' +
       (out.rows || []).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') +
       '\n\nCalculated on CalcPointer: ' + location.href;
+    var waBtn = document.getElementById('btn-wa');
+    if (waBtn) waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(window.CP_LAST_SHARE);
   }
 
   // Calculator implementations for all 28 global tools
@@ -1474,6 +1476,10 @@
       return {
         label: 'Converted time' + dayShift,
         big: formatted,
+        segments: [
+          { name: 'Day elapsed', val: Math.max(1, norm) },
+          { name: 'Day remaining', val: Math.max(1, 1440 - norm) }
+        ],
         rows: [
           ['Time difference', ((toOff - fromOff) >= 0 ? '+' : '') + fmtNum(toOff - fromOff, 1) + ' hours'],
           ['24-hour format', (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m]
@@ -1497,6 +1503,10 @@
       return {
         label: 'Converted value',
         big: fmtNum(r[0], 3) + ' ' + r[1],
+        segments: [
+          { name: 'Input scale', val: Math.max(0.01, Math.abs(v)) },
+          { name: 'Output scale', val: Math.max(0.01, Math.abs(r[0])) }
+        ],
         rows: [
           ['Input value', fmtNum(v, 3)],
           ['Output value', fmtNum(r[0], 4) + ' ' + r[1]]
@@ -1525,6 +1535,616 @@
         ],
         note: 'Split restaurant bills evenly across any group size.'
       };
+    },
+
+    // === 12 NEW GLOBAL CALCULATORS ===
+    'net-worth': function () {
+      var cash = Math.max(0, val('f-cash'));
+      var invest = Math.max(0, val('f-invest'));
+      var retire = Math.max(0, val('f-retire'));
+      var prop = Math.max(0, val('f-prop'));
+      var otherA = Math.max(0, val('f-other-a'));
+      var mort = Math.max(0, val('f-mort'));
+      var loans = Math.max(0, val('f-loans'));
+      var cc = Math.max(0, val('f-cc'));
+      var assets = cash + invest + retire + prop + otherA;
+      var debts = mort + loans + cc;
+      var nw = assets - debts;
+      var ratio = assets > 0 ? (debts / assets) * 100 : 0;
+      var liquid = cash + invest;
+      return {
+        label: 'Total Net Worth',
+        big: fmtCur(nw),
+        segments: [
+          { name: 'Assets', val: Math.max(0.01, assets) },
+          { name: 'Debts', val: Math.max(0.01, debts) }
+        ],
+        rows: [
+          ['Total assets', fmtCur(assets)],
+          ['Total liabilities', fmtCur(debts)],
+          ['Liquid cash + investments', fmtCur(liquid)],
+          ['Debt-to-asset ratio', fmtNum(ratio, 1) + '%']
+        ],
+        note: nw >= 0 ? 'Positive balance sheet. Track quarterly to measure real wealth progress.' : 'Focus on clearing high-rate debt while keeping a small emergency cash buffer.'
+      };
+    },
+
+    'emergency-fund': function () {
+      var exp = Math.max(1, val('f-exp'));
+      var months = Math.max(1, val('f-months'));
+      var saved = Math.max(0, val('f-saved'));
+      var moSave = Math.max(0, val('f-save-mo'));
+      var apy = Math.max(0, val('f-apy'));
+      var target = exp * months;
+      var gap = Math.max(0, target - saved);
+      var r = (apy / 100) / 12;
+      var bal = saved;
+      var n = 0;
+      var interest = 0;
+      while (bal < target && n < 600 && (moSave > 0 || (r > 0 && bal > 0))) {
+        var gain = bal * r;
+        interest += gain;
+        bal += gain + moSave;
+        n++;
+      }
+      var eta = gap <= 0 ? 'Fully Funded!' : (n >= 600 ? '50+ years' : (n + ' month' + (n === 1 ? '' : 's')));
+      var pctDone = target > 0 ? Math.min(100, (saved / target) * 100) : 100;
+      return {
+        label: 'Target Safety Net (' + months + ' Months)',
+        big: fmtCur(target),
+        segments: [
+          { name: 'Saved now', val: Math.max(0.01, Math.min(saved, target)) },
+          { name: 'Remaining gap', val: Math.max(0.01, gap) }
+        ],
+        rows: [
+          ['Funded so far', fmtNum(pctDone, 1) + '% (' + fmtCur(saved) + ')'],
+          ['Remaining to save', fmtCur(gap)],
+          ['Estimated time to goal', eta],
+          ['Est. savings interest', fmtCur(interest)]
+        ],
+        note: 'Keep emergency reserves in an insured high-yield savings or instant-access cash account.'
+      };
+    },
+
+    'rent-vs-buy': function () {
+      var price = Math.max(10000, val('f-price'));
+      var rent0 = Math.max(100, val('f-rent'));
+      var downPct = Math.max(0, Math.min(90, val('f-down'))) / 100;
+      var rate = Math.max(0, val('f-rate')) / 100 / 12;
+      var yrs = Math.max(1, Math.round(val('f-years')));
+      var apprec = Math.max(0, val('f-apprec')) / 100;
+      var rentG = Math.max(0, val('f-rent-g')) / 100;
+
+      var down = price * downPct;
+      var loan = price - down;
+      var mp = pmt(rate, 360, loan);
+      var buyClose = price * 0.03;
+      var sellCostPct = 0.06;
+
+      var bal = loan;
+      var homeVal = price;
+      var curRent = rent0;
+      var buyOut = down + buyClose;
+      var rentOut = 0;
+      var rentInvest = down + buyClose;
+      var invR = 0.06 / 12;
+
+      for (var m = 1; m <= yrs * 12; m++) {
+        var interest = bal * rate;
+        var princ = Math.min(bal, Math.max(0, mp - interest));
+        bal -= princ;
+        homeVal *= Math.pow(1 + apprec, 1 / 12);
+        var taxMaint = (homeVal * 0.022) / 12; // ~1.2% tax/ins + 1% upkeep
+        var monthBuy = mp + taxMaint;
+        buyOut += monthBuy;
+        rentOut += curRent;
+        var diff = monthBuy - curRent;
+        rentInvest = rentInvest * (1 + invR) + diff;
+        if (m % 12 === 0) curRent *= (1 + rentG);
+      }
+
+      var buyerNet = (homeVal * (1 - sellCostPct)) - bal;
+      var renterNet = rentInvest;
+      var winner = buyerNet >= renterNet ? 'Buying wins by ' : 'Renting wins by ';
+      var lead = Math.abs(buyerNet - renterNet);
+
+      return {
+        label: winner + 'after ' + yrs + ' years',
+        big: fmtCur(lead),
+        segments: [
+          { name: 'Buyer equity', val: Math.max(0.01, Math.max(0, buyerNet)) },
+          { name: 'Renter portfolio', val: Math.max(0.01, Math.max(0, renterNet)) }
+        ],
+        rows: [
+          ['Buyer est. net equity', fmtCur(buyerNet)],
+          ['Renter est. portfolio', fmtCur(renterNet)],
+          ['Est. monthly mortgage (P&I)', fmtCur(mp)],
+          ['Total rent paid (' + yrs + ' yrs)', fmtCur(rentOut)]
+        ],
+        note: 'Includes 3% buy closing, 6% sell fee, 2.2%/yr tax+maintenance, and 6%/yr renter investment return.'
+      };
+    },
+
+    'age-birthday': function () {
+      var dobS = strVal('f-dob') || '1995-03-15';
+      var asS = strVal('f-asof') || '2026-12-25';
+      var dob = new Date(dobS + 'T00:00:00');
+      var asof = new Date(asS + 'T00:00:00');
+      if (isNaN(dob.getTime()) || isNaN(asof.getTime()) || asof < dob) {
+        return { label: 'Check dates', big: 'Invalid range', segments: [{ name: 'Wait', val: 1 }], rows: [], note: 'Ensure the target date is on or after your date of birth.' };
+      }
+      var y = asof.getFullYear() - dob.getFullYear();
+      var mo = asof.getMonth() - dob.getMonth();
+      var d = asof.getDate() - dob.getDate();
+      if (d < 0) {
+        mo--;
+        var prevDays = new Date(asof.getFullYear(), asof.getMonth(), 0).getDate();
+        d += prevDays;
+      }
+      if (mo < 0) { y--; mo += 12; }
+
+      var totalDays = Math.floor((asof - dob) / 86400000);
+      var totalWeeks = Math.floor(totalDays / 7);
+
+      var nextBd = new Date(asof.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBd <= asof) nextBd = new Date(asof.getFullYear() + 1, dob.getMonth(), dob.getDate());
+      var prevBd = new Date(nextBd.getFullYear() - 1, dob.getMonth(), dob.getDate());
+      var daysToBd = Math.round((nextBd - asof) / 86400000);
+      var yrLen = Math.max(1, Math.round((nextBd - prevBd) / 86400000));
+      var elapsedYr = Math.max(0, yrLen - daysToBd);
+      var wkDays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      var by = dob.getFullYear();
+      var gen = by >= 2013 ? 'Gen Alpha' : by >= 1997 ? 'Gen Z' : by >= 1981 ? 'Millennial' : by >= 1965 ? 'Gen X' : by >= 1946 ? 'Baby Boomer' : 'Silent Gen';
+
+      return {
+        label: 'Exact Age (' + gen + ')',
+        big: y + ' yrs, ' + mo + ' mo, ' + d + ' d',
+        segments: [
+          { name: 'Year completed', val: Math.max(0.01, elapsedYr) },
+          { name: 'Until next birthday', val: Math.max(0.01, daysToBd) }
+        ],
+        rows: [
+          ['Next birthday countdown', daysToBd + ' days (' + wkDays[nextBd.getDay()] + ')'],
+          ['Total days lived', fmtNum(totalDays, 0) + ' days'],
+          ['Total weeks lived', fmtNum(totalWeeks, 0) + ' weeks'],
+          ['Approx. hours lived', fmtNum(totalDays * 24, 0) + ' hrs']
+        ],
+        note: 'Calendar-exact calculation accounting for leap years and varying month lengths.'
+      };
+    },
+
+    'business-days': function () {
+      var sS = strVal('f-start') || '2026-05-01';
+      var eS = strVal('f-end') || '2026-06-30';
+      var hol = Math.max(0, Math.round(val('f-holidays')));
+      var incl = strVal('f-incl') !== '0';
+      var s = new Date(sS + 'T00:00:00');
+      var e = new Date(eS + 'T00:00:00');
+      if (isNaN(s.getTime()) || isNaN(e.getTime()) || e < s) {
+        return { label: 'Check dates', big: 'Invalid range', segments: [{ name: 'Error', val: 1 }], rows: [], note: 'End date must be on or after start date.' };
+      }
+      var cur = new Date(s.getTime());
+      var endMs = e.getTime() + (incl ? 0 : -86400000);
+      var weekdays = 0, weekends = 0, total = 0;
+      if (endMs >= cur.getTime()) {
+        var safety = 0;
+        while (cur.getTime() <= endMs && safety < 20000) {
+          var dow = cur.getDay();
+          if (dow === 0 || dow === 6) weekends++; else weekdays++;
+          total++;
+          cur.setDate(cur.getDate() + 1);
+          safety++;
+        }
+      }
+      var netBiz = Math.max(0, weekdays - hol);
+      return {
+        label: 'Net Business Days',
+        big: fmtNum(netBiz, 0) + ' days',
+        segments: [
+          { name: 'Working days', val: Math.max(0.01, netBiz) },
+          { name: 'Weekends & holidays', val: Math.max(0.01, weekends + Math.min(hol, weekdays)) }
+        ],
+        rows: [
+          ['Total calendar days', fmtNum(total, 0) + ' days'],
+          ['Weekdays (Mon–Fri)', fmtNum(weekdays, 0) + ' days'],
+          ['Weekend days (Sat–Sun)', fmtNum(weekends, 0) + ' days'],
+          ['Est. work hours (8h/day)', fmtNum(netBiz * 8, 0) + ' hrs']
+        ],
+        note: 'Excludes Saturday–Sunday weekends plus any holiday count you enter above.'
+      };
+    },
+
+    'gpa': function () {
+      var rows = document.querySelectorAll('#gpa-list .gpa-row');
+      var semPts = 0, semCr = 0, aCr = 0, bCr = 0, cCr = 0;
+      rows.forEach(function (row) {
+        var cr = Math.max(0, parseFloat((row.querySelector('.gpa-cr') || {}).value) || 0);
+        var gp = parseFloat((row.querySelector('.gpa-gr') || {}).value) || 0;
+        semPts += cr * gp;
+        semCr += cr;
+        if (gp >= 3.7) aCr += cr;
+        else if (gp >= 2.7) bCr += cr;
+        else cCr += cr;
+      });
+      var semGpa = semCr > 0 ? semPts / semCr : 0;
+      var priorGpa = Math.max(0, Math.min(4, val('f-prior-gpa')));
+      var priorCr = Math.max(0, val('f-prior-cr'));
+      var cumCr = priorCr + semCr;
+      var cumGpa = cumCr > 0 ? (priorGpa * priorCr + semPts) / cumCr : semGpa;
+      var standing = cumGpa >= 3.7 ? 'Dean’s / High Honors' : cumGpa >= 3.5 ? 'Dean’s List Standing' : cumGpa >= 3.0 ? 'Good Academic Standing' : cumGpa >= 2.0 ? 'Satisfactory' : 'Needs Improvement';
+      return {
+        label: priorCr > 0 ? 'New Cumulative GPA' : 'Semester GPA',
+        big: fmtNum(cumGpa, 2) + ' / 4.00',
+        segments: [
+          { name: 'A-range', val: Math.max(0.01, aCr) },
+          { name: 'B-range', val: Math.max(0.01, bCr) },
+          { name: 'C & below', val: Math.max(0.01, cCr) }
+        ],
+        rows: [
+          ['Semester GPA', fmtNum(semGpa, 2) + ' (' + fmtNum(semCr, 1) + ' cr)'],
+          ['Total quality points', fmtNum(semPts, 2)],
+          ['Total earned credits', fmtNum(cumCr, 1)],
+          ['Standing', standing]
+        ],
+        note: 'Uses standard unweighted 4.0 scale (A=4.0, A−=3.7, B+=3.3, B=3.0 ... F=0.0).'
+      };
+    },
+
+    'scientific': function () {
+      var raw = (strVal('f-expr') || '').trim();
+      var mode = strVal('f-angle') || 'DEG';
+      var ans = window.CP_SCI_ANS || 0;
+      if (!raw) {
+        return { label: 'Enter expression', big: '0', segments: [{ name: 'Ready', val: 1 }], rows: [['Angle mode', mode], ['Last ANS', fmtNum(ans, 6)]], note: 'Tap keys or type any formula using sin, cos, tan, log, ln, sqrt, ^, π, and e.' };
+      }
+      var res = evalMathSafe(raw, mode, ans);
+      if (!isFinite(res)) {
+        return { label: 'Syntax / Domain Check', big: '—', segments: [{ name: 'Waiting', val: 1 }], rows: [['Expression', raw], ['Angle mode', mode]], note: 'Complete parentheses or check domain (e.g. sqrt of negative or log of 0).' };
+      }
+      var rounded = Math.abs(res) < 1e-12 ? 0 : res;
+      var absStr = Math.abs(rounded) >= 1e10 || (Math.abs(rounded) > 0 && Math.abs(rounded) < 1e-5)
+        ? rounded.toExponential(6)
+        : Number(rounded.toPrecision(10)).toString();
+      var frac = Math.abs(rounded) % 1;
+      return {
+        label: raw + ' =',
+        big: absStr,
+        segments: [
+          { name: 'Whole part', val: Math.max(0.01, Math.min(100, Math.abs(Math.trunc(rounded)) || 1)) },
+          { name: 'Decimal part', val: Math.max(0.01, frac * 100 || 0.01) }
+        ],
+        rows: [
+          ['Scientific notation', rounded.toExponential(4)],
+          ['Angle mode', mode === 'DEG' ? 'Degrees (DEG)' : 'Radians (RAD)'],
+          ['Inverse (1/x)', rounded !== 0 ? Number((1 / rounded).toPrecision(8)).toString() : 'Undefined'],
+          ['Saved ANS', Number(ans.toPrecision(8)).toString()]
+        ],
+        note: 'Evaluated locally with a safe math parser (no eval). Tap = to store result as ANS.'
+      };
+    },
+
+    'pct-change': function () {
+      var mode = strVal('f-pmode') || 'change';
+      var a = val('f-pa');
+      var b = val('f-pb');
+      if (mode === 'inc') {
+        var resI = a * (1 + b / 100);
+        var dI = resI - a;
+        return {
+          label: fmtNum(a, 2) + ' increased by ' + fmtNum(b, 2) + '%',
+          big: fmtNum(resI, 2),
+          segments: [
+            { name: 'Original', val: Math.max(0.01, Math.abs(a)) },
+            { name: 'Increase', val: Math.max(0.01, Math.abs(dI)) }
+          ],
+          rows: [['Absolute increase', '+' + fmtNum(dI, 2)], ['Multiplier', fmtNum(1 + b / 100, 3) + '×']],
+          note: 'Useful for markups, tips, salary raises, and compound growth factors.'
+        };
+      }
+      if (mode === 'dec') {
+        var resD = a * (1 - b / 100);
+        var dD = a - resD;
+        return {
+          label: fmtNum(a, 2) + ' decreased by ' + fmtNum(b, 2) + '%',
+          big: fmtNum(resD, 2),
+          segments: [
+            { name: 'Final value', val: Math.max(0.01, Math.abs(resD)) },
+            { name: 'Discount / drop', val: Math.max(0.01, Math.abs(dD)) }
+          ],
+          rows: [['Absolute decrease', '−' + fmtNum(dD, 2)], ['Multiplier', fmtNum(1 - b / 100, 3) + '×']],
+          note: 'Instant sale price, tax reduction, or depreciation math.'
+        };
+      }
+      if (mode === 'diff') {
+        var avg = (Math.abs(a) + Math.abs(b)) / 2;
+        var pctD = avg > 0 ? (Math.abs(a - b) / avg) * 100 : 0;
+        return {
+          label: 'Symmetric % Difference',
+          big: fmtNum(pctD, 2) + '%',
+          segments: [
+            { name: 'Value A', val: Math.max(0.01, Math.abs(a)) },
+            { name: 'Value B', val: Math.max(0.01, Math.abs(b)) }
+          ],
+          rows: [['Absolute gap |A − B|', fmtNum(Math.abs(a - b), 2)], ['Average midpoint', fmtNum((a + b) / 2, 2)]],
+          note: 'Symmetric comparison where neither number is treated as the baseline.'
+        };
+      }
+      var delta = b - a;
+      var pct = a !== 0 ? (delta / Math.abs(a)) * 100 : 0;
+      return {
+        label: 'Percentage Change (A → B)',
+        big: (pct >= 0 ? '+' : '') + fmtNum(pct, 2) + '%',
+        segments: [
+          { name: 'Base A', val: Math.max(0.01, Math.abs(a)) },
+          { name: delta >= 0 ? 'Gain' : 'Drop', val: Math.max(0.01, Math.abs(delta)) }
+        ],
+        rows: [
+          ['Absolute change (Δ)', (delta >= 0 ? '+' : '') + fmtNum(delta, 2)],
+          ['Multiplier (B ÷ A)', a !== 0 ? fmtNum(b / a, 3) + '×' : '—']
+        ],
+        note: 'Measures percentage growth or decline relative to starting value A.'
+      };
+    },
+
+    'univ-units': function () {
+      var cat = strVal('f-ucat') || 'length';
+      var v = val('f-uval');
+      var uFrom = strVal('f-ufrom');
+      var uTo = strVal('f-uto');
+      var defs = UNIV_UNITS[cat] || UNIV_UNITS.length;
+      if (!defs.units[uFrom]) uFrom = defs.defFrom;
+      if (!defs.units[uTo]) uTo = defs.defTo;
+
+      var base = defs.toBase(v, uFrom);
+      var out = defs.fromBase(base, uTo);
+      var matrixHtml = '<div class="fx-matrix-head"><span>All ' + defs.label + ' Equivalents</span></div><div class="fx-matrix">' +
+        Object.keys(defs.units).map(function (k) {
+          var mv = defs.fromBase(base, k);
+          return '<div class="fx-cell"><small>' + defs.units[k].name + '</small><strong>' + fmtNum(mv, Math.abs(mv) >= 100 ? 2 : 4) + ' ' + k + '</strong></div>';
+        }).join('') + '</div>';
+
+      return {
+        label: fmtNum(v, 2) + ' ' + defs.units[uFrom].name + ' equals',
+        big: fmtNum(out, Math.abs(out) >= 100 ? 2 : 4) + ' ' + uTo,
+        segments: [
+          { name: uFrom, val: Math.max(0.01, Math.abs(v)) },
+          { name: uTo, val: Math.max(0.01, Math.abs(out)) }
+        ],
+        rows: [
+          ['Category', defs.label],
+          ['Exact ratio', '1 ' + uFrom + ' → ' + fmtNum(defs.fromBase(defs.toBase(1, uFrom), uTo), 5) + ' ' + uTo]
+        ],
+        note: 'Uses exact SI/NIST international unit conversion definitions.',
+        extra: matrixHtml
+      };
+    },
+
+    'water-intake': function () {
+      var w = Math.max(10, val('f-wgt'));
+      var unit = strVal('f-wunit') || 'kg';
+      var kg = unit === 'lb' ? w * 0.45359237 : w;
+      var exMin = Math.max(0, val('f-exer'));
+      var clim = Math.max(0, parseFloat(strVal('f-climate')) || 0);
+      var preg = Math.max(0, parseFloat(strVal('f-preg')) || 0);
+
+      var baseL = kg * 0.033;
+      var exL = (exMin / 30) * 0.35;
+      var bonusL = clim + preg;
+      var totalL = baseL + exL + bonusL;
+      var oz = totalL * 33.814;
+      var glasses = totalL / 0.25;
+
+      return {
+        label: 'Recommended Daily Fluids',
+        big: fmtNum(totalL, 2) + ' L / day',
+        segments: [
+          { name: 'Baseline', val: baseL },
+          { name: 'Exercise', val: exL },
+          { name: 'Climate/Extra', val: bonusL }
+        ],
+        rows: [
+          ['US fluid ounces', fmtNum(oz, 0) + ' fl oz'],
+          ['250 ml glasses (~8.5 oz)', Math.round(glasses) + ' glasses'],
+          ['From exercise sweat', '+' + fmtNum(exL, 2) + ' L'],
+          ['Climate & status buffer', '+' + fmtNum(bonusL, 2) + ' L']
+        ],
+        note: 'About 20% of daily fluids normally come from water-rich foods like fruits and soups.'
+      };
+    },
+
+    'pregnancy': function () {
+      var mode = strVal('f-pgmode') || 'lmp';
+      var pS = strVal('f-pdate') || '2026-09-15';
+      var cycle = Math.max(21, Math.min(42, Math.round(val('f-cycle') || 28)));
+      var ref = new Date(pS + 'T00:00:00');
+      if (isNaN(ref.getTime())) {
+        return { label: 'Check date', big: '—', segments: [{ name: 'Ready', val: 1 }], rows: [], note: 'Pick a valid reference date.' };
+      }
+      var addDays = mode === 'concep' ? 266 : mode === 'ivf' ? 261 : (280 + (cycle - 28));
+      var due = new Date(ref.getTime() + addDays * 86400000);
+      var lmpStart = new Date(due.getTime() - 280 * 86400000);
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var daysPreg = Math.floor((today - lmpStart) / 86400000);
+      var wk = Math.max(0, Math.floor(daysPreg / 7));
+      var dy = Math.max(0, daysPreg % 7);
+      var daysLeft = Math.max(0, Math.ceil((due - today) / 86400000));
+      var tri = wk < 13 ? '1st Trimester' : wk < 27 ? '2nd Trimester' : '3rd Trimester';
+      var fmtDate = due.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      var prog = Math.max(0, Math.min(280, daysPreg));
+      return {
+        label: 'Estimated Due Date (' + tri + ')',
+        big: fmtDate,
+        segments: [
+          { name: 'Completed', val: Math.max(0.01, prog) },
+          { name: 'Remaining', val: Math.max(0.01, 280 - prog) }
+        ],
+        rows: [
+          ['Estimated progress', wk > 42 ? 'Past 42 weeks' : (wk + ' wks, ' + dy + ' days')],
+          ['Current trimester', tri],
+          ['Days until due date', daysLeft + ' days'],
+          ['Full-term window starts', new Date(lmpStart.getTime() + 273 * 86400000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })]
+        ],
+        note: 'Educational estimate only. Confirm your official due date with your OB-GYN or midwife.'
+      };
+    },
+
+    'tip-split-biz': function () {
+      var sub = Math.max(0, val('f-sub'));
+      var taxPct = Math.max(0, val('f-stax'));
+      var tipPct = Math.max(0, val('f-stip'));
+      var baseMode = strVal('f-tbase') || 'pre';
+      var ppl = Math.max(1, Math.round(val('f-sppl')));
+      var tax = sub * (taxPct / 100);
+      var tipBase = baseMode === 'post' ? (sub + tax) : sub;
+      var tip = tipBase * (tipPct / 100);
+      var total = sub + tax + tip;
+      return {
+        label: 'Total Per Person (' + ppl + ')',
+        big: fmtCur2(total / ppl),
+        segments: [
+          { name: 'Subtotal', val: sub },
+          { name: 'Tax/VAT', val: tax },
+          { name: 'Tip', val: tip }
+        ],
+        rows: [
+          ['Grand total bill', fmtCur2(total)],
+          ['Sales tax / VAT (' + taxPct + '%)', fmtCur2(tax)],
+          ['Tip (' + tipPct + '% ' + baseMode + '-tax)', fmtCur2(tip)],
+          ['Tip per person', fmtCur2(tip / ppl)]
+        ],
+        note: 'Tap WhatsApp below to send the itemized per-person total to your group chat.'
+      };
+    }
+  };
+
+  // Safe recursive-descent math expression parser (ZERO eval / new Function)
+  function evalMathSafe(expr, angleMode, ansVal) {
+    var s = expr.replace(/\s+/g, '')
+      .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/π/g, 'pi')
+      .replace(/ANS/gi, '(' + String(ansVal || 0) + ')');
+    var tokens = [];
+    var i = 0;
+    while (i < s.length) {
+      var ch = s[i];
+      if (/[0-9.]/.test(ch)) {
+        var num = '';
+        while (i < s.length && /[0-9.]/.test(s[i])) num += s[i++];
+        if (!/^\d*\.?\d+$/.test(num)) return NaN;
+        tokens.push({ t: 'num', v: parseFloat(num) });
+      } else if (/[a-zA-Z]/.test(ch)) {
+        var id = '';
+        while (i < s.length && /[a-zA-Z]/.test(s[i])) id += s[i++];
+        id = id.toLowerCase();
+        if (id === 'pi') tokens.push({ t: 'num', v: Math.PI });
+        else if (id === 'e') tokens.push({ t: 'num', v: Math.E });
+        else tokens.push({ t: 'fn', v: id });
+      } else if ('+-*/^()%'.indexOf(ch) > -1) {
+        tokens.push({ t: 'op', v: ch });
+        i++;
+      } else {
+        return NaN;
+      }
+    }
+    var pos = 0;
+    function peek() { return tokens[pos]; }
+    function eat() { return tokens[pos++]; }
+    function parseExpr() {
+      var left = parseTerm();
+      while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+        var op = eat().v;
+        var right = parseTerm();
+        left = op === '+' ? left + right : left - right;
+      }
+      return left;
+    }
+    function parseTerm() {
+      var left = parsePower();
+      while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) {
+        var op = eat().v;
+        var right = parsePower();
+        left = op === '*' ? left * right : left / right;
+      }
+      return left;
+    }
+    function parsePower() {
+      var left = parseUnary();
+      if (peek() && peek().t === 'op' && peek().v === '^') {
+        eat();
+        var right = parsePower();
+        return Math.pow(left, right);
+      }
+      return left;
+    }
+    function parseUnary() {
+      if (peek() && peek().t === 'op' && peek().v === '-') { eat(); return -parseUnary(); }
+      if (peek() && peek().t === 'op' && peek().v === '+') { eat(); return parseUnary(); }
+      return parsePrimary();
+    }
+    function parsePrimary() {
+      var tk = peek();
+      if (!tk) return NaN;
+      var valOut;
+      if (tk.t === 'num') {
+        eat();
+        valOut = tk.v;
+      } else if (tk.t === 'fn') {
+        var fn = eat().v;
+        if (!peek() || peek().v !== '(') return NaN;
+        eat();
+        var arg = parseExpr();
+        if (!peek() || peek().v !== ')') return NaN;
+        eat();
+        var rad = angleMode === 'DEG' ? arg * Math.PI / 180 : arg;
+        if (fn === 'sin') valOut = Math.sin(rad);
+        else if (fn === 'cos') valOut = Math.cos(rad);
+        else if (fn === 'tan') valOut = Math.tan(rad);
+        else if (fn === 'sqrt') valOut = Math.sqrt(arg);
+        else if (fn === 'log') valOut = Math.log10 ? Math.log10(arg) : Math.log(arg) / Math.LN10;
+        else if (fn === 'ln') valOut = Math.log(arg);
+        else if (fn === 'abs') valOut = Math.abs(arg);
+        else return NaN;
+      } else if (tk.t === 'op' && tk.v === '(') {
+        eat();
+        valOut = parseExpr();
+        if (!peek() || peek().v !== ')') return NaN;
+        eat();
+      } else {
+        return NaN;
+      }
+      while (peek() && peek().t === 'op' && peek().v === '%') { eat(); valOut /= 100; }
+      return valOut;
+    }
+    var out = parseExpr();
+    if (pos !== tokens.length) return NaN;
+    return out;
+  }
+
+  var UNIV_UNITS = {
+    length: {
+      label: 'Length', defFrom: 'm', defTo: 'ft',
+      units: { mm: { name: 'Millimeters', f: 0.001 }, cm: { name: 'Centimeters', f: 0.01 }, m: { name: 'Meters', f: 1 }, km: { name: 'Kilometers', f: 1000 }, in: { name: 'Inches', f: 0.0254 }, ft: { name: 'Feet', f: 0.3048 }, yd: { name: 'Yards', f: 0.9144 }, mi: { name: 'Miles', f: 1609.344 } },
+      toBase: function (v, u) { return v * this.units[u].f; },
+      fromBase: function (b, u) { return b / this.units[u].f; }
+    },
+    weight: {
+      label: 'Weight / Mass', defFrom: 'kg', defTo: 'lb',
+      units: { mg: { name: 'Milligrams', f: 0.000001 }, g: { name: 'Grams', f: 0.001 }, kg: { name: 'Kilograms', f: 1 }, t: { name: 'Metric Tonnes', f: 1000 }, oz: { name: 'Ounces', f: 0.028349523125 }, lb: { name: 'Pounds', f: 0.45359237 }, st: { name: 'UK Stones', f: 6.35029318 } },
+      toBase: function (v, u) { return v * this.units[u].f; },
+      fromBase: function (b, u) { return b / this.units[u].f; }
+    },
+    temp: {
+      label: 'Temperature', defFrom: 'C', defTo: 'F',
+      units: { C: { name: 'Celsius (°C)' }, F: { name: 'Fahrenheit (°F)' }, K: { name: 'Kelvin (K)' } },
+      toBase: function (v, u) { return u === 'F' ? (v - 32) * 5 / 9 : u === 'K' ? v - 273.15 : v; },
+      fromBase: function (c, u) { return u === 'F' ? (c * 9 / 5) + 32 : u === 'K' ? c + 273.15 : c; }
+    },
+    speed: {
+      label: 'Speed', defFrom: 'km/h', defTo: 'mph',
+      units: { 'm/s': { name: 'Meters / sec', f: 1 }, 'km/h': { name: 'km / hour', f: 1 / 3.6 }, mph: { name: 'Miles / hour', f: 0.44704 }, kn: { name: 'Knots', f: 0.514444 } },
+      toBase: function (v, u) { return v * this.units[u].f; },
+      fromBase: function (b, u) { return b / this.units[u].f; }
     }
   };
 
@@ -1706,6 +2326,96 @@
       });
     }
 
+    // Dynamic GPA Course Rows
+    var gpaList = document.getElementById('gpa-list');
+    var gpaAdd = document.getElementById('gpa-add-btn');
+    var GRADES = [['4.0', 'A (4.0)'], ['3.7', 'A− (3.7)'], ['3.3', 'B+ (3.3)'], ['3.0', 'B (3.0)'], ['2.7', 'B− (2.7)'], ['2.3', 'C+ (2.3)'], ['2.0', 'C (2.0)'], ['1.7', 'C− (1.7)'], ['1.0', 'D (1.0)'], ['0.0', 'F (0.0)']];
+    function addGpaRow(crVal, grVal) {
+      if (!gpaList) return;
+      var row = document.createElement('div');
+      row.className = 'gpa-row';
+      var crIn = document.createElement('input');
+      crIn.type = 'number'; crIn.className = 'gpa-cr'; crIn.min = '0'; crIn.max = '12'; crIn.step = '0.5'; crIn.value = crVal || '3'; crIn.setAttribute('aria-label', 'Course credits');
+      var grSel = document.createElement('select');
+      grSel.className = 'gpa-gr'; grSel.setAttribute('aria-label', 'Course grade');
+      GRADES.forEach(function (g) {
+        var o = document.createElement('option'); o.value = g[0]; o.textContent = g[1];
+        if (g[0] === (grVal || '4.0')) o.selected = true;
+        grSel.appendChild(o);
+      });
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'gpa-rm-btn'; rm.setAttribute('aria-label', 'Remove course'); rm.textContent = '×';
+      rm.addEventListener('click', function () {
+        if (gpaList.children.length > 1) { row.remove(); run(); }
+      });
+      row.appendChild(crIn); row.appendChild(grSel); row.appendChild(rm);
+      gpaList.appendChild(row);
+    }
+    if (gpaList) {
+      addGpaRow('4', '4.0'); addGpaRow('3', '3.7'); addGpaRow('3', '3.3'); addGpaRow('4', '3.0');
+      if (gpaAdd) gpaAdd.addEventListener('click', function () { addGpaRow('3', '3.7'); run(); });
+    }
+
+    // Desmos-style Scientific Keypad
+    var sciGrid = document.getElementById('sci-grid');
+    var exprIn = document.getElementById('f-expr');
+    if (sciGrid && exprIn) {
+      sciGrid.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button') : null;
+        if (!b) return;
+        var ins = b.getAttribute('data-ins');
+        var act = b.getAttribute('data-act');
+        if (ins !== null) {
+          var s = exprIn.selectionStart != null ? exprIn.selectionStart : exprIn.value.length;
+          var en = exprIn.selectionEnd != null ? exprIn.selectionEnd : exprIn.value.length;
+          exprIn.value = exprIn.value.slice(0, s) + ins + exprIn.value.slice(en);
+          run();
+        } else if (act === 'del') {
+          exprIn.value = exprIn.value.slice(0, -1);
+          run();
+        } else if (act === 'ac') {
+          exprIn.value = '';
+          run();
+        } else if (act === 'ans') {
+          exprIn.value += 'ANS';
+          run();
+        } else if (act === 'eq') {
+          var valR = evalMathSafe(exprIn.value.trim(), strVal('f-angle') || 'DEG', window.CP_SCI_ANS || 0);
+          if (isFinite(valR)) {
+            window.CP_SCI_ANS = valR;
+            showToast('Saved ANS = ' + Number(valR.toPrecision(8)));
+          }
+          run();
+        }
+      });
+    }
+
+    // Universal Unit Converter category dropdown sync
+    var uFromSel = document.getElementById('f-ufrom');
+    var uToSel = document.getElementById('f-uto');
+    var uCatSeg = document.getElementById('u-cat-seg');
+    function fillUnitSelects(cat) {
+      if (!uFromSel || !uToSel) return;
+      var defs = UNIV_UNITS[cat] || UNIV_UNITS.length;
+      uFromSel.innerHTML = ''; uToSel.innerHTML = '';
+      Object.keys(defs.units).forEach(function (k) {
+        var o1 = document.createElement('option'); o1.value = k; o1.textContent = defs.units[k].name + ' (' + k + ')';
+        var o2 = o1.cloneNode(true);
+        if (k === defs.defFrom) o1.selected = true;
+        if (k === defs.defTo) o2.selected = true;
+        uFromSel.appendChild(o1); uToSel.appendChild(o2);
+      });
+    }
+    if (uFromSel && uToSel) {
+      fillUnitSelects(strVal('f-ucat') || 'length');
+      if (uCatSeg) {
+        uCatSeg.addEventListener('click', function () {
+          setTimeout(function () { fillUnitSelects(strVal('f-ucat') || 'length'); run(); }, 0);
+        });
+      }
+    }
+
+    // Default DOB/AsOf/Pregnancy dates neatly set on client if empty
     syncCurrencyAffixes();
     run();
     if (id === 'currency' || id === 'gold') loadLiveRates(run);

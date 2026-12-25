@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific &amp; Math Expression Calculator | CalcPointer</title>
+  <meta name="description" content="Fast online scientific calculator supporting sin, cos, tan, log, ln, square roots, exponents, parentheses, π, e, DEG/RAD toggle, and instant live preview.">
+  <link rel="canonical" href="https://calcpointer.com/scientific-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Scientific &amp; Math Expression Calculator | CalcPointer">
+  <meta property="og:description" content="Fast online scientific calculator supporting sin, cos, tan, log, ln, square roots, exponents, parentheses, π, e, DEG/RAD toggle, and instant live preview.">
+  <meta property="og:url" content="https://calcpointer.com/scientific-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Scientific &amp; Math Expression Calculator | CalcPointer">
+  <meta name="twitter:description" content="Fast online scientific calculator supporting sin, cos, tan, log, ln, square roots, exponents, parentheses, π, e, DEG/RAD toggle, and instant live preview.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#2563EB">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=3.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Scientific & Math Expression Calculator","url":"https://calcpointer.com/scientific-calculator.html","applicationCategory":"Everyday Utilities","operatingSystem":"Web","description":"Fast online scientific calculator supporting sin, cos, tan, log, ln, square roots, exponents, parentheses, π, e, DEG/RAD toggle, and instant live preview.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Everyday Utilities","item":"https://calcpointer.com/#cat-tools"},{"@type":"ListItem","position":3,"name":"Scientific Calculator","item":"https://calcpointer.com/scientific-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does sin(90) not equal 1 for me?","acceptedAnswer":{"@type":"Answer","text":"Check the DEG / RAD toggle at the top. In RAD mode, 90 is treated as 90 radians (sin(90) ≈ 0.894). Switch to DEG mode so sin(90) equals exactly 1."}},{"@type":"Question","name":"What is the difference between log and ln?","acceptedAnswer":{"@type":"Answer","text":"log computes the common base-10 logarithm (log(100) = 2), while ln computes the natural logarithm using Euler’s number e ≈ 2.71828 (ln(e) = 1)."}},{"@type":"Question","name":"Can I enter nested parentheses?","acceptedAnswer":{"@type":"Answer","text":"Yes. Expressions like ((12 + 8) / (5 - 1))^3 are evaluated strictly inside-out following standard mathematical precedence."}},{"@type":"Question","name":"How does the ANS button help?","acceptedAnswer":{"@type":"Answer","text":"Pressing \"=\" saves the last result into ANS. Inserting ANS lets you chain multi-step physics or finance equations without losing decimal precision from manual rounding."}}]}</script>
+</head>
+<body data-calc="scientific">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Menu</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country">
+        <span class="country-prefix">Choose Country: </span>
+        <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
+        <span class="country-name" id="cp-country-name">United States</span>
+        <span class="cur-btn-chev" aria-hidden="true">▼</span>
+      </button>
+      <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<div class="country-modal" id="country-modal" role="dialog" aria-modal="true" aria-label="Choose Country" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong>Select Your Country</strong>
+      <button type="button" class="icon-btn" id="country-close" aria-label="Close country selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="country-search" placeholder="Search 195+ countries or currency (USD, INR, SAR, GBP...)" aria-label="Search countries" autocomplete="off">
+    </div>
+    <ul class="country-list" id="country-list" role="listbox" aria-label="Countries"></ul>
+    <div class="country-empty" id="country-empty" hidden>No matching countries found.</div>
+  </div>
+</div>
+<div class="country-modal currency-modal" id="currency-modal" role="dialog" aria-modal="true" aria-label="Choose Currency" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong id="currency-modal-title">Select Currency</strong>
+      <button type="button" class="icon-btn" id="currency-close" aria-label="Close currency selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="currency-search" placeholder="Search country, currency, or code (e.g. SAR, India, USD)..." aria-label="Search currencies" autocomplete="off">
+    </div>
+    <ul class="country-list" id="currency-list" role="listbox" aria-label="Currencies A to Z"></ul>
+    <div class="country-empty" id="currency-empty" hidden>No matching currencies found.</div>
+  </div>
+</div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/#cat-tools">Everyday Utilities</a> <span aria-hidden="true">/</span>
+      <span>Scientific Calculator</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Scientific &amp; Math Expression Calculator</h1>
+      <p class="page-lead">Fast online scientific calculator supporting sin, cos, tan, log, ln, square roots, exponents, parentheses, π, e, DEG/RAD toggle, and instant live preview.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <div class="calc-cur-bar">
+          <label for="calc-cur-override">Currency</label>
+          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
+            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
+            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
+            <span class="cur-btn-chev" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      <div class="field">
+        <label for="f-expr">Math Expression</label>
+        <input type="text" id="f-expr" class="sci-display" value="2*sin(30) + sqrt(144)" inputmode="text" spellcheck="false" autocomplete="off">
+      </div>
+      <input type="hidden" id="f-angle" value="DEG">
+      <div class="seg" data-target="f-angle">
+        <button type="button" class="active" data-v="DEG">DEG (Degrees)</button>
+        <button type="button" data-v="RAD">RAD (Radians)</button>
+      </div>
+      <div class="sci-grid" id="sci-grid" aria-label="Scientific keypad">
+        <button type="button" class="sci-btn fn" data-ins="sin(">sin</button>
+        <button type="button" class="sci-btn fn" data-ins="cos(">cos</button>
+        <button type="button" class="sci-btn fn" data-ins="tan(">tan</button>
+        <button type="button" class="sci-btn fn" data-ins="log(">log</button>
+        <button type="button" class="sci-btn fn" data-ins="ln(">ln</button>
+        <button type="button" class="sci-btn fn" data-ins="sqrt(">√</button>
+        <button type="button" class="sci-btn fn" data-ins="^">x^y</button>
+        <button type="button" class="sci-btn fn" data-ins="(">(</button>
+        <button type="button" class="sci-btn fn" data-ins=")">)</button>
+        <button type="button" class="sci-btn fn" data-act="del">DEL</button>
+        <button type="button" class="sci-btn" data-ins="7">7</button>
+        <button type="button" class="sci-btn" data-ins="8">8</button>
+        <button type="button" class="sci-btn" data-ins="9">9</button>
+        <button type="button" class="sci-btn op" data-ins="/">÷</button>
+        <button type="button" class="sci-btn ac" data-act="ac">AC</button>
+        <button type="button" class="sci-btn" data-ins="4">4</button>
+        <button type="button" class="sci-btn" data-ins="5">5</button>
+        <button type="button" class="sci-btn" data-ins="6">6</button>
+        <button type="button" class="sci-btn op" data-ins="*">×</button>
+        <button type="button" class="sci-btn fn" data-ins="pi">π</button>
+        <button type="button" class="sci-btn" data-ins="1">1</button>
+        <button type="button" class="sci-btn" data-ins="2">2</button>
+        <button type="button" class="sci-btn" data-ins="3">3</button>
+        <button type="button" class="sci-btn op" data-ins="-">−</button>
+        <button type="button" class="sci-btn fn" data-ins="e">e</button>
+        <button type="button" class="sci-btn" data-ins="0">0</button>
+        <button type="button" class="sci-btn" data-ins=".">.</button>
+        <button type="button" class="sci-btn fn" data-act="ans">ANS</button>
+        <button type="button" class="sci-btn op" data-ins="+">+</button>
+        <button type="button" class="sci-btn eq" data-act="eq">=</button>
+      </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Clear / Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-tools" href="/gpa-calculator.html" data-k="gpa &amp; cumulative grade calculator gpa calculator calculate semester and cumulative 4.0 gpa with addable course rows and weights. gpa calculator cumulative gpa college grade calculator 4.0 scale credit hours semester grades everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+    <span class="tool-body">
+      <strong>GPA Calculator</strong>
+      <small>Calculate semester and cumulative 4.0 GPA with addable course rows and weights.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-change-calculator.html" data-k="percentage change, increase &amp; decrease calculator percentage change compute % growth, % decline, increase/decrease by %, and symmetric % difference. percentage change calculator percent increase decrease percent difference growth rate markup discount everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Change</strong>
+      <small>Compute % growth, % decline, increase/decrease by %, and symmetric % difference.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Calculator</strong>
+      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/universal-unit-converter.html" data-k="universal unit converter (length, weight, temp, speed) universal unit converter convert length, weight, temperature &amp; speed with instant live all-units matrix. universal unit converter length weight temperature speed meters feet kg lb celsius fahrenheit kmh mph knots everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M14 6l2 2M11 9l2 2M8 12l2 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Universal Unit Converter</strong>
+      <small>Convert Length, Weight, Temperature &amp; Speed with instant live all-units matrix.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/unit-converter.html" data-k="universal metric &amp; imperial unit converter unit converter convert length, distance, weight, temperature, floor area, and volume fast. unit converter metric imperial meters feet km miles kg lb celsius fahrenheit sqm sqft liters gallons everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M14 6l2 2M11 9l2 2M8 12l2 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Unit Converter</strong>
+      <small>Convert length, distance, weight, temperature, floor area, and volume fast.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/compound-interest-calculator.html" data-k="compound interest &amp; wealth growth calculator compound interest project long-term savings growth with monthly deposits and compounding frequency. compound interest calculator wealth growth investment savings apy apr daily monthly quarterly compounding future value finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+    <span class="tool-body">
+      <strong>Compound Interest</strong>
+      <small>Project long-term savings growth with monthly deposits and compounding frequency.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/construction-area-calculator.html" data-k="concrete, flooring, tile &amp; paint area calculator construction &amp; area area (m² &amp; sq ft), concrete volume (m³ &amp; yd³), waste factor, and budget. construction area calculator concrete volume tile flooring paint square meters square feet cubic yard waste allowance home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+    <span class="tool-body">
+      <strong>Construction &amp; Area</strong>
+      <small>Area (m² &amp; sq ft), concrete volume (m³ &amp; yd³), waste factor, and budget.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/business-days-calculator.html" data-k="date duration &amp; business days calculator business days count exact working weekdays, weekends, and holiday deductions between two dates. business days calculator working days duration date difference weekdays exclude weekends holidays everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+    <span class="tool-body">
+      <strong>Business Days</strong>
+      <small>Count exact working weekdays, weekends, and holiday deductions between two dates.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Clean Desmos-inspired scientific expression calculator with live instant preview as you build every formula.</li><li>Supports trigonometry (sin, cos, tan), logarithms (log base 10, natural ln), square roots, exponents (^), constants (π, e), parentheses, and percentages.</li><li>Toggle smoothly between Degrees (DEG) and Radians (RAD) for physics, engineering, and calculus coursework.</li><li>Uses a fast, zero-eval recursive math parser so expressions evaluate safely and instantaneously offline.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Scientific Calculator Calculator Works</h2>
+      <p>A scientific calculator goes far beyond simple four-function arithmetic by handling nested parentheses, operator precedence (PEMDAS/BODMAS), exponents, roots, logarithms, and trigonometry inside a single readable expression line.</p><p>Tap the tactile keypad buttons—or type directly using your keyboard—to construct expressions such as sin(30) + √(144), log(1000) × 2^5, or (15 + 7.5) × π. As you type, the live result card updates cleanly with high-precision formatting, scientific notation when needed, and a quick breakdown showing key properties of your output.</p><p>Use the DEG/RAD segmented switch at the top of the keypad to ensure angles match your problem. Remember that sin(30) equals 0.5 in Degrees mode, while sin(π/6) equals 0.5 in Radians mode—one of the most frequent sources of exam errors.</p><p>Press &quot;=&quot; (or Enter) to lock an answer into the expression history strip and reuse it seamlessly via the ANS button in follow-up calculations. Pressing AC clears the current expression while preserving ANS so multi-step engineering formulas stay effortless.</p><p>Unlike bloated calculator apps requiring downloads or server calls, CalcPointer evaluates every expression locally inside your browser using a strict mathematical parser with zero eval() calls for speed, reliability, and security.</p><p>Common everyday uses include calculating compound exponents such as 1.06^10 for investment growth factors, solving right-triangle dimensions in woodworking and engineering, converting decibels and pH values via base-10 logarithms, checking physics kinematics formulas, and verifying algebra homework step by step.</p><p>Pro tip for keyboard users: type * for multiply, / for divide, ^ for powers, and standard function names such as sin(45), cos(60), tan(30), sqrt(256), log(1000), or ln(2). Use parentheses generously around fractions inside exponents—such as 2^(1/3) for cube roots—so operator precedence always matches your intended equation.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Order of Operations (PEMDAS): Parentheses → Exponents / Roots → Multiplication &amp; Division → Addition &amp; Subtraction</div>
+      <p>Trig functions use sin/cos/tan in your selected angle mode (DEG or RAD). Constants: π ≈ 3.14159265359, e ≈ 2.71828182846.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: Right-Triangle Trigonometry (DEG)</h3><p style="margin:0;">In DEG mode, evaluating 20 * sin(30) + 10 * cos(60) gives 20(0.5) + 10(0.5) = 15. This pattern appears constantly in physics vector decomposition.</p></div><div class="example-box"><h3>Example 2: Exponential Growth &amp; Logarithms</h3><p style="margin:0;">Evaluating ln(2) / ln(1.07) returns 10.24—the exact number of years required for money compounding at 7% annually to double.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>Why does sin(90) not equal 1 for me?</summary><p>Check the DEG / RAD toggle at the top. In RAD mode, 90 is treated as 90 radians (sin(90) ≈ 0.894). Switch to DEG mode so sin(90) equals exactly 1.</p></details><details class="faq-item"><summary>What is the difference between log and ln?</summary><p>log computes the common base-10 logarithm (log(100) = 2), while ln computes the natural logarithm using Euler’s number e ≈ 2.71828 (ln(e) = 1).</p></details><details class="faq-item"><summary>Can I enter nested parentheses?</summary><p>Yes. Expressions like ((12 + 8) / (5 - 1))^3 are evaluated strictly inside-out following standard mathematical precedence.</p></details><details class="faq-item"><summary>How does the ANS button help?</summary><p>Pressing &quot;=&quot; saves the last result into ANS. Inserting ANS lets you chain multi-step physics or finance equations without losing decimal precision from manual rounding.</p></details>
+    </article>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Built for global accuracy.</span>
+      <span>Results are for educational planning &mdash; not financial, tax, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<script src="/currencies.js?v=3.0" defer></script>
+<script src="/app.js?v=3.0" defer></script>
+</body>
+</html>

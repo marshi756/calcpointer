@@ -1479,34 +1479,42 @@ input[type="range"]::-moz-range-thumb {
   margin: 0 0 14px;
 }
 
-/* Prominent Share Result + Clear/Reset Buttons */
+/* Prominent Share Result + WhatsApp + Clear/Reset Buttons */
 .calc-actions {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 10px;
+  grid-template-columns: 1.15fr 1fr 0.9fr;
+  gap: 8px;
 }
-@media (max-width: 420px) {
-  .calc-actions { grid-template-columns: 1fr; }
+@media (max-width: 520px) {
+  .calc-actions { grid-template-columns: 1fr !important; }
 }
-.btn-share, .btn-reset, .btn-swap {
+.btn-share, .btn-wa, .btn-reset, .btn-swap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 48px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
 }
 .btn-share {
   background: var(--brand);
   color: #FFFFFF;
   border: 1px solid var(--brand);
 }
-.btn-share:hover { background: var(--brand-hover); }
+.btn-share:hover { background: var(--brand-hover); color: #FFFFFF; }
+.btn-wa {
+  background: #16A34A;
+  color: #FFFFFF;
+  border: 1px solid #16A34A;
+}
+.btn-wa:hover { background: #15803D; color: #FFFFFF; }
 .btn-reset, .btn-swap {
   background: var(--surface);
   color: var(--ink);
@@ -1516,6 +1524,113 @@ input[type="range"]::-moz-range-thumb {
   border-color: var(--brand);
   color: var(--brand);
 }
+
+/* Field Section Sub-Labels (Net Worth, GPA, etc.) */
+.field-group-lbl {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+  margin: 4px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Interactive GPA Course Row Builder */
+.gpa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.gpa-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr) 42px;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+.gpa-row input,
+.gpa-row select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.gpa-rm-btn {
+  width: 42px;
+  height: 46px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--subtle);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.gpa-rm-btn:hover { color: var(--red); border-color: var(--red); }
+.gpa-add-btn {
+  width: 100%;
+  min-height: 44px;
+  border: 1.5px dashed var(--brand-border);
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gpa-add-btn:hover { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
+
+/* Desmos-Inspired Scientific Calculator Keypad */
+.sci-display {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  min-height: 54px !important;
+  letter-spacing: 0.01em;
+}
+.sci-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  max-width: 100% !important;
+  min-width: 0;
+}
+.sci-btn {
+  min-height: 48px;
+  padding: 6px 4px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 0;
+}
+.sci-btn:hover { background: var(--surface-alt); border-color: var(--brand); }
+.sci-btn.fn { background: var(--tint); color: var(--brand); font-size: 14px; }
+.sci-btn.op { background: var(--brand-soft); color: var(--brand); font-size: 19px; }
+.sci-btn.ac { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+:root[data-theme="dark"] .sci-btn.ac { background: #450A0A; color: #FCA5A5; border-color: #7F1D1D; }
+.sci-btn.eq { background: var(--brand); color: #FFFFFF; border-color: var(--brand); font-size: 20px; }
+.sci-btn.eq:hover { background: var(--brand-hover); }
 .btn-swap {
   width: 100%;
   min-height: 42px;
