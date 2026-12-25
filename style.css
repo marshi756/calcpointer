@@ -1031,10 +1031,10 @@ img, svg { max-width: 100%; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .tool-grid,
   .cat-dir,
   #popular .tool-grid,
@@ -1042,7 +1042,7 @@ img, svg { max-width: 100%; }
   .home-section .tool-grid,
   .cat-panel-list {
     grid-template-columns: 1fr !important;
-    gap: 16px;
+    gap: 18px !important;
   }
 }
 
@@ -2110,8 +2110,48 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-/* Under 1024px (covers phones + Desktop Mode 980px): 1-col full-width + larger bold cards, icons & type */
-@media (max-width: 1024px) {
+/* Under 1100px (6-inch phones + Chrome Desktop Mode 980px): Extra-large bold readable UI without zooming */
+@media (max-width: 1100px) {
+  .hero {
+    padding: 36px 0 32px;
+  }
+  .hero h1 {
+    font-size: 42px !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+  }
+  .hero-sub {
+    font-size: 22px !important;
+    line-height: 1.45 !important;
+    max-width: 100% !important;
+  }
+  .search-box {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 0 18px !important;
+    gap: 12px !important;
+    max-width: 100% !important;
+  }
+  .search-box svg {
+    width: 26px !important;
+    height: 26px !important;
+    flex-shrink: 0;
+  }
+  .search-box input {
+    font-size: 22px !important;
+    height: 100% !important;
+    line-height: 1.2 !important;
+    min-width: 0;
+  }
+  .sec-heading h2 {
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+  }
+  .sec-heading span {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+  }
   .cat-dir,
   .tool-grid,
   #popular .tool-grid,
@@ -2119,7 +2159,7 @@ input[type="range"]::-moz-range-thumb {
   .home-section .tool-grid,
   .cat-panel-list {
     grid-template-columns: 1fr !important;
-    gap: 16px;
+    gap: 18px !important;
   }
   .cat-acc,
   .cat-row,
@@ -2130,27 +2170,27 @@ input[type="range"]::-moz-range-thumb {
   }
   .cat-row,
   .tool-card {
-    padding: 18px 20px;
-    gap: 16px;
+    padding: 24px !important;
+    gap: 18px !important;
   }
   .cat-ic,
   .tool-ic {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 16px !important;
     flex-shrink: 0;
   }
   .cat-ic svg,
   .tool-ic svg {
-    width: 32px;
-    height: 32px;
-    stroke-width: 2.5;
+    width: 38px !important;
+    height: 38px !important;
+    stroke-width: 2.5 !important;
   }
   .cat-meta strong,
   .tool-body strong {
-    font-size: 20px;
-    font-weight: 800;
-    line-height: 1.28;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    line-height: 1.22 !important;
     color: #0F172A;
   }
   :root[data-theme="dark"] .cat-meta strong,
@@ -2159,78 +2199,88 @@ input[type="range"]::-moz-range-thumb {
   }
   .cat-meta small,
   .tool-body small {
-    font-size: 16.5px;
-    font-weight: 500;
-    line-height: 1.55;
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    line-height: 1.45 !important;
     color: #334155;
-    margin-top: 5px;
+    margin-top: 6px;
   }
   :root[data-theme="dark"] .cat-meta small,
   :root[data-theme="dark"] .tool-body small {
     color: var(--muted);
   }
+  .cat-tool-link {
+    padding: 18px 20px;
+    gap: 16px;
+  }
   .cat-tool-ic {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
   }
   .cat-tool-ic svg {
-    width: 26px;
-    height: 26px;
+    width: 30px;
+    height: 30px;
     stroke-width: 2.5;
   }
   .cat-tool-text strong {
-    font-size: 18px;
+    font-size: 22px;
     font-weight: 800;
+    line-height: 1.25;
     color: #0F172A;
   }
   :root[data-theme="dark"] .cat-tool-text strong {
     color: var(--ink);
   }
   .cat-tool-text small {
-    font-size: 15.5px;
+    font-size: 18px;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.45;
     color: #334155;
+    margin-top: 4px;
   }
   :root[data-theme="dark"] .cat-tool-text small {
     color: var(--muted);
   }
+  .cat-count {
+    font-size: 16px;
+    padding: 6px 12px;
+  }
 }
 
-/* Sleek, dismissible PWA "Install CalcPointer App" Banner — TOP right below header (zero blur lag) */
+/* Sleek, wider & bolder PWA "Install CalcPointer App" Banner — TOP right below header (zero blur lag) */
 .pwa-banner {
   position: fixed;
   top: 64px;
   left: 50%;
   transform: translateX(-50%);
-  width: 94%;
-  max-width: 600px;
+  width: 92%;
+  max-width: 92%;
   z-index: 1200;
   background: var(--surface);
   border: 2px solid #1D4ED8;
-  border-radius: 16px;
-  padding: 16px 20px;
-  box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.28);
+  border-radius: 18px;
+  padding: 18px 22px;
+  box-shadow: 0 16px 40px -6px rgba(15, 23, 42, 0.3);
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 .pwa-banner[hidden] { display: none !important; }
 :root[data-theme="dark"] .pwa-banner {
   border-color: #3B82F6;
-  box-shadow: 0 16px 40px -6px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 18px 44px -6px rgba(0, 0, 0, 0.65);
 }
 .pwa-banner-ic {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
   background: #1D4ED8;
   color: #FFFFFF;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 800;
   line-height: 1;
   flex-shrink: 0;
@@ -2242,20 +2292,20 @@ input[type="range"]::-moz-range-thumb {
 .pwa-banner-text strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 22px;
   font-weight: 800;
   color: #0F172A;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 :root[data-theme="dark"] .pwa-banner-text strong {
   color: var(--ink);
 }
 .pwa-banner-text small {
   display: block;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: #334155;
-  margin-top: 2px;
+  margin-top: 3px;
   line-height: 1.35;
 }
 :root[data-theme="dark"] .pwa-banner-text small {
@@ -2266,11 +2316,12 @@ input[type="range"]::-moz-range-thumb {
   background: #1D4ED8;
   color: #FFFFFF;
   font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 11px;
+  font-size: 17px;
+  font-weight: 800;
+  min-height: 52px;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: 12px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
@@ -2280,9 +2331,9 @@ input[type="range"]::-moz-range-thumb {
 }
 .pwa-install-btn:hover { background: #1E40AF; }
 .pwa-close-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
   border: 1px solid var(--line);
   background: var(--surface-alt);
   color: var(--muted);
@@ -2293,10 +2344,10 @@ input[type="range"]::-moz-range-thumb {
   padding: 0;
 }
 .pwa-close-btn:hover { color: var(--ink); border-color: var(--line-strong); }
-@media (max-width: 480px) {
-  .pwa-banner { flex-wrap: wrap; gap: 12px; }
+@media (max-width: 560px) {
+  .pwa-banner { flex-wrap: wrap; gap: 14px; padding: 16px 18px; }
   .pwa-banner-ic { order: 1; }
-  .pwa-banner-text { order: 2; flex: 1 1 calc(100% - 116px); }
+  .pwa-banner-text { order: 2; flex: 1 1 calc(100% - 128px); }
   .pwa-close-btn { order: 3; }
   .pwa-install-btn { order: 4; flex: 1 1 100%; width: 100%; }
 }
