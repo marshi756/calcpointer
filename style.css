@@ -236,8 +236,7 @@ img, svg { max-width: 100%; }
   flex-shrink: 0;
 }
 
-.cur-picker {
-  position: relative;
+.country-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -251,42 +250,198 @@ img, svg { max-width: 100%; }
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
   cursor: pointer;
 }
-.cur-picker:hover,
-.cur-picker:focus-within {
+.country-btn:hover,
+.country-btn:focus-visible {
   border-color: var(--brand);
   background: var(--brand-soft);
 }
-.cur-picker:focus-within {
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-}
-.cur-btn-label {
-  pointer-events: none;
+.country-flag {
+  font-size: 16px;
   line-height: 1;
+  flex-shrink: 0;
+}
+.country-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 145px;
 }
 .cur-btn-chev {
   font-size: 9px;
   line-height: 1;
   color: var(--subtle);
-  pointer-events: none;
+  flex-shrink: 0;
 }
-.cur-select-overlay {
-  position: absolute;
+
+/* Searchable 195+ Country Picker Modal */
+.country-modal {
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font-size: 15px;
-  color: #0F172A;
-  background: #FFFFFF;
+  z-index: 1500;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
 }
-.cur-select-overlay option {
-  color: #0F172A;
-  background: #FFFFFF;
+.country-modal-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: min(82vh, 620px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.country-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.country-modal-head strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.country-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 16px 8px;
+  padding: 0 12px;
+  height: 46px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  color: var(--subtle);
+}
+.country-search-wrap:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.country-search-wrap input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  outline: none;
+}
+.country-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 10px 12px;
+  overflow-y: auto;
+  flex: 1;
+}
+.country-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.country-opt:hover {
+  background: var(--tint);
+}
+.country-opt.is-active {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  font-weight: 700;
+}
+.co-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.co-flag { font-size: 18px; line-height: 1; flex-shrink: 0; }
+.co-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.co-cur {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-alt);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.country-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Secondary 165+ Currency Override Bar inside Calculator Inputs */
+.calc-cur-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.calc-cur-bar label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+.calc-cur-bar select {
+  flex: 1;
+  min-width: 0;
+  max-width: 260px;
+  height: 38px;
+  padding: 0 30px 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid var(--line-strong);
+  background-color: var(--field);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+}
+.calc-cur-bar select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 .icon-btn,
@@ -336,11 +491,13 @@ img, svg { max-width: 100%; }
     flex-shrink: 1;
     flex-wrap: nowrap;
   }
-  .cur-picker {
+  .country-btn {
     height: 38px;
     padding: 0 10px;
     font-size: 12.5px;
+    max-width: 240px;
   }
+  .country-name { max-width: 115px; }
   .nav-scrim {
     display: block;
     position: fixed;
@@ -389,31 +546,34 @@ img, svg { max-width: 100%; }
     color: var(--ink);
   }
 }
-@media (max-width: 580px) {
-  .cur-prefix { display: none; }
-  .cur-picker {
+@media (max-width: 640px) {
+  .country-prefix { display: none; }
+  .country-btn {
     height: 36px;
     padding: 0 9px;
     font-size: 12.5px;
-    gap: 5px;
+    max-width: 150px;
   }
+  .country-name { max-width: 96px; }
 }
 @media (max-width: 440px) {
   .brand { gap: 6px; }
   .brand-mark { width: 30px; height: 30px; font-size: 17px; border-radius: 8px; }
-  .brand-name { font-size: 16px; }
-  .cur-picker {
+  .brand-name { font-size: 15.5px; }
+  .country-btn {
     height: 36px;
     padding: 0 8px;
     font-size: 12px;
     gap: 4px;
+    max-width: 132px;
   }
+  .country-name { max-width: 74px; }
   .theme-circle-btn,
   .icon-btn.menu-toggle {
     width: 36px;
     height: 36px;
   }
-  .header-actions { gap: 6px; }
+  .header-actions { gap: 5px; }
 }
 
 /* ==========================================================================

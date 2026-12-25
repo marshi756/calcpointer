@@ -8,12 +8,19 @@
   var FX_META = { live: false, updated: '' };
   var METALS = { XAU: 2680, XAG: 31.2, XPT: 990, XPD: 1050, live: false };
 
+  var COUNTRY_MAP = {};
+
   function initCurrencies() {
     var list = window.CP_CURRENCIES || [];
     for (var i = 0; i < list.length; i++) {
       var c = list[i];
       CURRENCY_MAP[c[0]] = { code: c[0], name: c[1], sym: c[2], rate: c[3] };
       FX_RATES[c[0]] = c[3];
+    }
+    var clist = window.CP_COUNTRIES || [];
+    for (var j = 0; j < clist.length; j++) {
+      var co = clist[j];
+      COUNTRY_MAP[co[0]] = { iso: co[0], name: co[1], flag: co[2], cur: co[3], sym: co[4] };
     }
   }
 
@@ -35,14 +42,27 @@
     } catch (e) {}
   }
 
+  function getCountry() {
+    var iso = lsGet('cp_country') || 'US';
+    return COUNTRY_MAP[iso] || { iso: 'US', name: 'United States', flag: '🇺🇸', cur: 'USD', sym: '$' };
+  }
+
   function getCur() {
-    var c = lsGet('cp_cur') || 'USD';
+    var c = lsGet('cp_cur') || getCountry().cur || 'USD';
     return CURRENCY_MAP[c] ? c : 'USD';
+  }
+
+  function getCurSym(code) {
+    var c = code || getCur();
+    var info = CURRENCY_MAP[c];
+    if (info && info.sym) return info.sym;
+    var co = getCountry();
+    return (co.cur === c && co.sym) ? co.sym : '$';
   }
 
   function fmtCur(v, code) {
     var c = code || getCur();
-    var info = CURRENCY_MAP[c] || { sym: '$', code: 'USD' };
+    var sym = getCurSym(c);
     var num = Number(v);
     if (!isFinite(num)) return '—';
     try {
@@ -52,12 +72,13 @@
         maximumFractionDigits: Math.abs(num) >= 100 ? 0 : 2
       }).format(num);
     } catch (e) {
-      return info.sym + ' ' + num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return sym + ' ' + num.toLocaleString('en-US', { maximumFractionDigits: 2 });
     }
   }
 
   function fmtCur2(v, code) {
     var c = code || getCur();
+    var sym = getCurSym(c);
     var num = Number(v);
     if (!isFinite(num)) return '—';
     try {
@@ -68,8 +89,7 @@
         maximumFractionDigits: Math.abs(num) < 10 ? 4 : 2
       }).format(num);
     } catch (e) {
-      var info = CURRENCY_MAP[c] || { sym: '$' };
-      return info.sym + ' ' + num.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return sym + ' ' + num.toLocaleString('en-US', { maximumFractionDigits: 2 });
     }
   }
 
@@ -164,6 +184,138 @@
     }).catch(function () {});
   }
 
+  function syncCountryButton() {
+    var co = getCountry();
+    var fl = document.getElementById('cp-country-flag');
+    var nm = document.getElementById('cp-country-name');
+    if (fl) fl.textContent = co.flag;
+    if (nm) nm.textContent = co.name;
+  }
+
+  function syncCurrencyAffixes() {
+    var c = getCur();
+    var sym = getCurSym(c);
+    document.querySelectorAll('[data-cur-sym]').forEach(function (el) { el.textContent = sym; });
+    var ov = document.getElementById('calc-cur-override');
+    if (ov && ov.value !== c) ov.value = c;
+  }
+
+  function selectCountry(iso) {
+    var co = COUNTRY_MAP[iso];
+    if (!co) return;
+    lsSet('cp_country', co.iso);
+    lsSet('cp_cur', co.cur);
+    lsSet('cp_cur_sym', co.sym);
+    syncCountryButton();
+    syncCurrencyAffixes();
+    if (window.CP_RECALC) window.CP_RECALC();
+    showToast(co.flag + ' ' + co.name + ' (' + co.cur + ')');
+  }
+
+  function initCountryPicker() {
+    syncCountryButton();
+    var btn = document.getElementById('country-btn');
+    var modal = document.getElementById('country-modal');
+    var closeBtn = document.getElementById('country-close');
+    var search = document.getElementById('country-search');
+    var listEl = document.getElementById('country-list');
+    var emptyEl = document.getElementById('country-empty');
+    if (!btn || !modal || !listEl) return;
+    var rendered = false;
+
+    function buildList() {
+      if (rendered) return;
+      rendered = true;
+      var arr = window.CP_COUNTRIES || [];
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < arr.length; i++) {
+        var co = arr[i];
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'country-opt';
+        b.setAttribute('role', 'option');
+        b.setAttribute('data-iso', co[0]);
+        b.setAttribute('data-k', (co[1] + ' ' + co[0] + ' ' + co[3] + ' ' + co[4]).toLowerCase());
+        b.innerHTML = '<span class="co-left"><span class="co-flag" aria-hidden="true">' + co[2] + '</span><span class="co-name">' + co[1] + '</span></span><span class="co-cur">' + co[3] + ' (' + co[4] + ')</span>';
+        b.addEventListener('click', (function (iso) {
+          return function () {
+            selectCountry(iso);
+            setOpen(false);
+          };
+        })(co[0]));
+        li.appendChild(b);
+        frag.appendChild(li);
+      }
+      listEl.appendChild(frag);
+    }
+
+    function markActive() {
+      var curIso = getCountry().iso;
+      listEl.querySelectorAll('.country-opt').forEach(function (b) {
+        var active = b.getAttribute('data-iso') === curIso;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function setOpen(open) {
+      if (open) {
+        buildList();
+        markActive();
+        if (search) search.value = '';
+        listEl.querySelectorAll('li').forEach(function (li) { li.hidden = false; });
+        if (emptyEl) emptyEl.hidden = true;
+      }
+      modal.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('nav-open', open);
+      if (open && search) setTimeout(function () { search.focus(); }, 30);
+    }
+
+    btn.addEventListener('click', function () { setOpen(modal.hidden); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) setOpen(false); });
+
+    if (search) {
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        listEl.querySelectorAll('li').forEach(function (li) {
+          var b = li.firstChild;
+          var ok = !q || (b.getAttribute('data-k') || '').indexOf(q) > -1;
+          li.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (emptyEl) emptyEl.hidden = shown > 0;
+      });
+    }
+  }
+
+  function initCalcCurrencyOverride() {
+    var sel = document.getElementById('calc-cur-override');
+    if (!sel) return;
+    var arr = window.CP_CURRENCIES || [];
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < arr.length; i++) {
+      var c = arr[i];
+      var opt = document.createElement('option');
+      opt.value = c[0];
+      opt.textContent = c[0] + ' — ' + c[1] + ' (' + c[2] + ')';
+      frag.appendChild(opt);
+    }
+    sel.appendChild(frag);
+    sel.value = getCur();
+    sel.addEventListener('change', function () {
+      var code = sel.value;
+      lsSet('cp_cur', code);
+      lsSet('cp_cur_sym', getCurSym(code));
+      syncCurrencyAffixes();
+      if (window.CP_RECALC) window.CP_RECALC();
+    });
+  }
+
   function initHeader() {
     var tBtn = document.getElementById('theme-toggle');
     if (tBtn) {
@@ -191,30 +343,8 @@
     if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setNav(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
 
-    var curSel = document.getElementById('cp-cur');
-    if (curSel) {
-      curSel.value = getCur();
-      syncCurrencyAffixes();
-      curSel.addEventListener('change', function () {
-        lsSet('cp_cur', curSel.value);
-        syncCurrencyAffixes();
-        if (window.CP_RECALC) window.CP_RECALC();
-      });
-    }
-  }
-
-  function syncCurrencyAffixes() {
-    var c = getCur();
-    var sym = (CURRENCY_MAP[c] || { sym: '$' }).sym;
-    document.querySelectorAll('[data-cur-sym]').forEach(function (el) { el.textContent = sym; });
-    var curSel = document.getElementById('cp-cur');
-    if (curSel && curSel.value !== c) curSel.value = c;
-    var valEl = document.getElementById('cp-cur-val');
-    if (valEl && curSel && curSel.options && curSel.selectedIndex >= 0) {
-      var opt = curSel.options[curSel.selectedIndex];
-      var shortLbl = (opt && opt.getAttribute('data-short')) || (sym === c ? c : sym + ' ' + c);
-      valEl.textContent = shortLbl;
-    }
+    initCountryPicker();
+    initCalcCurrencyOverride();
   }
 
   function initCategoryAccordions() {
