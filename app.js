@@ -194,6 +194,7 @@
     var curSel = document.getElementById('cp-cur');
     if (curSel) {
       curSel.value = getCur();
+      syncCurrencyAffixes();
       curSel.addEventListener('change', function () {
         lsSet('cp_cur', curSel.value);
         syncCurrencyAffixes();
@@ -208,6 +209,12 @@
     document.querySelectorAll('[data-cur-sym]').forEach(function (el) { el.textContent = sym; });
     var curSel = document.getElementById('cp-cur');
     if (curSel && curSel.value !== c) curSel.value = c;
+    var curDisp = document.getElementById('cp-cur-display');
+    if (curDisp && curSel && curSel.options && curSel.selectedIndex >= 0) {
+      var opt = curSel.options[curSel.selectedIndex];
+      var shortLbl = (opt && opt.getAttribute('data-short')) || (sym === c ? c : sym + ' ' + c);
+      curDisp.textContent = 'Currency: ' + shortLbl;
+    }
   }
 
   function initHomeSearch() {
