@@ -1031,10 +1031,10 @@ img, svg { max-width: 100%; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1200px) {
   .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 850px) {
+@media (max-width: 1024px) {
   .tool-grid,
   .cat-dir,
   #popular .tool-grid,
@@ -1042,7 +1042,7 @@ img, svg { max-width: 100%; }
   .home-section .tool-grid,
   .cat-panel-list {
     grid-template-columns: 1fr !important;
-    gap: 14px;
+    gap: 16px;
   }
 }
 
@@ -2110,8 +2110,8 @@ input[type="range"]::-moz-range-thumb {
   }
 }
 
-/* Under 850px: Strict 1-column full-width layout + larger bold cards, icons & type */
-@media (max-width: 850px) {
+/* Under 1024px (covers phones + Desktop Mode 980px): 1-col full-width + larger bold cards, icons & type */
+@media (max-width: 1024px) {
   .cat-dir,
   .tool-grid,
   #popular .tool-grid,
@@ -2119,7 +2119,7 @@ input[type="range"]::-moz-range-thumb {
   .home-section .tool-grid,
   .cat-panel-list {
     grid-template-columns: 1fr !important;
-    gap: 14px;
+    gap: 16px;
   }
   .cat-acc,
   .cat-row,
@@ -2135,20 +2135,20 @@ input[type="range"]::-moz-range-thumb {
   }
   .cat-ic,
   .tool-ic {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
     flex-shrink: 0;
   }
   .cat-ic svg,
   .tool-ic svg {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     stroke-width: 2.5;
   }
   .cat-meta strong,
   .tool-body strong {
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
     line-height: 1.28;
     color: #0F172A;
@@ -2159,24 +2159,28 @@ input[type="range"]::-moz-range-thumb {
   }
   .cat-meta small,
   .tool-body small {
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 500;
     line-height: 1.55;
-    color: var(--muted);
+    color: #334155;
     margin-top: 5px;
   }
+  :root[data-theme="dark"] .cat-meta small,
+  :root[data-theme="dark"] .tool-body small {
+    color: var(--muted);
+  }
   .cat-tool-ic {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
   }
   .cat-tool-ic svg {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     stroke-width: 2.5;
   }
   .cat-tool-text strong {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 800;
     color: #0F172A;
   }
@@ -2184,44 +2188,49 @@ input[type="range"]::-moz-range-thumb {
     color: var(--ink);
   }
   .cat-tool-text small {
-    font-size: 15px;
-    line-height: 1.48;
+    font-size: 15.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #334155;
+  }
+  :root[data-theme="dark"] .cat-tool-text small {
+    color: var(--muted);
   }
 }
 
-/* Sleek, dismissible PWA "Install CalcPointer App" Banner (zero blur lag) */
+/* Sleek, dismissible PWA "Install CalcPointer App" Banner — TOP right below header (zero blur lag) */
 .pwa-banner {
   position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  max-width: 500px;
-  margin: 0 auto;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  max-width: 600px;
   z-index: 1200;
   background: var(--surface);
-  border: 1.5px solid #1D4ED8;
+  border: 2px solid #1D4ED8;
   border-radius: 16px;
-  padding: 12px 14px;
-  box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.24);
+  padding: 16px 20px;
+  box-shadow: 0 14px 36px -6px rgba(15, 23, 42, 0.28);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 .pwa-banner[hidden] { display: none !important; }
 :root[data-theme="dark"] .pwa-banner {
   border-color: #3B82F6;
-  box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 40px -6px rgba(0, 0, 0, 0.6);
 }
 .pwa-banner-ic {
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
   background: #1D4ED8;
   color: #FFFFFF;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1;
   flex-shrink: 0;
@@ -2233,36 +2242,47 @@ input[type="range"]::-moz-range-thumb {
 .pwa-banner-text strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 15.5px;
+  font-size: 17px;
   font-weight: 800;
+  color: #0F172A;
+  line-height: 1.25;
+}
+:root[data-theme="dark"] .pwa-banner-text strong {
   color: var(--ink);
-  line-height: 1.2;
 }
 .pwa-banner-text small {
   display: block;
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  color: #334155;
   margin-top: 2px;
-  line-height: 1.3;
+  line-height: 1.35;
+}
+:root[data-theme="dark"] .pwa-banner-text small {
+  color: var(--muted);
 }
 .pwa-install-btn {
   border: 0;
   background: #1D4ED8;
   color: #FFFFFF;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  padding: 10px 14px;
-  border-radius: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 11px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .pwa-install-btn:hover { background: #1E40AF; }
 .pwa-close-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface-alt);
   color: var(--muted);
@@ -2273,6 +2293,13 @@ input[type="range"]::-moz-range-thumb {
   padding: 0;
 }
 .pwa-close-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+@media (max-width: 480px) {
+  .pwa-banner { flex-wrap: wrap; gap: 12px; }
+  .pwa-banner-ic { order: 1; }
+  .pwa-banner-text { order: 2; flex: 1 1 calc(100% - 116px); }
+  .pwa-close-btn { order: 3; }
+  .pwa-install-btn { order: 4; flex: 1 1 100%; width: 100%; }
+}
 
 .pwa-ios-modal {
   position: fixed;
