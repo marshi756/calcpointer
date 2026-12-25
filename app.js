@@ -165,13 +165,14 @@
   }
 
   function initHeader() {
-    document.querySelectorAll('.theme-toggle-btn').forEach(function (tBtn) {
+    var tBtn = document.getElementById('theme-toggle');
+    if (tBtn) {
       tBtn.addEventListener('click', function () {
         var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', cur);
         lsSet('cp_theme', cur);
       });
-    });
+    }
 
     var mBtn = document.getElementById('menu-toggle');
     var nav = document.getElementById('top-nav');
@@ -211,19 +212,24 @@
   }
 
   function initCategoryAccordions() {
+    if (window.__cpAccInit) return;
     var triggers = document.querySelectorAll('.cat-acc .cat-row');
     if (!triggers.length) return;
-    triggers.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var wrap = btn.closest('.cat-acc');
-        var panelId = btn.getAttribute('aria-controls');
-        var panel = panelId ? document.getElementById(panelId) : (wrap && wrap.querySelector('.cat-panel'));
-        if (!wrap || !panel) return;
-        var expanded = btn.getAttribute('aria-expanded') === 'true';
-        var nextOpen = !expanded;
-        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-        wrap.classList.toggle('is-open', nextOpen);
-        panel.hidden = !nextOpen;
+    window.__cpAccInit = true;
+    function toggle(row) {
+      var wrap = row.closest('.cat-acc');
+      var panelId = row.getAttribute('aria-controls');
+      var panel = (panelId && document.getElementById(panelId)) || (wrap && wrap.querySelector('.category-drawer'));
+      if (!wrap || !panel) return;
+      var nextOpen = row.getAttribute('aria-expanded') !== 'true';
+      row.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      wrap.classList.toggle('is-open', nextOpen);
+      panel.hidden = !nextOpen;
+    }
+    triggers.forEach(function (row) {
+      row.addEventListener('click', function () { toggle(row); });
+      row.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(row); }
       });
     });
   }
