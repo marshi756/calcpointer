@@ -9,19 +9,74 @@
   var METALS = { XAU: 2680, XAG: 31.2, XPT: 990, XPD: 1050, live: false };
 
   var COUNTRY_MAP = {};
+  var CURRENCY_FLAGS = {};
+  var SORTED_CURRENCIES = [];
+  var CURRENCY_SEARCH_MAP = {};
+  var DEFAULT_PINS = ['USD', 'EUR', 'GBP', 'SAR', 'AED', 'INR', 'CAD', 'AUD'];
+  var EXTRA_SEARCH_ALIASES = {
+    USD: 'usa america united states dollar us',
+    EUR: 'euro europe eu germany france italy spain netherlands',
+    GBP: 'uk britain british england scotland united kingdom pound sterling',
+    AED: 'uae dubai abu dhabi emirates dirham',
+    SAR: 'saudi arabia ksa riyadh jeddah riyal',
+    INR: 'india indian bharat mumbai delhi rupee',
+    QAR: 'qatar doha riyal',
+    KWD: 'kuwait dinar',
+    BHD: 'bahrain dinar',
+    OMR: 'oman muscat rial',
+    JPY: 'japan japanese tokyo yen',
+    CNY: 'china chinese beijing yuan renminbi',
+    CAD: 'canada canadian toronto dollar',
+    AUD: 'australia australian sydney dollar',
+    NZD: 'new zealand kiwi dollar',
+    CHF: 'switzerland swiss zurich franc',
+    SGD: 'singapore dollar',
+    PKR: 'pakistan pakistani rupee karachi lahore',
+    BDT: 'bangladesh bangladeshi dhaka taka',
+    PHP: 'philippines filipino manila peso',
+    EGP: 'egypt egyptian cairo pound',
+    TRY: 'turkey turkish istanbul lira',
+    ZAR: 'south africa rand',
+    BRL: 'brazil brazilian real',
+    MXN: 'mexico mexican peso',
+    KRW: 'south korea korean seoul won',
+    IDR: 'indonesia indonesian jakarta rupiah',
+    MYR: 'malaysia malaysian ringgit',
+    THB: 'thailand thai bangkok baht',
+    NGN: 'nigeria nigerian naira'
+  };
 
   function initCurrencies() {
-    var list = window.CP_CURRENCIES || [];
-    for (var i = 0; i < list.length; i++) {
-      var c = list[i];
-      CURRENCY_MAP[c[0]] = { code: c[0], name: c[1], sym: c[2], rate: c[3] };
-      FX_RATES[c[0]] = c[3];
-    }
+    CURRENCY_FLAGS = window.CP_CURRENCY_FLAGS || {};
     var clist = window.CP_COUNTRIES || [];
     for (var j = 0; j < clist.length; j++) {
       var co = clist[j];
       COUNTRY_MAP[co[0]] = { iso: co[0], name: co[1], flag: co[2], cur: co[3], sym: co[4] };
+      if (!CURRENCY_FLAGS[co[3]]) CURRENCY_FLAGS[co[3]] = co[2];
+      CURRENCY_SEARCH_MAP[co[3]] = (CURRENCY_SEARCH_MAP[co[3]] ? CURRENCY_SEARCH_MAP[co[3]] + ' ' : '') + co[1] + ' ' + co[0];
     }
+    var list = (window.CP_CURRENCIES || []).slice().sort(function (a, b) {
+      return String(a[0]).localeCompare(String(b[0]));
+    });
+    SORTED_CURRENCIES = list;
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      CURRENCY_MAP[c[0]] = {
+        code: c[0],
+        name: c[1],
+        sym: c[2],
+        rate: c[3],
+        flag: CURRENCY_FLAGS[c[0]] || '🌐'
+      };
+      FX_RATES[c[0]] = c[3];
+    }
+  }
+
+  function getCurFlag(code) {
+    return (CURRENCY_MAP[code] && CURRENCY_MAP[code].flag) || CURRENCY_FLAGS[code] || '🌐';
+  }
+  function getCurName(code) {
+    return (CURRENCY_MAP[code] && CURRENCY_MAP[code].name) || code;
   }
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -192,12 +247,21 @@
     if (nm) nm.textContent = co.name;
   }
 
+  function syncCurrencyButton(prefix, code) {
+    var c = code || 'USD';
+    var fl = document.getElementById(prefix + '-flag');
+    var cd = document.getElementById(prefix + '-code');
+    var nm = document.getElementById(prefix + '-name');
+    if (fl) fl.textContent = getCurFlag(c);
+    if (cd) cd.textContent = c;
+    if (nm) nm.textContent = getCurName(c);
+  }
+
   function syncCurrencyAffixes() {
     var c = getCur();
     var sym = getCurSym(c);
     document.querySelectorAll('[data-cur-sym]').forEach(function (el) { el.textContent = sym; });
-    var ov = document.getElementById('calc-cur-override');
-    if (ov && ov.value !== c) ov.value = c;
+    syncCurrencyButton('calc-cur', c);
   }
 
   function selectCountry(iso) {
@@ -293,27 +357,223 @@
     }
   }
 
-  function initCalcCurrencyOverride() {
-    var sel = document.getElementById('calc-cur-override');
-    if (!sel) return;
-    var arr = window.CP_CURRENCIES || [];
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < arr.length; i++) {
-      var c = arr[i];
-      var opt = document.createElement('option');
-      opt.value = c[0];
-      opt.textContent = c[0] + ' — ' + c[1] + ' (' + c[2] + ')';
-      frag.appendChild(opt);
+  var currencyPickerAPI = null;
+
+  function initCurrencyModal() {
+    var modal = document.getElementById('currency-modal');
+    var titleEl = document.getElementById('currency-modal-title');
+    var closeBtn = document.getElementById('currency-close');
+    var search = document.getElementById('currency-search');
+    var listEl = document.getElementById('currency-list');
+    var emptyEl = document.getElementById('currency-empty');
+    if (!modal || !listEl) return;
+
+    var rendered = false;
+    var activeCallback = null;
+    var activeTrigger = null;
+
+    function buildList() {
+      if (rendered) return;
+      rendered = true;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < SORTED_CURRENCIES.length; i++) {
+        var c = SORTED_CURRENCIES[i];
+        var code = c[0];
+        var name = c[1];
+        var sym = c[2];
+        var flag = getCurFlag(code);
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'country-opt';
+        b.setAttribute('role', 'option');
+        b.setAttribute('data-code', code);
+        var terms = (code + ' ' + name + ' ' + sym + ' ' + (CURRENCY_SEARCH_MAP[code] || '') + ' ' + (EXTRA_SEARCH_ALIASES[code] || '')).toLowerCase();
+        b.setAttribute('data-k', terms);
+
+        var left = document.createElement('span');
+        left.className = 'co-left';
+        var fl = document.createElement('span');
+        fl.className = 'co-flag';
+        fl.setAttribute('aria-hidden', 'true');
+        fl.textContent = flag;
+        var nm = document.createElement('span');
+        nm.className = 'co-name';
+        var strong = document.createElement('strong');
+        strong.textContent = code;
+        nm.appendChild(strong);
+        nm.appendChild(document.createTextNode(' — ' + name));
+        left.appendChild(fl);
+        left.appendChild(nm);
+
+        var right = document.createElement('span');
+        right.className = 'co-cur';
+        right.textContent = sym;
+
+        b.appendChild(left);
+        b.appendChild(right);
+        b.addEventListener('click', (function (chosen) {
+          return function () {
+            var cb = activeCallback;
+            setOpen(false);
+            if (cb) cb(chosen);
+          };
+        })(code));
+        li.appendChild(b);
+        frag.appendChild(li);
+      }
+      listEl.appendChild(frag);
     }
-    sel.appendChild(frag);
-    sel.value = getCur();
-    sel.addEventListener('change', function () {
-      var code = sel.value;
-      lsSet('cp_cur', code);
-      lsSet('cp_cur_sym', getCurSym(code));
-      syncCurrencyAffixes();
-      if (window.CP_RECALC) window.CP_RECALC();
+
+    function setOpen(open) {
+      modal.hidden = !open;
+      if (activeTrigger) activeTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('nav-open', open);
+      if (!open && activeTrigger) {
+        try { activeTrigger.focus(); } catch (e) {}
+        activeTrigger = null;
+        activeCallback = null;
+      }
+    }
+
+    function openPicker(opts) {
+      buildList();
+      if (titleEl) titleEl.textContent = opts.title || 'Select Currency';
+      activeCallback = opts.onSelect || null;
+      activeTrigger = opts.trigger || null;
+      var selected = opts.selected || '';
+      var pinnedSet = opts.pinnedSet || null;
+
+      listEl.querySelectorAll('.country-opt').forEach(function (b) {
+        var code = b.getAttribute('data-code');
+        var isSel = code === selected || (pinnedSet && pinnedSet[code]);
+        b.classList.toggle('is-active', !!isSel);
+        b.setAttribute('aria-selected', isSel ? 'true' : 'false');
+      });
+
+      if (search) search.value = '';
+      listEl.querySelectorAll('li').forEach(function (li) { li.hidden = false; });
+      if (emptyEl) emptyEl.hidden = true;
+      listEl.scrollTop = 0;
+
+      setOpen(true);
+      if (search) {
+        setTimeout(function () {
+          try { search.focus({ preventScroll: true }); } catch (e) { search.focus(); }
+        }, 30);
+      }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) setOpen(false);
     });
+
+    if (search) {
+      search.addEventListener('input', function () {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        listEl.querySelectorAll('li').forEach(function (li) {
+          var b = li.firstChild;
+          var ok = !q || (b.getAttribute('data-k') || '').indexOf(q) > -1;
+          li.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (emptyEl) emptyEl.hidden = shown > 0;
+      });
+      search.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          var first = listEl.querySelector('li:not([hidden]) button');
+          if (first) {
+            e.preventDefault();
+            first.click();
+          }
+        }
+      });
+    }
+
+    currencyPickerAPI = { open: openPicker };
+  }
+
+  function initCalcCurrencyOverride() {
+    var btn = document.getElementById('calc-cur-override');
+    if (!btn) return;
+    syncCurrencyButton('calc-cur', getCur());
+    btn.addEventListener('click', function () {
+      if (!currencyPickerAPI) return;
+      currencyPickerAPI.open({
+        title: 'Select Calculation Currency',
+        selected: getCur(),
+        trigger: btn,
+        onSelect: function (code) {
+          lsSet('cp_cur', code);
+          lsSet('cp_cur_sym', getCurSym(code));
+          syncCurrencyAffixes();
+          if (window.CP_RECALC) window.CP_RECALC();
+          showToast(getCurFlag(code) + ' ' + code + ' — ' + getCurName(code));
+        }
+      });
+    });
+  }
+
+  function getPinnedCurrencies() {
+    var raw = lsGet('cp_fx_pins');
+    if (raw) {
+      try {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length) {
+          var clean = arr.filter(function (c) { return !!CURRENCY_MAP[c]; });
+          if (clean.length) return clean;
+        }
+      } catch (e) {}
+    }
+    return DEFAULT_PINS.filter(function (c) { return !!CURRENCY_MAP[c]; });
+  }
+
+  function savePinnedCurrencies(list) {
+    lsSet('cp_fx_pins', JSON.stringify(list));
+  }
+
+  function renderPinChips() {
+    var wrap = document.getElementById('pin-chips');
+    if (!wrap) return;
+    var pins = getPinnedCurrencies();
+    wrap.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    pins.forEach(function (code) {
+      var chip = document.createElement('span');
+      chip.className = 'pin-chip';
+      var lbl = document.createElement('button');
+      lbl.type = 'button';
+      lbl.className = 'pin-chip-go';
+      lbl.textContent = getCurFlag(code) + ' ' + code;
+      lbl.title = 'Convert to ' + getCurName(code);
+      lbl.addEventListener('click', function () {
+        var toEl = document.getElementById('f-to');
+        if (toEl) {
+          toEl.value = code;
+          syncCurrencyButton('f-to', code);
+          if (window.CP_RECALC) window.CP_RECALC();
+        }
+      });
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'pin-chip-x';
+      rm.setAttribute('aria-label', 'Unpin ' + code);
+      rm.textContent = '×';
+      rm.addEventListener('click', function () {
+        var next = getPinnedCurrencies().filter(function (x) { return x !== code; });
+        savePinnedCurrencies(next);
+        renderPinChips();
+        if (window.CP_RECALC) window.CP_RECALC();
+        showToast('Removed ' + code);
+      });
+      chip.appendChild(lbl);
+      chip.appendChild(rm);
+      frag.appendChild(chip);
+    });
+    wrap.appendChild(frag);
   }
 
   function initHeader() {
@@ -344,6 +604,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
 
     initCountryPicker();
+    initCurrencyModal();
     initCalcCurrencyOverride();
   }
 
@@ -479,10 +740,25 @@
       var rate = rTo / rFrom;
       var res = amt * rate;
       var inv = rate ? 1 / rate : 0;
+      var pins = getPinnedCurrencies().filter(function (c) { return c !== from; });
+      var pinnedHtml = pins.length
+        ? '<div class="fx-matrix-head"><span>Pinned Conversions (' + fmtNum(amt, 0) + ' ' + from + ')</span></div>' +
+          '<div class="fx-matrix">' + pins.map(function (code) {
+            var pr = (FX_RATES[code] || 1) / rFrom;
+            var pv = amt * pr;
+            return '<div class="fx-cell">' +
+              '<button type="button" class="fx-unpin" data-unpin="' + code + '" aria-label="Unpin ' + code + '">×</button>' +
+              '<small>' + getCurFlag(code) + ' ' + code + '</small>' +
+              '<strong>' + fmtNum(pv, pv >= 100 ? 2 : 4) + '</strong>' +
+              '</div>';
+          }).join('') + '</div>'
+        : '';
       var presets = [1, 10, 50, 100, 500, 1000, 5000];
-      var matrix = '<div class="fx-matrix">' + presets.map(function (p) {
-        return '<div class="fx-cell"><small>' + fmtNum(p, 0) + ' ' + from + '</small><strong>' + fmtNum(p * rate, (p * rate) >= 100 ? 2 : 4) + ' ' + to + '</strong></div>';
-      }).join('') + '</div>';
+      var matrix = pinnedHtml +
+        '<div class="fx-matrix-head"><span>Quick Amounts (' + from + ' → ' + to + ')</span></div>' +
+        '<div class="fx-matrix">' + presets.map(function (p) {
+          return '<div class="fx-cell"><small>' + fmtNum(p, 0) + ' ' + from + '</small><strong>' + fmtNum(p * rate, (p * rate) >= 100 ? 2 : 4) + ' ' + to + '</strong></div>';
+        }).join('') + '</div>';
       return {
         label: fmtNum(amt, 2) + ' ' + from + ' equals',
         big: fmtNum(res, res >= 100 ? 2 : 4) + ' ' + to,
@@ -493,7 +769,7 @@
         rows: [
           ['Exchange rate', '1 ' + from + ' = ' + fmtNum(rate, rate >= 10 ? 2 : 4) + ' ' + to],
           ['Inverse rate', '1 ' + to + ' = ' + fmtNum(inv, inv >= 10 ? 2 : 4) + ' ' + from],
-          ['Currencies supported', (window.CP_CURRENCIES || []).length + ' global ISO codes'],
+          ['Currencies supported', (window.CP_CURRENCIES || []).length + ' global ISO codes (A–Z)'],
           ['Rate source', FX_META.live ? 'Live (' + FX_META.updated + ')' : 'Built-in reference rates']
         ],
         note: 'Mid-market exchange rates for planning. Banks and card issuers may apply a small FX spread.',
@@ -1291,12 +1567,96 @@
       });
     });
 
+    // Currency picker buttons (From, To, Add/Pin) for universal currency converter
+    var fromBtn = document.getElementById('f-from-btn');
+    var toBtn = document.getElementById('f-to-btn');
+    var addPinBtn = document.getElementById('btn-add-pin');
+    if (fromBtn) {
+      syncCurrencyButton('f-from', strVal('f-from') || 'USD');
+      fromBtn.addEventListener('click', function () {
+        if (!currencyPickerAPI) return;
+        currencyPickerAPI.open({
+          title: 'Select From Currency',
+          selected: strVal('f-from') || 'USD',
+          trigger: fromBtn,
+          onSelect: function (code) {
+            var el = document.getElementById('f-from');
+            if (el) el.value = code;
+            syncCurrencyButton('f-from', code);
+            run();
+          }
+        });
+      });
+    }
+    if (toBtn) {
+      syncCurrencyButton('f-to', strVal('f-to') || 'EUR');
+      toBtn.addEventListener('click', function () {
+        if (!currencyPickerAPI) return;
+        currencyPickerAPI.open({
+          title: 'Select To Currency',
+          selected: strVal('f-to') || 'EUR',
+          trigger: toBtn,
+          onSelect: function (code) {
+            var el = document.getElementById('f-to');
+            if (el) el.value = code;
+            syncCurrencyButton('f-to', code);
+            run();
+          }
+        });
+      });
+    }
+    if (addPinBtn) {
+      renderPinChips();
+      addPinBtn.addEventListener('click', function () {
+        if (!currencyPickerAPI) return;
+        var pins = getPinnedCurrencies();
+        var pinnedSet = {};
+        pins.forEach(function (c) { pinnedSet[c] = true; });
+        currencyPickerAPI.open({
+          title: 'Add / Pin Currency',
+          pinnedSet: pinnedSet,
+          trigger: addPinBtn,
+          onSelect: function (code) {
+            var list = getPinnedCurrencies();
+            if (list.indexOf(code) === -1) {
+              list.push(code);
+              savePinnedCurrencies(list);
+              renderPinChips();
+              run();
+              showToast('Pinned ' + getCurFlag(code) + ' ' + code);
+            } else {
+              showToast(code + ' is already pinned');
+            }
+          }
+        });
+      });
+    }
+
+    var extraHost = document.getElementById('res-extra');
+    if (extraHost && id === 'currency') {
+      extraHost.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('[data-unpin]') : null;
+        if (!btn) return;
+        var code = btn.getAttribute('data-unpin');
+        var next = getPinnedCurrencies().filter(function (x) { return x !== code; });
+        savePinnedCurrencies(next);
+        renderPinChips();
+        run();
+        showToast('Removed ' + code);
+      });
+    }
+
     // Currency swap button
     var swap = document.getElementById('btn-swap');
     if (swap) {
       swap.addEventListener('click', function () {
         var f = document.getElementById('f-from'), t = document.getElementById('f-to');
-        if (f && t) { var tmp = f.value; f.value = t.value; t.value = tmp; run(); }
+        if (f && t) {
+          var tmp = f.value; f.value = t.value; t.value = tmp;
+          syncCurrencyButton('f-from', f.value);
+          syncCurrencyButton('f-to', t.value);
+          run();
+        }
       });
     }
 
@@ -1316,6 +1676,8 @@
           var el = document.getElementById(k);
           if (el) el.value = defaults[k];
         });
+        if (fromBtn) syncCurrencyButton('f-from', strVal('f-from') || 'USD');
+        if (toBtn) syncCurrencyButton('f-to', strVal('f-to') || 'EUR');
         form.querySelectorAll('.seg').forEach(function (seg) {
           var hidden = document.getElementById(seg.getAttribute('data-target'));
           if (!hidden) return;

@@ -433,27 +433,166 @@ img, svg { max-width: 100%; }
   color: var(--subtle);
   white-space: nowrap;
 }
-.calc-cur-bar select {
-  flex: 1;
+/* Custom Searchable Currency Picker Button */
+.cur-picker-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 100% !important;
   min-width: 0;
-  max-width: 260px;
-  height: 38px;
-  padding: 0 30px 0 10px;
-  border-radius: var(--radius-xs);
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
   border: 1.5px solid var(--line-strong);
-  background-color: var(--field);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 9px center;
-  appearance: none;
-  -webkit-appearance: none;
+  background: var(--field);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 14px;
+  font-family: var(--font-display);
+  font-size: 16px;
   font-weight: 600;
+  text-align: left;
   cursor: pointer;
 }
-.calc-cur-bar select:focus {
+.cur-picker-btn:hover,
+.cur-picker-btn:focus-visible {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+.cur-picker-btn.compact {
+  flex: 1 1 0%;
+  min-height: 40px;
+  max-width: 280px;
+  padding: 6px 11px;
+  font-size: 14px;
+  border-radius: var(--radius-xs);
+}
+.cp-btn-flag {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.cur-picker-btn.compact .cp-btn-flag { font-size: 17px; }
+.cp-btn-text {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.cp-btn-text strong {
+  font-weight: 800;
+  color: var(--ink);
+}
+.cp-btn-text span {
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Pinned Currencies Bar inside Currency Converter */
+.pin-cur-bar {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  max-width: 100% !important;
+  min-width: 0;
+}
+.pin-cur-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.pin-cur-head > span {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.btn-add-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-add-pin:hover,
+.btn-add-pin:focus-visible {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #FFFFFF;
+}
+.pin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+}
+.pin-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  overflow: hidden;
+  max-width: 100%;
+}
+.pin-chip-go {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 4px 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pin-chip-go:hover { color: var(--brand); }
+.pin-chip-x {
+  border: 0;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 16px;
+  line-height: 1;
+  padding: 5px 8px 5px 4px;
+  cursor: pointer;
+}
+.pin-chip-x:hover { color: var(--red); }
+
+/* Keep search modal comfortable and sticky on mobile in Light/Dark mode */
+.currency-modal .co-name strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+}
+.currency-modal .country-modal-card {
+  max-height: min(84vh, 640px);
+}
+.currency-modal .country-search-wrap {
+  flex-shrink: 0;
+}
+.currency-modal .country-search-wrap input::placeholder {
+  color: var(--subtle);
+  font-size: 14px;
+}
+
+.calc-cur-bar .cur-picker-btn.compact:focus-visible {
   outline: none;
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
@@ -1338,22 +1477,59 @@ input[type="range"]::-moz-range-thumb {
   z-index: 2000;
 }
 
-/* Currency quick matrix */
+/* Currency quick & pinned matrix */
+.fx-matrix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+}
 .fx-matrix {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
-  margin-top: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 8px;
+  margin: 0 0 10px;
+  width: 100%;
+  min-width: 0;
 }
 .fx-cell {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 11px 12px;
+  min-width: 0;
   font-variant-numeric: tabular-nums;
 }
-.fx-cell small { display: block; font-size: 12.5px; color: var(--subtle); font-weight: 600; }
-.fx-cell strong { display: block; font-family: var(--font-display); font-size: 17px; color: var(--ink); font-weight: 800; }
+.fx-cell small { display: block; font-size: 12.5px; color: var(--subtle); font-weight: 700; padding-right: 16px; }
+.fx-cell strong { display: block; font-family: var(--font-display); font-size: 16.5px; color: var(--ink); font-weight: 800; overflow-wrap: anywhere; }
+.fx-unpin {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--subtle);
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.fx-unpin:hover {
+  background: var(--surface-alt);
+  color: var(--red);
+}
 
 /* ==========================================================================
    Similar Calculators, Key Takeaways, Table of Contents & Editorial Guide
