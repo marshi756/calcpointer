@@ -41,21 +41,19 @@
     </a>
     <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
       <div class="drawer-head">
-        <strong>Categories</strong>
+        <strong>Menu</strong>
         <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
       <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
       <a href="/about.html">About</a>
+      <button type="button" class="drawer-theme-btn theme-toggle-btn" aria-label="Toggle light or dark theme">
+        <span class="ic-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg> Dark Mode</span>
+        <span class="ic-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Light Mode</span>
+      </button>
     </nav>
     <div class="header-actions">
-      <div class="cur-group">
-        <label for="cp-cur" class="cur-label">Select Currency:</label>
-        <div class="cur-select-box">
-          <span class="cur-display" id="cp-cur-display" aria-hidden="true">Currency: $ USD</span>
-          <select id="cp-cur" class="cur-select" aria-label="Select Currency"><option value="USD" data-short="$ USD" selected>$ USD - US Dollar</option><option value="EUR" data-short="€ EUR">€ EUR - Euro</option><option value="GBP" data-short="£ GBP">£ GBP - British Pound</option><option value="INR" data-short="₹ INR">₹ INR - Indian Rupee</option><option value="SAR" data-short="SAR">SAR - Saudi Riyal</option><option value="AED" data-short="AED">AED - UAE Dirham</option><option value="CAD" data-short="C$ CAD">C$ CAD - Canadian Dollar</option><option value="AUD" data-short="A$ AUD">A$ AUD - Australian Dollar</option><option value="NZD" data-short="NZ$ NZD">NZ$ NZD - New Zealand Dollar</option><option value="CHF" data-short="CHF">CHF - Swiss Franc</option><option value="SGD" data-short="S$ SGD">S$ SGD - Singapore Dollar</option><option value="JPY" data-short="¥ JPY">¥ JPY - Japanese Yen</option></select>
-        </div>
-      </div>
-      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+      <select id="cp-cur" class="cur-select" aria-label="Choose Currency"><option value="USD" selected>Choose Currency: $ USD</option><option value="EUR">Choose Currency: € EUR</option><option value="GBP">Choose Currency: £ GBP</option><option value="INR">Choose Currency: ₹ INR</option><option value="SAR">Choose Currency: SAR</option><option value="AED">Choose Currency: AED</option><option value="CAD">Choose Currency: C$ CAD</option><option value="AUD">Choose Currency: A$ AUD</option><option value="NZD">Choose Currency: NZ$ NZD</option><option value="CHF">Choose Currency: CHF</option><option value="SGD">Choose Currency: S$ SGD</option><option value="JPY">Choose Currency: ¥ JPY</option></select>
+      <button type="button" class="icon-btn theme-toggle-btn desktop-only-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
         <span class="ic-moon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
         <span class="ic-sun"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
       </button>
@@ -261,49 +259,191 @@
           <h2>Browse by category</h2>
           <span>28 global tools</span>
         </div>
-        <div class="cat-dir"><a class="cat-row c-finance" href="#cat-finance">
-      <span class="cat-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
-      <span class="cat-meta">
-        <strong>Finance &amp; Investing</strong>
-        <small>Compound interest, SIP, retirement, mortgages, loans &amp; payoff planners</small>
-      </span>
-      <span class="cat-count">7 tools <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-    </a><a class="cat-row c-metals" href="#cat-metals">
-      <span class="cat-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg></span>
-      <span class="cat-meta">
-        <strong>Currency &amp; Metals</strong>
-        <small>Live 165+ currency converter &amp; global gold, silver, platinum pricing</small>
-      </span>
-      <span class="cat-count">2 tools <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-    </a><a class="cat-row c-business" href="#cat-business">
-      <span class="cat-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>
-      <span class="cat-meta">
-        <strong>Tax, Salary &amp; Business</strong>
-        <small>VAT/GST, salary conversion, raises, profit margin, freelance &amp; severance</small>
-      </span>
-      <span class="cat-count">6 tools <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-    </a><a class="cat-row c-health" href="#cat-health">
-      <span class="cat-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
-      <span class="cat-meta">
-        <strong>Health &amp; Wellness</strong>
-        <small>BMI, BMR/TDEE calories, body fat percentage &amp; 90-min sleep cycles</small>
-      </span>
-      <span class="cat-count">4 tools <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-    </a><a class="cat-row c-home" href="#cat-home">
-      <span class="cat-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>
-      <span class="cat-meta">
-        <strong>Home, Auto &amp; Energy</strong>
-        <small>Electricity kWh costs, trip fuel economy &amp; concrete, tile, paint area</small>
-      </span>
-      <span class="cat-count">4 tools <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-    </a><a class="cat-row c-tools" href="#cat-tools">
-      <span class="cat-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></span>
-      <span class="cat-meta">
-        <strong>Everyday Utilities</strong>
-        <small>Percentages, exact date duration, world time zones, units &amp; bill splits</small>
-      </span>
-      <span class="cat-count">5 tools <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
-    </a></div>
+        <div class="cat-dir"><div class="cat-acc c-finance">
+      <button type="button" class="cat-row" aria-expanded="false" aria-controls="acc-finance">
+        <span class="cat-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+        <span class="cat-meta">
+          <strong>Finance &amp; Investing</strong>
+          <small>Compound interest, SIP, retirement, mortgages, loans &amp; payoff planners</small>
+        </span>
+        <span class="cat-count">7 tools <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <div class="cat-panel" id="acc-finance" hidden>
+        <ul class="cat-panel-list"><li><a class="cat-tool-link" href="/compound-interest-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+        <span class="cat-tool-text"><strong>Compound Interest</strong><small>Project long-term savings growth with monthly deposits and compounding frequency.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/sip-investment-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
+        <span class="cat-tool-text"><strong>Step-Up SIP</strong><small>Plan recurring monthly investing with annual step-ups and inflation adjustment.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/retirement-savings-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg></span>
+        <span class="cat-tool-text"><strong>Retirement Planner</strong><small>Estimate your nest egg, employer match impact, and 4% rule monthly income.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/mortgage-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>
+        <span class="cat-tool-text"><strong>Mortgage Calculator</strong><small>Monthly PITI payment, total interest cost, and 28% suggested gross income.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/credit-card-payoff-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+        <span class="cat-tool-text"><strong>Credit Card Payoff</strong><small>See your exact debt-free date and total interest charges at any monthly payment.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/loan-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7h18L12 2zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg></span>
+        <span class="cat-tool-text"><strong>Loan Calculator</strong><small>Fixed monthly payment, total interest, and repayment breakdown for any loan.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/savings-goal-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+        <span class="cat-tool-text"><strong>Savings Goal</strong><small>Find the exact monthly deposit needed to reach any target balance on time.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li></ul>
+      </div>
+    </div><div class="cat-acc c-metals">
+      <button type="button" class="cat-row" aria-expanded="false" aria-controls="acc-metals">
+        <span class="cat-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg></span>
+        <span class="cat-meta">
+          <strong>Currency &amp; Metals</strong>
+          <small>Live 165+ currency converter &amp; global gold, silver, platinum pricing</small>
+        </span>
+        <span class="cat-count">2 tools <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <div class="cat-panel" id="acc-metals" hidden>
+        <ul class="cat-panel-list"><li><a class="cat-tool-link" href="/currency-converter.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg></span>
+        <span class="cat-tool-text"><strong>Currency Converter</strong><small>Convert 165+ world currencies instantly with live mid-market FX rates and matrix.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/gold-price-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/></svg></span>
+        <span class="cat-tool-text"><strong>Gold &amp; Silver Price</strong><small>Spot price by purity (24K/22K/18K/14K/925), weight unit, making fee, and tax.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li></ul>
+      </div>
+    </div><div class="cat-acc c-business">
+      <button type="button" class="cat-row" aria-expanded="false" aria-controls="acc-business">
+        <span class="cat-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>
+        <span class="cat-meta">
+          <strong>Tax, Salary &amp; Business</strong>
+          <small>VAT/GST, salary conversion, raises, profit margin, freelance &amp; severance</small>
+        </span>
+        <span class="cat-count">6 tools <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <div class="cat-panel" id="acc-business" hidden>
+        <ul class="cat-panel-list"><li><a class="cat-tool-link" href="/hourly-to-salary-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2M2 9h20"/></svg></span>
+        <span class="cat-tool-text"><strong>Hourly to Salary</strong><small>Convert hourly wages to gross and net annual, monthly, and bi-weekly pay.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/salary-raise-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8 12l4-4 4 4"/></svg></span>
+        <span class="cat-tool-text"><strong>Salary Raise</strong><small>Calculate your new salary, gross raise, and after-tax monthly take-home gain.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/vat-sales-tax-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3l-3 2-2-2-2 2-2-2-2 2-3-2z"/><path d="M9 9h6M9 13h6"/></svg></span>
+        <span class="cat-tool-text"><strong>VAT / GST &amp; Sales Tax</strong><small>Forward (add tax) and reverse (extract embedded tax) for any rate worldwide.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/profit-margin-roi-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+        <span class="cat-tool-text"><strong>Profit Margin &amp; ROI</strong><small>Gross profit, margin %, markup %, and ROI side by side for pricing decisions.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/freelance-rate-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>
+        <span class="cat-tool-text"><strong>Freelance Rate</strong><small>Find your sustainable hourly and day rate after taxes, expenses &amp; time off.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/global-severance-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="cat-tool-text"><strong>Global Severance Pay</strong><small>Universal payout estimator customizable for redundancy or gratuity contracts.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li></ul>
+      </div>
+    </div><div class="cat-acc c-health">
+      <button type="button" class="cat-row" aria-expanded="false" aria-controls="acc-health">
+        <span class="cat-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+        <span class="cat-meta">
+          <strong>Health &amp; Wellness</strong>
+          <small>BMI, BMR/TDEE calories, body fat percentage &amp; 90-min sleep cycles</small>
+        </span>
+        <span class="cat-count">4 tools <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <div class="cat-panel" id="acc-health" hidden>
+        <ul class="cat-panel-list"><li><a class="cat-tool-link" href="/bmi-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0L6 7zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span>
+        <span class="cat-tool-text"><strong>BMI Calculator</strong><small>Instant WHO Body Mass Index score with healthy weight range in kg and lb.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/bmr-calorie-tdee-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-7 0-4.2-3.5-6.8-4.5-10-1 2.2-2.2 3-3.2 3.3C10.8 5.2 9.5 3.5 8 2c-.5 4.2-3 6.5-3 12 0 4.2 3 8 7 8z"/></svg></span>
+        <span class="cat-tool-text"><strong>BMR &amp; Calorie (TDEE)</strong><small>Mifflin-St Jeor calorie targets for maintenance, fat loss, and lean gain.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/body-fat-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+        <span class="cat-tool-text"><strong>Body Fat Percentage</strong><small>Estimate body fat %, fat mass, and lean muscle mass using a tape measure.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/sleep-cycle-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="cat-tool-text"><strong>Sleep Cycle</strong><small>Plan bedtime or alarm times around complete 90-minute restorative cycles.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li></ul>
+      </div>
+    </div><div class="cat-acc c-home">
+      <button type="button" class="cat-row" aria-expanded="false" aria-controls="acc-home">
+        <span class="cat-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg></span>
+        <span class="cat-meta">
+          <strong>Home, Auto &amp; Energy</strong>
+          <small>Electricity kWh costs, trip fuel economy &amp; concrete, tile, paint area</small>
+        </span>
+        <span class="cat-count">4 tools <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <div class="cat-panel" id="acc-home" hidden>
+        <ul class="cat-panel-list"><li><a class="cat-tool-link" href="/auto-loan-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M3 17h18"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></span>
+        <span class="cat-tool-text"><strong>Auto Loan Calculator</strong><small>Monthly payment, trade-in tax credit, total interest, and all-in vehicle cost.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/electricity-cost-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+        <span class="cat-tool-text"><strong>Electricity Cost</strong><small>Estimate daily, monthly, and annual kWh usage and utility cost per appliance.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/fuel-cost-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-3-3"/></svg></span>
+        <span class="cat-tool-text"><strong>Trip Fuel Cost</strong><small>One-way and round-trip gas cost across L/100km, km/L, and US MPG.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/construction-area-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="cat-tool-text"><strong>Construction &amp; Area</strong><small>Area (m² &amp; sq ft), concrete volume (m³ &amp; yd³), waste factor, and budget.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li></ul>
+      </div>
+    </div><div class="cat-acc c-tools">
+      <button type="button" class="cat-row" aria-expanded="false" aria-controls="acc-tools">
+        <span class="cat-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8z"/></svg></span>
+        <span class="cat-meta">
+          <strong>Everyday Utilities</strong>
+          <small>Percentages, exact date duration, world time zones, units &amp; bill splits</small>
+        </span>
+        <span class="cat-count">5 tools <span class="cat-chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+      </button>
+      <div class="cat-panel" id="acc-tools" hidden>
+        <ul class="cat-panel-list"><li><a class="cat-tool-link" href="/percentage-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+        <span class="cat-tool-text"><strong>Percentage Calculator</strong><small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/age-date-difference-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+        <span class="cat-tool-text"><strong>Age &amp; Date Difference</strong><small>Years, months, days, weeks, and hours between any two calendar dates.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/time-zone-converter.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+        <span class="cat-tool-text"><strong>Time Zone Converter</strong><small>Convert meeting and flight times globally with automatic day-shift indicators.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/unit-converter.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M14 6l2 2M11 9l2 2M8 12l2 2"/></svg></span>
+        <span class="cat-tool-text"><strong>Unit Converter</strong><small>Convert length, distance, weight, temperature, floor area, and volume fast.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li><li><a class="cat-tool-link" href="/tip-bill-split-calculator.html">
+        <span class="cat-tool-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3"/><path d="M17 3v18M17 3c2.5 0 4 2.5 4 6h-4"/></svg></span>
+        <span class="cat-tool-text"><strong>Tip &amp; Bill Split</strong><small>Split dining checks evenly across any group with instant tip breakdowns.</small></span>
+        <span class="cat-tool-arr" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+      </a></li></ul>
+      </div>
+    </div></div>
       </div>
     </section>
 

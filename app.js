@@ -165,14 +165,13 @@
   }
 
   function initHeader() {
-    var tBtn = document.getElementById('theme-toggle');
-    if (tBtn) {
+    document.querySelectorAll('.theme-toggle-btn').forEach(function (tBtn) {
       tBtn.addEventListener('click', function () {
         var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', cur);
         lsSet('cp_theme', cur);
       });
-    }
+    });
 
     var mBtn = document.getElementById('menu-toggle');
     var nav = document.getElementById('top-nav');
@@ -209,12 +208,24 @@
     document.querySelectorAll('[data-cur-sym]').forEach(function (el) { el.textContent = sym; });
     var curSel = document.getElementById('cp-cur');
     if (curSel && curSel.value !== c) curSel.value = c;
-    var curDisp = document.getElementById('cp-cur-display');
-    if (curDisp && curSel && curSel.options && curSel.selectedIndex >= 0) {
-      var opt = curSel.options[curSel.selectedIndex];
-      var shortLbl = (opt && opt.getAttribute('data-short')) || (sym === c ? c : sym + ' ' + c);
-      curDisp.textContent = 'Currency: ' + shortLbl;
-    }
+  }
+
+  function initCategoryAccordions() {
+    var triggers = document.querySelectorAll('.cat-acc .cat-row');
+    if (!triggers.length) return;
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var wrap = btn.closest('.cat-acc');
+        var panelId = btn.getAttribute('aria-controls');
+        var panel = panelId ? document.getElementById(panelId) : (wrap && wrap.querySelector('.cat-panel'));
+        if (!wrap || !panel) return;
+        var expanded = btn.getAttribute('aria-expanded') === 'true';
+        var nextOpen = !expanded;
+        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        wrap.classList.toggle('is-open', nextOpen);
+        panel.hidden = !nextOpen;
+      });
+    });
   }
 
   function initHomeSearch() {
@@ -1201,6 +1212,7 @@
     cleanupLegacySW();
     initCurrencies();
     initHeader();
+    initCategoryAccordions();
     initHomeSearch();
     initCalculator();
   }
