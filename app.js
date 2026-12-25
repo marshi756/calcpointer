@@ -209,6 +209,12 @@
     document.querySelectorAll('[data-cur-sym]').forEach(function (el) { el.textContent = sym; });
     var curSel = document.getElementById('cp-cur');
     if (curSel && curSel.value !== c) curSel.value = c;
+    var valEl = document.getElementById('cp-cur-val');
+    if (valEl && curSel && curSel.options && curSel.selectedIndex >= 0) {
+      var opt = curSel.options[curSel.selectedIndex];
+      var shortLbl = (opt && opt.getAttribute('data-short')) || (sym === c ? c : sym + ' ' + c);
+      valEl.textContent = shortLbl;
+    }
   }
 
   function initCategoryAccordions() {
