@@ -1,5 +1,5 @@
 // CalcPointer lightweight, zero-lag network-first service worker
-const CACHE_NAME = 'cp-global-v3.3';
+const CACHE_NAME = 'cp-global-v3.4';
 
 self.addEventListener('install', function (event) {
   self.skipWaiting();

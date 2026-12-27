@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="/style.css?v=3.3">
+  <link rel="stylesheet" href="/style.css?v=3.4">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Date Duration & Business Days Calculator","url":"https://calcpointer.com/business-days-calculator.html","applicationCategory":"Everyday Utilities","operatingSystem":"Web","description":"Calculate total calendar days and net working business days (Mon–Fri) between two dates with custom public holiday deductions and inclusive toggle.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Everyday Utilities","item":"https://calcpointer.com/#cat-tools"},{"@type":"ListItem","position":3,"name":"Business Days","item":"https://calcpointer.com/business-days-calculator.html"}]}</script>
@@ -113,37 +113,46 @@
 
     <div class="calc-grid">
       <section class="card-input" aria-label="Calculator inputs">
-        <div class="calc-cur-bar">
-          <label for="calc-cur-override">Currency</label>
-          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
-            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
-            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
-            <span class="cur-btn-chev" aria-hidden="true">▼</span>
-          </button>
-        </div>
         <form id="calc-form" novalidate autocomplete="off">
           
       <div class="field-row">
         <div class="field">
-          <label for="f-start">Start Date</label>
-          <input type="date" id="f-start" value="2026-05-01">
+          <div class="label-row">
+            <label for="f-start">Start Date</label>
+            <button type="button" class="pill-today" id="btn-today">Today</button>
+          </div>
+          <input type="date" id="f-start" value="">
         </div>
         <div class="field">
           <label for="f-end">End Date</label>
-          <input type="date" id="f-end" value="2026-06-30">
+          <input type="date" id="f-end" value="">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-total-days">Total Days</label>
+        <div class="input-wrap">
+          <input type="number" id="f-total-days" value="30" min="1" max="36500" step="1" inputmode="numeric">
+          <span class="affix">days</span>
+        </div>
+        <div class="day-pills" id="day-pills" role="group" aria-label="Quick day presets">
+          <button type="button" class="day-pill" data-days="7">+7</button>
+          <button type="button" class="day-pill" data-days="15">+15</button>
+          <button type="button" class="day-pill active" data-days="30">+30</button>
+          <button type="button" class="day-pill" data-days="45">+45</button>
+          <button type="button" class="day-pill" data-days="90">+90</button>
         </div>
       </div>
       
     <div class="field">
       <label for="f-holidays">Public / Company Holidays to Exclude</label>
-      <div class="input-wrap"><input type="number" id="f-holidays" value="2" min="0" max="60" step="1" inputmode="decimal"><span class="affix end">days</span></div>
-      <input type="range" id="s-f-holidays" data-sync="f-holidays" min="0" max="20" step="1" value="2" aria-label="Public / Company Holidays to Exclude slider">
+      <div class="input-wrap"><input type="number" id="f-holidays" value="0" min="0" max="60" step="1" inputmode="decimal"><span class="affix end">days</span></div>
+      <input type="range" id="s-f-holidays" data-sync="f-holidays" min="0" max="20" step="1" value="0" aria-label="Public / Company Holidays to Exclude slider">
       
     </div>
       <div class="field">
-        <label>Include End Date?</label>
+        <label>Counting Mode</label>
         <input type="hidden" id="f-incl" value="1">
-        <div class="seg" data-target="f-incl">
+        <div class="seg seg-compact" data-target="f-incl">
           <button type="button" class="active" data-v="1">Inclusive (Both Days)</button>
           <button type="button" data-v="0">Exclusive</button>
         </div>
@@ -303,7 +312,7 @@
     <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
   </div>
 </div>
-<script src="/currencies.js?v=3.3" defer></script>
-<script src="/app.js?v=3.3" defer></script>
+<script src="/currencies.js?v=3.4" defer></script>
+<script src="/app.js?v=3.4" defer></script>
 </body>
 </html>

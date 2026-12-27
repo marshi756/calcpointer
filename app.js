@@ -1504,26 +1504,35 @@
     },
 
     'date-diff': function () {
-      var s = new Date(strVal('f-start') + 'T00:00:00');
-      var e = new Date(strVal('f-end') + 'T00:00:00');
-      if (isNaN(s) || isNaN(e)) return { label: 'Difference', big: 'Select dates', rows: [] };
-      var days = Math.round(Math.abs(e - s) / 86400000);
+      var s = parseLocalDate(strVal('f-start'));
+      var e = parseLocalDate(strVal('f-end'));
+      var incl = strVal('f-incl') !== '0';
+      if (!s || !e) return { label: 'Difference', big: 'Select dates', rows: [] };
+      var rawDiff = diffLocalDays(strVal('f-start'), strVal('f-end'));
+      var span = Math.abs(rawDiff);
+      var days = incl ? (span + 1) : span;
       var yrs = Math.floor(days / 365.25);
       var mos = Math.floor((days - yrs * 365.25) / 30.4375);
       var rem = Math.max(0, Math.round(days - yrs * 365.25 - mos * 30.4375));
+      var bigText = days < 32
+        ? fmtNum(days, 0) + (days === 1 ? ' day' : ' days')
+        : yrs + ' yrs, ' + mos + ' mos, ' + rem + ' days';
       return {
-        label: 'Exact duration',
-        big: yrs + ' yrs, ' + mos + ' mos, ' + rem + ' days',
+        label: incl ? 'Exact duration (Inclusive)' : 'Exact duration (Exclusive)',
+        big: bigText,
         segments: [
           { name: 'Years', val: Math.max(1, yrs * 365) },
-          { name: 'Months & days', val: mos * 30 + rem }
+          { name: 'Months & days', val: Math.max(1, mos * 30 + rem) }
         ],
         rows: [
           ['Total days', fmtNum(days, 0) + ' days'],
           ['Total weeks', fmtNum(days / 7, 1) + ' weeks'],
-          ['Total hours', fmtNum(days * 24, 0) + ' hours']
+          ['Total hours', fmtNum(days * 24, 0) + ' hours'],
+          ['Counting mode', incl ? 'Inclusive (Both Days)' : 'Exclusive']
         ],
-        note: 'Works for exact age calculation, project timelines, and notice periods.'
+        note: incl
+          ? 'Both Start Date and End Date are counted (e.g., Jan 1 to Jan 30 = 30 days).'
+          : 'Exclusive count measures elapsed days between Start Date and End Date (e.g., Jan 1 to Jan 30 = 29 days).'
       };
     },
 
@@ -1781,32 +1790,30 @@
     },
 
     'business-days': function () {
-      var sS = strVal('f-start') || '2026-05-01';
-      var eS = strVal('f-end') || '2026-06-30';
+      var sS = strVal('f-start');
+      var eS = strVal('f-end');
       var hol = Math.max(0, Math.round(val('f-holidays')));
       var incl = strVal('f-incl') !== '0';
-      var s = new Date(sS + 'T00:00:00');
-      var e = new Date(eS + 'T00:00:00');
-      if (isNaN(s.getTime()) || isNaN(e.getTime()) || e < s) {
+      var s = parseLocalDate(sS);
+      var e = parseLocalDate(eS);
+      if (!s || !e || e < s) {
         return { label: 'Check dates', big: 'Invalid range', segments: [{ name: 'Error', val: 1 }], rows: [], note: 'End date must be on or after start date.' };
       }
-      var cur = new Date(s.getTime());
-      var endMs = e.getTime() + (incl ? 0 : -86400000);
-      var weekdays = 0, weekends = 0, total = 0;
-      if (endMs >= cur.getTime()) {
-        var safety = 0;
-        while (cur.getTime() <= endMs && safety < 20000) {
-          var dow = cur.getDay();
-          if (dow === 0 || dow === 6) weekends++; else weekdays++;
-          total++;
-          cur.setDate(cur.getDate() + 1);
-          safety++;
-        }
+      var rawDiff = diffLocalDays(sS, eS);
+      var total = incl ? (rawDiff + 1) : rawDiff;
+      var cur = new Date(s.getFullYear(), s.getMonth(), s.getDate());
+      var weekdays = 0, weekends = 0;
+      var safety = 0;
+      while (safety < total && safety < 36600) {
+        var dow = cur.getDay();
+        if (dow === 0 || dow === 6) weekends++; else weekdays++;
+        cur.setDate(cur.getDate() + 1);
+        safety++;
       }
       var netBiz = Math.max(0, weekdays - hol);
       return {
-        label: 'Net Business Days',
-        big: fmtNum(netBiz, 0) + ' days',
+        label: incl ? 'Net Business Days (Inclusive)' : 'Net Business Days (Exclusive)',
+        big: fmtNum(netBiz, 0) + (netBiz === 1 ? ' day' : ' days'),
         segments: [
           { name: 'Working days', val: Math.max(0.01, netBiz) },
           { name: 'Weekends & holidays', val: Math.max(0.01, weekends + Math.min(hol, weekdays)) }
@@ -1815,9 +1822,12 @@
           ['Total calendar days', fmtNum(total, 0) + ' days'],
           ['Weekdays (Mon–Fri)', fmtNum(weekdays, 0) + ' days'],
           ['Weekend days (Sat–Sun)', fmtNum(weekends, 0) + ' days'],
-          ['Est. work hours (8h/day)', fmtNum(netBiz * 8, 0) + ' hrs']
+          ['Est. work hours (8h/day)', fmtNum(netBiz * 8, 0) + ' hrs'],
+          ['Counting mode', incl ? 'Inclusive (Both Days)' : 'Exclusive']
         ],
-        note: 'Excludes Saturday–Sunday weekends plus any holiday count you enter above.'
+        note: incl
+          ? 'Inclusive counts both Start Date and End Date, minus Saturday–Sunday weekends and holidays.'
+          : 'Exclusive counts elapsed days between Start Date and End Date, minus weekends and holidays.'
       };
     },
 
@@ -2481,11 +2491,205 @@
       }
     }
 
-    // Default DOB/AsOf/Pregnancy dates neatly set on client if empty
+    // DST-safe local date helpers & two-way sync for Business Days / Date Duration calculators
+    if (id === 'business-days' || id === 'date-diff') {
+      initDateDurationSync(id, form, defaults, run);
+    }
+
     syncCurrencyAffixes();
     run();
     if (id === 'currency' || id === 'gold') loadLiveRates(run);
     if (id === 'gold') loadLiveMetals(run);
+  }
+
+  function todayLocalISO() {
+    var d = new Date();
+    return formatLocalISO(d);
+  }
+  function formatLocalISO(d) {
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+  function parseLocalDate(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    var p = iso.split('-');
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addLocalDays(iso, delta) {
+    var d = parseLocalDate(iso);
+    if (!d) return '';
+    d.setDate(d.getDate() + delta);
+    return formatLocalISO(d);
+  }
+  function diffLocalDays(aIso, bIso) {
+    var a = parseLocalDate(aIso);
+    var b = parseLocalDate(bIso);
+    if (!a || !b) return 0;
+    var utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    var utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((utcB - utcA) / 86400000);
+  }
+
+  function initDateDurationSync(id, form, defaults, run) {
+    var startEl = document.getElementById('f-start');
+    var endEl = document.getElementById('f-end');
+    var daysEl = document.getElementById('f-total-days');
+    var inclEl = document.getElementById('f-incl');
+    var todayBtn = document.getElementById('btn-today');
+    var pillsWrap = document.getElementById('day-pills');
+    if (!startEl || !endEl || !daysEl) return;
+
+    var syncing = false;
+    function isIncl() { return !inclEl || inclEl.value !== '0'; }
+    function syncPills(daysVal) {
+      if (!pillsWrap) return;
+      pillsWrap.querySelectorAll('.day-pill').forEach(function (btn) {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-days'), 10) === daysVal);
+      });
+    }
+    function endFromTotalDays(startIso, rawDays) {
+      var n = Math.max(isIncl() ? 1 : 0, Math.round(rawDays));
+      var offset = isIncl() ? (n - 1) : n;
+      return addLocalDays(startIso, offset);
+    }
+    function totalDaysFromDates(startIso, endIso) {
+      var raw = diffLocalDays(startIso, endIso);
+      if (raw < 0 && id === 'date-diff') raw = Math.abs(raw);
+      return isIncl() ? (raw + 1) : raw;
+    }
+
+    // Default Start Date to Today (local) and End Date from Total Days (30 Inclusive -> Start + 29)
+    var today = todayLocalISO();
+    var initDays = parseInt(daysEl.value, 10) || 30;
+    startEl.value = today;
+    endEl.value = endFromTotalDays(today, initDays);
+    syncPills(initDays);
+    defaults['f-start'] = startEl.value;
+    defaults['f-end'] = endEl.value;
+    defaults['f-total-days'] = String(initDays);
+    if (inclEl) defaults['f-incl'] = '1';
+
+    // Keep pills synced on Reset too
+    var resetBtn = document.getElementById('btn-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        syncPills(parseInt(daysEl.value, 10) || 30);
+      });
+    }
+
+    // Quick "Today" reset pill next to Start Date label
+    if (todayBtn) {
+      todayBtn.addEventListener('click', function () {
+        if (syncing) return;
+        syncing = true;
+        var t = todayLocalISO();
+        startEl.value = t;
+        var curDays = parseInt(daysEl.value, 10);
+        if (id === 'business-days') {
+          if (isFinite(curDays) && curDays >= (isIncl() ? 1 : 0)) {
+            endEl.value = endFromTotalDays(t, curDays);
+          }
+        } else {
+          if (endEl.value) {
+            var updated = totalDaysFromDates(t, endEl.value);
+            if (updated >= 0) {
+              daysEl.value = String(updated);
+              syncPills(updated);
+            }
+          }
+        }
+        syncing = false;
+        run();
+      });
+    }
+
+    // Total Days -> End Date (real-time)
+    function onDaysChange() {
+      if (syncing) return;
+      var n = parseInt(daysEl.value, 10);
+      if (!isFinite(n) || n < (isIncl() ? 1 : 0)) { syncPills(-1); return; }
+      syncing = true;
+      var startIso = startEl.value || todayLocalISO();
+      if (!startEl.value) startEl.value = startIso;
+      endEl.value = endFromTotalDays(startIso, n);
+      syncPills(n);
+      syncing = false;
+      run();
+    }
+    daysEl.addEventListener('input', onDaysChange);
+    daysEl.addEventListener('change', onDaysChange);
+
+    // Quick-select pills (+7, +15, +30, +45, +90)
+    if (pillsWrap) {
+      pillsWrap.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.day-pill') : null;
+        if (!btn) return;
+        var n = parseInt(btn.getAttribute('data-days'), 10);
+        if (!isFinite(n)) return;
+        daysEl.value = String(n);
+        onDaysChange();
+      });
+    }
+
+    // End Date -> Total Days (real-time)
+    function onEndChange() {
+      if (syncing) return;
+      if (!startEl.value || !endEl.value) return;
+      syncing = true;
+      var computed = totalDaysFromDates(startEl.value, endEl.value);
+      if (computed >= 0) {
+        daysEl.value = String(computed);
+        syncPills(computed);
+      }
+      syncing = false;
+      run();
+    }
+    endEl.addEventListener('input', onEndChange);
+    endEl.addEventListener('change', onEndChange);
+
+    // Start Date change: keep Total Days constant on Business Days; keep End Date fixed on Age/Date Diff
+    function onStartChange() {
+      if (syncing) return;
+      if (!startEl.value) return;
+      syncing = true;
+      if (id === 'business-days') {
+        var curDays = parseInt(daysEl.value, 10);
+        if (isFinite(curDays) && curDays >= (isIncl() ? 1 : 0)) {
+          endEl.value = endFromTotalDays(startEl.value, curDays);
+        }
+      } else if (endEl.value) {
+        var computed = totalDaysFromDates(startEl.value, endEl.value);
+        if (computed >= 0) {
+          daysEl.value = String(computed);
+          syncPills(computed);
+        }
+      }
+      syncing = false;
+      run();
+    }
+    startEl.addEventListener('input', onStartChange);
+    startEl.addEventListener('change', onStartChange);
+
+    // Inclusive / Exclusive toggle: keep Start & End dates fixed, update Total Days immediately
+    var seg = form.querySelector('.seg[data-target="f-incl"]');
+    if (seg) {
+      seg.addEventListener('click', function () {
+        setTimeout(function () {
+          if (!startEl.value || !endEl.value) return;
+          syncing = true;
+          var computed = totalDaysFromDates(startEl.value, endEl.value);
+          if (computed >= 0) {
+            daysEl.value = String(computed);
+            syncPills(computed);
+          }
+          syncing = false;
+          run();
+        }, 0);
+      });
+    }
   }
 
   function boot() {
