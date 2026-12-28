@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="/style.css?v=4.1">
+  <link rel="stylesheet" href="/style.css?v=4.2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
 
 </head>
@@ -49,15 +49,15 @@
         <strong>Menu</strong>
         <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
+      <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
       <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
       <a href="/about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country">
-        <span class="country-prefix">Choose Country: </span>
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
         <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
         <span class="country-name" id="cp-country-name">United States</span>
-        <span class="cur-btn-chev" aria-hidden="true">▼</span>
+        <span class="cur-btn-chev" aria-hidden="true">▾</span>
       </button>
       <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
         <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
@@ -99,7 +99,9 @@
 <main id="main" class="page-main">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span aria-hidden="true">/</span> <span>Contact Us</span>
+      <a href="/" class="home-back-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-cur">Contact Us</span>
     </nav>
     <div class="page-head">
       <h1>Contact Us</h1>
@@ -170,7 +172,7 @@
     <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
   </div>
 </div>
-<script src="/currencies.js?v=4.1" defer></script>
-<script src="/app.js?v=4.1" defer></script>
+<script src="/currencies.js?v=4.2" defer></script>
+<script src="/app.js?v=4.2" defer></script>
 </body>
 </html>

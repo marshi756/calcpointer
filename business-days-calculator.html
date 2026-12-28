@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Date Duration &amp; Business Days Calculator | CalcPointer</title>
-  <meta name="description" content="Calculate total calendar days and net working business days (Mon–Fri) between two dates with custom public holiday deductions and inclusive toggle.">
+  <title>Days Between Dates &amp; Business Days Counter | CalcPointer</title>
+  <meta name="description" content="Count total calendar days and net working business days (Mon–Fri) between any two dates with instant two-way End Date sync, holiday deductions, and inclusive mode.">
   <link rel="canonical" href="https://calcpointer.com/business-days-calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CalcPointer">
-  <meta property="og:title" content="Date Duration &amp; Business Days Calculator | CalcPointer">
-  <meta property="og:description" content="Calculate total calendar days and net working business days (Mon–Fri) between two dates with custom public holiday deductions and inclusive toggle.">
+  <meta property="og:title" content="Days Between Dates &amp; Business Days Counter | CalcPointer">
+  <meta property="og:description" content="Count total calendar days and net working business days (Mon–Fri) between any two dates with instant two-way End Date sync, holiday deductions, and inclusive mode.">
   <meta property="og:url" content="https://calcpointer.com/business-days-calculator.html">
   <meta property="og:image" content="https://calcpointer.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Date Duration &amp; Business Days Calculator | CalcPointer">
-  <meta name="twitter:description" content="Calculate total calendar days and net working business days (Mon–Fri) between two dates with custom public holiday deductions and inclusive toggle.">
+  <meta name="twitter:title" content="Days Between Dates &amp; Business Days Counter | CalcPointer">
+  <meta name="twitter:description" content="Count total calendar days and net working business days (Mon–Fri) between any two dates with instant two-way End Date sync, holiday deductions, and inclusive mode.">
   <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
   <meta name="theme-color" content="#1D4ED8">
   <meta name="mobile-web-app-capable" content="yes">
@@ -31,10 +31,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="/style.css?v=4.1">
+  <link rel="stylesheet" href="/style.css?v=4.2">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Date Duration & Business Days Calculator","url":"https://calcpointer.com/business-days-calculator.html","applicationCategory":"Everyday Utilities","operatingSystem":"Web","description":"Calculate total calendar days and net working business days (Mon–Fri) between two dates with custom public holiday deductions and inclusive toggle.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Everyday Utilities","item":"https://calcpointer.com/#cat-tools"},{"@type":"ListItem","position":3,"name":"Business Days","item":"https://calcpointer.com/business-days-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Days Between Dates Counter","url":"https://calcpointer.com/business-days-calculator.html","applicationCategory":"Everyday Utilities","operatingSystem":"Web","description":"Count total calendar days and net working business days (Mon–Fri) between any two dates with instant two-way End Date sync, holiday deductions, and inclusive mode.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Everyday Utilities","item":"https://calcpointer.com/#cat-tools"},{"@type":"ListItem","position":3,"name":"Days Between Dates","item":"https://calcpointer.com/business-days-calculator.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are public holidays automatically excluded?","acceptedAnswer":{"@type":"Answer","text":"Because national holidays differ across 195+ countries and states, use the Public Holidays slider/input to subtract the exact number of bank or company holidays in your period."}},{"@type":"Question","name":"What is the difference between inclusive and exclusive counting?","acceptedAnswer":{"@type":"Answer","text":"Inclusive counts both the start date and end date (for example, Monday to Friday = 5 working days). Exclusive counts intervals between dates (Monday to Friday = 4 days)."}},{"@type":"Question","name":"Does a 4-week month always have 20 business days?","acceptedAnswer":{"@type":"Answer","text":"Typically yes (4 weeks × 5 weekdays = 20). Depending on the calendar month length (28–31 days) and weekday alignment, most months contain 20 to 23 working days before holidays."}},{"@type":"Question","name":"How do I count weeks accurately for SLA contracts?","acceptedAnswer":{"@type":"Answer","text":"Divide total calendar days by 7 for full calendar weeks, or divide net business days by 5 for standard five-day workweeks."}}]}</script>
 </head>
 <body data-calc="business-days">
@@ -51,15 +51,15 @@
         <strong>Menu</strong>
         <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
+      <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
       <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
       <a href="/about.html">About</a>
     </nav>
     <div class="header-actions">
-      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country">
-        <span class="country-prefix">Choose Country: </span>
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
         <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
         <span class="country-name" id="cp-country-name">United States</span>
-        <span class="cur-btn-chev" aria-hidden="true">▼</span>
+        <span class="cur-btn-chev" aria-hidden="true">▾</span>
       </button>
       <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
         <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
@@ -101,14 +101,16 @@
 <main id="main" class="page-main">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Home</a> <span aria-hidden="true">/</span>
-      <a href="/#cat-tools">Everyday Utilities</a> <span aria-hidden="true">/</span>
-      <span>Business Days</span>
+      <a href="/" class="home-back-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <a href="/#cat-tools" class="bc-cat">Everyday Utilities</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-cur">Days Between Dates</span>
     </nav>
 
     <div class="page-head">
-      <h1>Date Duration &amp; Business Days Calculator</h1>
-      <p class="page-lead">Calculate total calendar days and net working business days (Mon–Fri) between two dates with custom public holiday deductions and inclusive toggle.</p>
+      <h1>Days Between Dates Counter</h1>
+      <p class="page-lead">Count total calendar days and net working business days (Mon–Fri) between any two dates with instant two-way End Date sync, holiday deductions, and inclusive mode.</p>
     </div>
 
     <div class="calc-grid">
@@ -250,7 +252,7 @@
     </nav>
 
     <article class="article-body">
-      <h2 id="how-it-works">How the Business Days Calculator Works</h2>
+      <h2 id="how-it-works">How the Days Between Dates Calculator Works</h2>
       <p>When drafting a project schedule, legal notice period, invoice payment term, or international shipping estimate, confusing calendar days with business days can throw deadlines off by weeks. A &quot;30 business day&quot; turnaround actually spans six full calendar weeks—plus extra days whenever bank holidays fall mid-week.</p><p>Pick a start date and an end date, toggle whether to include the final end date itself, and slide or type any public holidays occurring during that span. The calculator iterates across the exact calendar interval to count weekdays (Monday–Friday), weekend days (Saturday–Sunday), and holiday deductions accurately.</p><p>You immediately receive total working business days alongside full calendar days, equivalent weeks, and weekend days, visualized on a clean horizontal bar showing workdays versus non-working days.</p><p>Use this tool to verify notice periods before starting a new job, check visa processing windows, plan freelance sprint capacity, or ensure contractor invoices respect &quot;Net 15 business days&quot; terms.</p><p>Need to estimate labor hours from those working days? Simply multiply business days by your standard daily shift (for example, 8 hours/day) and plug the figure straight into our Freelance Rate or Hourly to Salary calculator.</p><p>Cross-border teams working between North America, Europe, Asia, and the Middle East should double-check regional public holiday calendars and weekend patterns before locking in strict contract penalty dates. Adding a two-to-three-day buffer on international bank wires, customs clearance, and vendor approvals keeps project stakeholders aligned and prevents avoidable late fees.</p>
 
       <h2 id="formula">Formula &amp; Calculation Method</h2>
@@ -315,7 +317,7 @@
     <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
   </div>
 </div>
-<script src="/currencies.js?v=4.1" defer></script>
-<script src="/app.js?v=4.1" defer></script>
+<script src="/currencies.js?v=4.2" defer></script>
+<script src="/app.js?v=4.2" defer></script>
 </body>
 </html>
