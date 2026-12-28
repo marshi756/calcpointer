@@ -185,7 +185,7 @@
     },
     {
       "source": "/discount-and-sales-tax-calculator.html",
-      "destination": "/vat-sales-tax-calculator.html",
+      "destination": "/discount-calculator.html",
       "permanent": true
     },
     {
@@ -205,11 +205,6 @@
     },
     {
       "source": "/tile-calculator.html",
-      "destination": "/construction-area-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/paint-calculator.html",
       "destination": "/construction-area-calculator.html",
       "permanent": true
     },
@@ -351,16 +346,6 @@
     {
       "source": "/cgpa-to-percentage-calculator.html",
       "destination": "/percentage-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/gpa-calculator.html",
-      "destination": "/percentage-calculator.html",
-      "permanent": true
-    },
-    {
-      "source": "/pregnancy-due-date-calculator.html",
-      "destination": "/age-date-difference-calculator.html",
       "permanent": true
     },
     {

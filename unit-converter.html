@@ -29,9 +29,9 @@
   <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="/style.css?v=3.4">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=4.1">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Metric & Imperial Unit Converter","url":"https://calcpointer.com/unit-converter.html","applicationCategory":"Everyday Utilities","operatingSystem":"Web","description":"Instant unit converter for meters to feet, km to miles, kg to pounds, Celsius to Fahrenheit, square meters to square feet, and liters to gallons.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Everyday Utilities","item":"https://calcpointer.com/#cat-tools"},{"@type":"ListItem","position":3,"name":"Unit Converter","item":"https://calcpointer.com/unit-converter.html"}]}</script>
@@ -113,14 +113,6 @@
 
     <div class="calc-grid">
       <section class="card-input" aria-label="Calculator inputs">
-        <div class="calc-cur-bar">
-          <label for="calc-cur-override">Currency</label>
-          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
-            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
-            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
-            <span class="cur-btn-chev" aria-hidden="true">▼</span>
-          </button>
-        </div>
         <form id="calc-form" novalidate autocomplete="off">
           
       <div class="field">
@@ -148,14 +140,17 @@
         <p class="res-eyebrow">Live Result</p>
         <p class="res-label" id="res-label">Calculating...</p>
         <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
         <div class="breakdown-box" id="res-breakdown" hidden></div>
         <div class="res-rows" id="res-rows"></div>
         <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
         <div id="res-extra"></div>
         <div class="calc-actions">
-          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
-          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
-          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Clear / Reset</button>
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
         </div>
       </section>
     </div>
@@ -165,49 +160,49 @@
     <section class="panel-box tinted" aria-label="Similar calculators">
       <h2>Check out similar calculators</h2>
       <div class="tool-grid"><a class="tool-card c-home" href="/construction-area-calculator.html" data-k="concrete, flooring, tile &amp; paint area calculator construction &amp; area area (m² &amp; sq ft), concrete volume (m³ &amp; yd³), waste factor, and budget. construction area calculator concrete volume tile flooring paint square meters square feet cubic yard waste allowance home, auto &amp; energy">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
     <span class="tool-body">
       <strong>Construction &amp; Area</strong>
       <small>Area (m² &amp; sq ft), concrete volume (m³ &amp; yd³), waste factor, and budget.</small>
     </span>
   </a><a class="tool-card c-home" href="/fuel-cost-calculator.html" data-k="trip fuel cost &amp; mpg / l100km mileage calculator trip fuel cost one-way and round-trip gas cost across l/100km, km/l, and us mpg. fuel cost calculator gas trip mileage mpg l100km kml road trip petrol diesel economy commute home, auto &amp; energy">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-3-3"/></svg></span>
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-3-3"/></svg></span>
     <span class="tool-body">
       <strong>Trip Fuel Cost</strong>
       <small>One-way and round-trip gas cost across L/100km, km/L, and US MPG.</small>
     </span>
   </a><a class="tool-card c-metals" href="/gold-price-calculator.html" data-k="global gold &amp; silver price calculator (gram &amp; oz) gold &amp; silver price spot price by purity (24k/22k/18k/14k/925), weight unit, making fee, and tax. gold price calculator silver platinum palladium 24k 22k 18k 14k gram ounce tola melt value jewelry making charge vat currency &amp; metals">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/></svg></span>
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/></svg></span>
     <span class="tool-body">
       <strong>Gold &amp; Silver Price</strong>
       <small>Spot price by purity (24K/22K/18K/14K/925), weight unit, making fee, and tax.</small>
     </span>
-  </a><a class="tool-card c-health" href="/bmi-calculator.html" data-k="bmi &amp; ideal body weight calculator (who) bmi calculator instant who body mass index score with healthy weight range in kg and lb. bmi calculator body mass index ideal weight who healthy range kg lb height weight health screening health &amp; wellness">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0L6 7zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span>
+  </a><a class="tool-card c-health" href="/bmi-calculator.html" data-k="bmi &amp; ideal body weight calculator (who) bmi calculator instant who body mass index score with healthy weight range in kg and lb. bmi calculator body mass index ideal weight who healthy range kg lb height feet inches weight health screening health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0L6 7zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span>
     <span class="tool-body">
       <strong>BMI Calculator</strong>
       <small>Instant WHO Body Mass Index score with healthy weight range in kg and lb.</small>
     </span>
-  </a><a class="tool-card c-health" href="/body-fat-calculator.html" data-k="body fat percentage calculator (u.s. navy method) body fat percentage estimate body fat %, fat mass, and lean muscle mass using a tape measure. body fat calculator percentage lean mass fat mass navy method waist neck hip circumference fitness composition health &amp; wellness">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+  </a><a class="tool-card c-health" href="/body-fat-calculator.html" data-k="body fat percentage calculator (u.s. navy method) body fat percentage estimate body fat %, good vs. excess fat rating, lean mass &amp; measurement guide. body fat calculator percentage lean mass fat mass navy method waist neck hip cm inches feet lb healthy rating health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
     <span class="tool-body">
       <strong>Body Fat Percentage</strong>
-      <small>Estimate body fat %, fat mass, and lean muscle mass using a tape measure.</small>
+      <small>Estimate body fat %, good vs. excess fat rating, lean mass &amp; measurement guide.</small>
     </span>
   </a><a class="tool-card c-metals" href="/currency-converter.html" data-k="universal currency converter (165+ live rates) currency converter convert 165+ world currencies instantly with live mid-market fx rates and matrix. currency converter fx exchange rate usd eur gbp cad aud jpy inr sar aed live money transfer forex international currency &amp; metals">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg></span>
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg></span>
     <span class="tool-body">
       <strong>Currency Converter</strong>
       <small>Convert 165+ world currencies instantly with live mid-market FX rates and matrix.</small>
     </span>
   </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
     <span class="tool-body">
       <strong>Percentage Calculator</strong>
       <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
     </span>
   </a><a class="tool-card c-tools" href="/time-zone-converter.html" data-k="world time zone converter for remote teams time zone converter convert meeting and flight times globally with automatic day-shift indicators. time zone converter world clock utc gmt est pst london new york dubai tokyo sydney meeting planner everyday utilities">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
     <span class="tool-body">
       <strong>Time Zone Converter</strong>
       <small>Convert meeting and flight times globally with automatic day-shift indicators.</small>
@@ -296,7 +291,7 @@
     <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
   </div>
 </div>
-<script src="/currencies.js?v=3.4" defer></script>
-<script src="/app.js?v=3.4" defer></script>
+<script src="/currencies.js?v=4.1" defer></script>
+<script src="/app.js?v=4.1" defer></script>
 </body>
 </html>

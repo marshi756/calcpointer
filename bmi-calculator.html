@@ -4,17 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BMI &amp; Ideal Body Weight Calculator (WHO) | CalcPointer</title>
-  <meta name="description" content="Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in both kilograms and pounds.">
+  <meta name="description" content="Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in Metric (kg/cm) or Imperial (lb/ft/in).">
   <link rel="canonical" href="https://calcpointer.com/bmi-calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CalcPointer">
   <meta property="og:title" content="BMI &amp; Ideal Body Weight Calculator (WHO) | CalcPointer">
-  <meta property="og:description" content="Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in both kilograms and pounds.">
+  <meta property="og:description" content="Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in Metric (kg/cm) or Imperial (lb/ft/in).">
   <meta property="og:url" content="https://calcpointer.com/bmi-calculator.html">
   <meta property="og:image" content="https://calcpointer.com/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="BMI &amp; Ideal Body Weight Calculator (WHO) | CalcPointer">
-  <meta name="twitter:description" content="Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in both kilograms and pounds.">
+  <meta name="twitter:description" content="Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in Metric (kg/cm) or Imperial (lb/ft/in).">
   <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
   <meta name="theme-color" content="#1D4ED8">
   <meta name="mobile-web-app-capable" content="yes">
@@ -29,11 +29,11 @@
   <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="/style.css?v=3.4">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=4.1">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BMI & Ideal Body Weight Calculator","url":"https://calcpointer.com/bmi-calculator.html","applicationCategory":"Health & Wellness","operatingSystem":"Web","description":"Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in both kilograms and pounds.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BMI & Ideal Body Weight Calculator","url":"https://calcpointer.com/bmi-calculator.html","applicationCategory":"Health & Wellness","operatingSystem":"Web","description":"Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in Metric (kg/cm) or Imperial (lb/ft/in).","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Health & Wellness","item":"https://calcpointer.com/#cat-health"},{"@type":"ListItem","position":3,"name":"BMI Calculator","item":"https://calcpointer.com/bmi-calculator.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is BMI accurate for athletes and bodybuilders?","acceptedAnswer":{"@type":"Answer","text":"No. Dense muscle weighs more than fat by volume, so muscular athletes frequently score in the overweight range despite having low health risk. Use body fat percentage and waist measurement instead."}},{"@type":"Question","name":"Should children and teenagers use the same BMI cutoffs?","acceptedAnswer":{"@type":"Answer","text":"No. Pediatric BMI is interpreted using age- and sex-specific percentile growth charts provided by a pediatrician rather than fixed adult thresholds."}},{"@type":"Question","name":"Are BMI cutoffs identical for every ethnic background?","acceptedAnswer":{"@type":"Answer","text":"Several health organizations (including WHO and NICE) note that South Asian, East Asian, and some other populations experience elevated metabolic risk at slightly lower BMI thresholds—often starting around 23.0."}},{"@type":"Question","name":"What is the single best complement to BMI?","acceptedAnswer":{"@type":"Answer","text":"Waist circumference measured at the navel provides direct insight into visceral abdominal fat, which correlates more closely with heart and metabolic health than body weight alone."}}]}</script>
 </head>
@@ -108,35 +108,53 @@
 
     <div class="page-head">
       <h1>BMI &amp; Ideal Body Weight Calculator</h1>
-      <p class="page-lead">Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in both kilograms and pounds.</p>
+      <p class="page-lead">Free BMI calculator showing your Body Mass Index score, WHO adult weight category, and personalized healthy weight range in Metric (kg/cm) or Imperial (lb/ft/in).</p>
     </div>
 
     <div class="calc-grid">
       <section class="card-input" aria-label="Calculator inputs">
-        <div class="calc-cur-bar">
-          <label for="calc-cur-override">Currency</label>
-          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
-            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
-            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
-            <span class="cur-btn-chev" aria-hidden="true">▼</span>
-          </button>
-        </div>
         <form id="calc-form" novalidate autocomplete="off">
           
-      
-    <div class="field">
-      <label for="f-kg">Weight</label>
-      <div class="input-wrap"><input type="number" id="f-kg" value="72" min="20" max="300" step="0.5" inputmode="decimal"><span class="affix end">kg</span></div>
-      <input type="range" id="s-f-kg" data-sync="f-kg" min="20" max="160" step="0.5" value="72" aria-label="Weight slider">
-      
-    </div>
-      
-    <div class="field">
-      <label for="f-cm">Height</label>
-      <div class="input-wrap"><input type="number" id="f-cm" value="175" min="100" max="240" step="1" inputmode="decimal"><span class="affix end">cm</span></div>
-      <input type="range" id="s-f-cm" data-sync="f-cm" min="100" max="215" step="1" value="175" aria-label="Height slider">
-      
-    </div>
+      <div class="field">
+        <label>Measurement Units</label>
+        <input type="hidden" id="f-unitsys" value="metric">
+        <div class="seg seg-compact" data-target="f-unitsys" id="health-unit-seg" role="group" aria-label="Unit system">
+          <button type="button" class="active" data-v="metric">Metric (cm, kg)</button>
+          <button type="button" data-v="imperial">Imperial (ft/in, lb)</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-kg">Weight</label>
+        <div class="input-wrap">
+          <input type="number" id="f-kg" value="72" min="20" max="660" step="0.5" inputmode="decimal">
+          <span class="affix" id="u-wgt-lbl">kg</span>
+        </div>
+        <input type="range" id="s-f-kg" data-sync="f-kg" min="30" max="160" step="0.5" value="72" aria-label="Weight slider">
+      </div>
+      <div class="field" id="grp-cm">
+        <label for="f-cm">Height</label>
+        <div class="input-wrap">
+          <input type="number" id="f-cm" value="175" min="100" max="240" step="1" inputmode="decimal">
+          <span class="affix">cm</span>
+        </div>
+        <input type="range" id="s-f-cm" data-sync="f-cm" min="120" max="215" step="1" value="175" aria-label="Height slider">
+      </div>
+      <div class="field-row" id="grp-ftin" hidden>
+        <div class="field">
+          <label for="f-ft">Height (Feet)</label>
+          <div class="input-wrap">
+            <input type="number" id="f-ft" value="5" min="3" max="8" step="1" inputmode="numeric">
+            <span class="affix">ft</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-in">Height (Inches)</label>
+          <div class="input-wrap">
+            <input type="number" id="f-in" value="9" min="0" max="11.5" step="0.5" inputmode="decimal">
+            <span class="affix">in</span>
+          </div>
+        </div>
+      </div>
         </form>
       </section>
 
@@ -144,14 +162,17 @@
         <p class="res-eyebrow">Live Result</p>
         <p class="res-label" id="res-label">Calculating...</p>
         <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
         <div class="breakdown-box" id="res-breakdown" hidden></div>
         <div class="res-rows" id="res-rows"></div>
         <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
         <div id="res-extra"></div>
         <div class="calc-actions">
-          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
-          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
-          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Clear / Reset</button>
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
         </div>
       </section>
     </div>
@@ -160,53 +181,53 @@
 
     <section class="panel-box tinted" aria-label="Similar calculators">
       <h2>Check out similar calculators</h2>
-      <div class="tool-grid"><a class="tool-card c-health" href="/bmr-calorie-tdee-calculator.html" data-k="bmr &amp; daily calorie intake (tdee) calculator bmr &amp; calorie (tdee) mifflin-st jeor calorie targets for maintenance, fat loss, and lean gain. tdee calculator bmr calorie intake maintenance fat loss deficit weight gain protein mifflin st jeor nutrition health &amp; wellness">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-7 0-4.2-3.5-6.8-4.5-10-1 2.2-2.2 3-3.2 3.3C10.8 5.2 9.5 3.5 8 2c-.5 4.2-3 6.5-3 12 0 4.2 3 8 7 8z"/></svg></span>
+      <div class="tool-grid"><a class="tool-card c-health" href="/ideal-weight-calculator.html" data-k="ideal body weight calculator (4 clinical formulas) ideal body weight compare devine, robinson, miller, hamwi &amp; who healthy weight ranges. ideal weight calculator healthy weight range devine robinson miller hamwi who cm feet inches kg lb health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0L6 7zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span>
+    <span class="tool-body">
+      <strong>Ideal Body Weight</strong>
+      <small>Compare Devine, Robinson, Miller, Hamwi &amp; WHO healthy weight ranges.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/body-fat-calculator.html" data-k="body fat percentage calculator (u.s. navy method) body fat percentage estimate body fat %, good vs. excess fat rating, lean mass &amp; measurement guide. body fat calculator percentage lean mass fat mass navy method waist neck hip cm inches feet lb healthy rating health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+    <span class="tool-body">
+      <strong>Body Fat Percentage</strong>
+      <small>Estimate body fat %, good vs. excess fat rating, lean mass &amp; measurement guide.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/bmr-calorie-tdee-calculator.html" data-k="bmr &amp; daily calorie intake (tdee) calculator bmr &amp; calorie (tdee) mifflin-st jeor calorie targets for maintenance, fat loss, and lean gain. tdee calculator bmr calorie intake maintenance fat loss deficit weight gain protein mifflin st jeor nutrition health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-7 0-4.2-3.5-6.8-4.5-10-1 2.2-2.2 3-3.2 3.3C10.8 5.2 9.5 3.5 8 2c-.5 4.2-3 6.5-3 12 0 4.2 3 8 7 8z"/></svg></span>
     <span class="tool-body">
       <strong>BMR &amp; Calorie (TDEE)</strong>
       <small>Mifflin-St Jeor calorie targets for maintenance, fat loss, and lean gain.</small>
     </span>
-  </a><a class="tool-card c-health" href="/body-fat-calculator.html" data-k="body fat percentage calculator (u.s. navy method) body fat percentage estimate body fat %, fat mass, and lean muscle mass using a tape measure. body fat calculator percentage lean mass fat mass navy method waist neck hip circumference fitness composition health &amp; wellness">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+  </a><a class="tool-card c-health" href="/macro-calculator.html" data-k="macro &amp; protein split calculator (fat loss &amp; muscle) macro &amp; protein split daily protein, carbs, and healthy fat grams tailored to your fitness goal. macro calculator protein carbs fat split iifym nutrition diet fat loss muscle gain metric imperial health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-7 0-4.2-3.5-6.8-4.5-10-1 2.2-2.2 3-3.2 3.3C10.8 5.2 9.5 3.5 8 2c-.5 4.2-3 6.5-3 12 0 4.2 3 8 7 8z"/></svg></span>
     <span class="tool-body">
-      <strong>Body Fat Percentage</strong>
-      <small>Estimate body fat %, fat mass, and lean muscle mass using a tape measure.</small>
+      <strong>Macro &amp; Protein Split</strong>
+      <small>Daily protein, carbs, and healthy fat grams tailored to your fitness goal.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/water-intake-calculator.html" data-k="daily water intake &amp; hydration calculator water intake personalized daily water goal in liters, fl oz, and glasses based on weight &amp; activity. water intake calculator daily hydration liters ounces glasses how much water should i drink health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0L12 2.7z"/></svg></span>
+    <span class="tool-body">
+      <strong>Water Intake</strong>
+      <small>Personalized daily water goal in liters, fl oz, and glasses based on weight &amp; activity.</small>
     </span>
   </a><a class="tool-card c-health" href="/sleep-cycle-calculator.html" data-k="sleep cycle &amp; optimal wake-up time calculator sleep cycle plan bedtime or alarm times around complete 90-minute restorative cycles. sleep cycle calculator bedtime wake up alarm 90 minutes rem deep sleep groggy insomnia rest health &amp; wellness">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
     <span class="tool-body">
       <strong>Sleep Cycle</strong>
       <small>Plan bedtime or alarm times around complete 90-minute restorative cycles.</small>
     </span>
-  </a><a class="tool-card c-tools" href="/unit-converter.html" data-k="universal metric &amp; imperial unit converter unit converter convert length, distance, weight, temperature, floor area, and volume fast. unit converter metric imperial meters feet km miles kg lb celsius fahrenheit sqm sqft liters gallons everyday utilities">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21H3v-4z"/><path d="M14 6l2 2M11 9l2 2M8 12l2 2"/></svg></span>
+  </a><a class="tool-card c-health" href="/pace-running-calculator.html" data-k="running pace, speed &amp; race time predictor running pace calculator compute min/km &amp; min/mi pace, speed, and 5k/10k/half/marathon predictions. running pace calculator min per km min per mile marathon predictor 5k 10k half marathon treadmill speed health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
     <span class="tool-body">
-      <strong>Unit Converter</strong>
-      <small>Convert length, distance, weight, temperature, floor area, and volume fast.</small>
+      <strong>Running Pace Calculator</strong>
+      <small>Compute min/km &amp; min/mi pace, speed, and 5K/10K/Half/Marathon predictions.</small>
     </span>
-  </a><a class="tool-card c-tools" href="/age-date-difference-calculator.html" data-k="exact age &amp; date difference calculator age &amp; date difference years, months, days, weeks, and hours between any two calendar dates. age calculator date difference days between dates countdown birthday tenure duration weeks hours everyday utilities">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+  </a><a class="tool-card c-tools" href="/age-birthday-calculator.html" data-k="age &amp; exact birthday countdown calculator age &amp; birthday exact age in years, months, days, and live countdown to your next birthday. age calculator birthday countdown exact age how old am i days until birthday leap year milestone everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
     <span class="tool-body">
-      <strong>Age &amp; Date Difference</strong>
-      <small>Years, months, days, weeks, and hours between any two calendar dates.</small>
-    </span>
-  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
-    <span class="tool-body">
-      <strong>Percentage Calculator</strong>
-      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
-    </span>
-  </a><a class="tool-card c-finance" href="/savings-goal-calculator.html" data-k="savings goal &amp; emergency fund calculator savings goal find the exact monthly deposit needed to reach any target balance on time. savings goal calculator emergency fund monthly deposit target house deposit travel wedding apy finance &amp; investing">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
-    <span class="tool-body">
-      <strong>Savings Goal</strong>
-      <small>Find the exact monthly deposit needed to reach any target balance on time.</small>
-    </span>
-  </a><a class="tool-card c-tools" href="/tip-bill-split-calculator.html" data-k="tip &amp; restaurant bill split calculator tip &amp; bill split split dining checks evenly across any group with instant tip breakdowns. tip calculator bill split restaurant gratuity dinner check per person dining travel everyday utilities">
-    <span class="tool-ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3"/><path d="M17 3v18M17 3c2.5 0 4 2.5 4 6h-4"/></svg></span>
-    <span class="tool-body">
-      <strong>Tip &amp; Bill Split</strong>
-      <small>Split dining checks evenly across any group with instant tip breakdowns.</small>
+      <strong>Age &amp; Birthday</strong>
+      <small>Exact age in years, months, days, and live countdown to your next birthday.</small>
     </span>
   </a></div>
     </section>
@@ -292,7 +313,7 @@
     <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
   </div>
 </div>
-<script src="/currencies.js?v=3.4" defer></script>
-<script src="/app.js?v=3.4" defer></script>
+<script src="/currencies.js?v=4.1" defer></script>
+<script src="/app.js?v=4.1" defer></script>
 </body>
 </html>

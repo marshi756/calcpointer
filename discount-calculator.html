@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount &amp; Stacked Sale Price Calculator | CalcPointer</title>
+  <meta name="description" content="Calculate final sale price, double/stacked coupon discounts, effective percentage off, money saved, and sales tax in 165+ global currencies.">
+  <link rel="canonical" href="https://calcpointer.com/discount-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Discount &amp; Stacked Sale Price Calculator | CalcPointer">
+  <meta property="og:description" content="Calculate final sale price, double/stacked coupon discounts, effective percentage off, money saved, and sales tax in 165+ global currencies.">
+  <meta property="og:url" content="https://calcpointer.com/discount-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Discount &amp; Stacked Sale Price Calculator | CalcPointer">
+  <meta name="twitter:description" content="Calculate final sale price, double/stacked coupon discounts, effective percentage off, money saved, and sales tax in 165+ global currencies.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CalcPointer">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=4.1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Discount & Stacked Sale Price Calculator","url":"https://calcpointer.com/discount-calculator.html","applicationCategory":"Tax, Salary & Business","operatingSystem":"Web","description":"Calculate final sale price, double/stacked coupon discounts, effective percentage off, money saved, and sales tax in 165+ global currencies.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Tax, Salary & Business","item":"https://calcpointer.com/#cat-business"},{"@type":"ListItem","position":3,"name":"Discount & Sale Price","item":"https://calcpointer.com/discount-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does 20% off plus 10% off equal 28% off instead of 30%?","acceptedAnswer":{"@type":"Answer","text":"The first 20% lowers $100 to $80. The extra 10% applies to $80 (saving $8, not $10), bringing the price to $72—a total reduction of $28, or 28%."}},{"@type":"Question","name":"Should I calculate tax before or after applying a store discount?","acceptedAnswer":{"@type":"Answer","text":"For percentage-off store sales and retailer coupons, sales tax is calculated on the discounted net price in nearly all regions."}},{"@type":"Question","name":"How can I tell if a discount is genuinely a good deal?","acceptedAnswer":{"@type":"Answer","text":"Compare the final price against historical prices from multiple stores and check the cost per unit or ounce, rather than relying only on the advertised \"original price.\""}},{"@type":"Question","name":"Can I use this for wholesale trade discounts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Trade discounts like \"20/10\" follow the exact same cascading formula—enter 20% as the primary discount and 10% as the extra discount."}}]}</script>
+</head>
+<body data-calc="discount">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Menu</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country">
+        <span class="country-prefix">Choose Country: </span>
+        <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
+        <span class="country-name" id="cp-country-name">United States</span>
+        <span class="cur-btn-chev" aria-hidden="true">▼</span>
+      </button>
+      <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<div class="country-modal" id="country-modal" role="dialog" aria-modal="true" aria-label="Choose Country" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong>Select Your Country</strong>
+      <button type="button" class="icon-btn" id="country-close" aria-label="Close country selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="country-search" placeholder="Search 195+ countries or currency (USD, INR, SAR, GBP...)" aria-label="Search countries" autocomplete="off">
+    </div>
+    <ul class="country-list" id="country-list" role="listbox" aria-label="Countries"></ul>
+    <div class="country-empty" id="country-empty" hidden>No matching countries found.</div>
+  </div>
+</div>
+<div class="country-modal currency-modal" id="currency-modal" role="dialog" aria-modal="true" aria-label="Choose Currency" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong id="currency-modal-title">Select Currency</strong>
+      <button type="button" class="icon-btn" id="currency-close" aria-label="Close currency selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="currency-search" placeholder="Search country, currency, or code (e.g. SAR, India, USD)..." aria-label="Search currencies" autocomplete="off">
+    </div>
+    <ul class="country-list" id="currency-list" role="listbox" aria-label="Currencies A to Z"></ul>
+    <div class="country-empty" id="currency-empty" hidden>No matching currencies found.</div>
+  </div>
+</div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <a href="/#cat-business">Tax, Salary &amp; Business</a> <span aria-hidden="true">/</span>
+      <span>Discount &amp; Sale Price</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Discount &amp; Stacked Sale Price Calculator</h1>
+      <p class="page-lead">Calculate final sale price, double/stacked coupon discounts, effective percentage off, money saved, and sales tax in 165+ global currencies.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <div class="calc-cur-bar">
+          <label for="calc-cur-override">Currency</label>
+          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
+            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
+            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
+            <span class="cur-btn-chev" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      
+    <div class="field">
+      <label for="f-orig">Original Price</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-orig" value="200" min="0.01" max="10000000" step="1" inputmode="decimal">
+      </div>
+      <input type="range" id="s-f-orig" data-sync="f-orig" min="0.01" max="2000" step="5" value="200" aria-label="Original Price slider">
+      
+    </div>
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-disc1">Primary Discount</label>
+      <div class="input-wrap">
+        <input type="number" id="f-disc1" value="25" min="0" max="95" step="1" inputmode="decimal">
+        <span class="affix end">%</span>
+      </div>
+      <input type="range" id="s-f-disc1" data-sync="f-disc1" min="0" max="80" step="1" value="25" aria-label="Primary Discount slider">
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-disc2">Extra Coupon Discount</label>
+      <div class="input-wrap">
+        <input type="number" id="f-disc2" value="10" min="0" max="80" step="1" inputmode="decimal">
+        <span class="affix end">%</span>
+      </div>
+      <input type="range" id="s-f-disc2" data-sync="f-disc2" min="0" max="50" step="1" value="10" aria-label="Extra Coupon Discount slider">
+      
+    </div>
+      </div>
+      
+    <div class="field">
+      <label for="f-tax">Sales Tax / VAT (0 if included)</label>
+      <div class="input-wrap">
+        <input type="number" id="f-tax" value="8" min="0" max="35" step="0.5" inputmode="decimal">
+        <span class="affix end">%</span>
+      </div>
+      <input type="range" id="s-f-tax" data-sync="f-tax" min="0" max="25" step="0.5" value="8" aria-label="Sales Tax / VAT (0 if included) slider">
+      
+    </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-business" href="/vat-sales-tax-calculator.html" data-k="global vat, gst &amp; sales tax calculator (add &amp; remove) vat / gst &amp; sales tax forward (add tax) and reverse (extract embedded tax) for any rate worldwide. vat calculator gst sales tax reverse vat remove add tax hst uk eu australia canada us invoice receipt tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3l-3 2-2-2-2 2-2-2-2 2-3-2z"/><path d="M9 9h6M9 13h6"/></svg></span>
+    <span class="tool-body">
+      <strong>VAT / GST &amp; Sales Tax</strong>
+      <small>Forward (add tax) and reverse (extract embedded tax) for any rate worldwide.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/profit-margin-roi-calculator.html" data-k="business profit margin, markup &amp; roi calculator profit margin &amp; roi gross profit, margin %, markup %, and roi side by side for pricing decisions. profit margin calculator markup roi gross profit pricing ecommerce retail business revenue cost tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+    <span class="tool-body">
+      <strong>Profit Margin &amp; ROI</strong>
+      <small>Gross profit, margin %, markup %, and ROI side by side for pricing decisions.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-change-calculator.html" data-k="percentage change, increase &amp; decrease calculator percentage change compute % growth, % decline, increase/decrease by %, and symmetric % difference. percentage change calculator percent increase decrease percent difference growth rate markup discount everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Change</strong>
+      <small>Compute % growth, % decline, increase/decrease by %, and symmetric % difference.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Calculator</strong>
+      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/tip-and-split-bill-calculator.html" data-k="tip &amp; split bill calculator (pre-tax &amp; tax) tip &amp; split bill split dining checks or business meal receipts with pre-tax/post-tax tip &amp; tax sliders. tip and split bill calculator business meal receipt restaurant gratuity sales tax pre tax tip group check tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v6M10 3v7a3 3 0 0 1-3 3"/><path d="M17 3v18M17 3c2.5 0 4 2.5 4 6h-4"/></svg></span>
+    <span class="tool-body">
+      <strong>Tip &amp; Split Bill</strong>
+      <small>Split dining checks or business meal receipts with pre-tax/post-tax tip &amp; tax sliders.</small>
+    </span>
+  </a><a class="tool-card c-metals" href="/currency-converter.html" data-k="universal currency converter (165+ live rates) currency converter convert 165+ world currencies instantly with live mid-market fx rates and matrix. currency converter fx exchange rate usd eur gbp cad aud jpy inr sar aed live money transfer forex international currency &amp; metals">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg></span>
+    <span class="tool-body">
+      <strong>Currency Converter</strong>
+      <small>Convert 165+ world currencies instantly with live mid-market FX rates and matrix.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/savings-goal-calculator.html" data-k="savings goal &amp; emergency fund calculator savings goal find the exact monthly deposit needed to reach any target balance on time. savings goal calculator emergency fund monthly deposit target house deposit travel wedding apy finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Savings Goal</strong>
+      <small>Find the exact monthly deposit needed to reach any target balance on time.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/hourly-to-salary-calculator.html" data-k="hourly to annual salary &amp; paycheck calculator hourly to salary convert hourly wages to gross and net annual, monthly, and bi-weekly pay. hourly to salary calculator paycheck wage annual monthly biweekly net take home pay tax rate tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2M2 9h20"/></svg></span>
+    <span class="tool-body">
+      <strong>Hourly to Salary</strong>
+      <small>Convert hourly wages to gross and net annual, monthly, and bi-weekly pay.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Stacked discounts multiply sequentially—a 20% off sale plus an extra 10% coupon equals 28% total savings, not 30%.</li><li>Always apply sales tax or VAT after deducting store discounts unless your local tax rules specify otherwise.</li><li>Compare the final unit price per item rather than the headline percentage off to avoid inflated original MSRPs.</li><li>Checking total savings alongside the final checkout price helps keep impulse shopping firmly inside your monthly budget.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Discount &amp; Sale Price Calculator Works</h2>
+      <p>Retailers frequently promote layered deals such as &quot;30% off clearance plus an extra 15% with promo code.&quot; Adding those two numbers together in your head exaggerates the real discount because the second percentage applies strictly to the already reduced price rather than the original sticker price.</p><p>Enter the original ticket price, slide or type your primary discount percentage, optionally enter a secondary coupon or loyalty discount, and add your local sales tax or VAT rate. The calculator immediately computes your final checkout price, total dollars saved, effective combined discount percentage, and tax added.</p><p>Look at the visual breakdown bar to compare exactly how much of the original price you are keeping in your pocket versus paying to the retailer and local tax authority. Seeing real money saved makes comparing two competing offers effortless—for instance, deciding between &quot;$50 off&quot; and &quot;25% off&quot; on a $180 jacket.</p><p>When shopping internationally, remember that many countries in Europe, the UK, Australia, and the Middle East display prices with VAT or GST already included, whereas prices in the United States and Canada usually add sales tax at checkout. Set tax to 0% whenever the tag already shows the tax-inclusive price.</p><p>Before finalizing any large purchase, verify return policies, shipping costs, and extended warranty fees. A steep clearance discount loses value quickly if shipping charges wipe out the savings or the item cannot be returned.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">After First Discount = Original Price × (1 − D1 ÷ 100)<br>After Second Discount = After First Discount × (1 − D2 ÷ 100)<br>Final Price = After Second Discount × (1 + Tax % ÷ 100)<br>Effective Total Discount % = (1 − (1 − D1/100) × (1 − D2/100)) × 100%</div>
+      <p>Sequential discounts never add linearly. For example, 50% off followed by another 50% off results in 75% total savings (paying 25% of original price), not free.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: Stacked Seasonal Sale</h3><p style="margin:0;">A $200 coat with 30% off drops to $140. An extra 15% promo code subtracts $21 (bringing it to $119). With 8% sales tax ($9.52), the final total is $128.52—an effective 40.5% pre-tax discount instead of 45%.</p></div><div class="example-box"><h3>Example 2: Single Discount With Tax Included</h3><p style="margin:0;">A £120 gadget marked 25% off with UK VAT already included (tax set to 0%) saves £30.00 and costs exactly £90.00 at the register.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>Why does 20% off plus 10% off equal 28% off instead of 30%?</summary><p>The first 20% lowers $100 to $80. The extra 10% applies to $80 (saving $8, not $10), bringing the price to $72—a total reduction of $28, or 28%.</p></details><details class="faq-item"><summary>Should I calculate tax before or after applying a store discount?</summary><p>For percentage-off store sales and retailer coupons, sales tax is calculated on the discounted net price in nearly all regions.</p></details><details class="faq-item"><summary>How can I tell if a discount is genuinely a good deal?</summary><p>Compare the final price against historical prices from multiple stores and check the cost per unit or ounce, rather than relying only on the advertised &quot;original price.&quot;</p></details><details class="faq-item"><summary>Can I use this for wholesale trade discounts?</summary><p>Yes. Trade discounts like &quot;20/10&quot; follow the exact same cascading formula—enter 20% as the primary discount and 10% as the extra discount.</p></details>
+    </article>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Built for global accuracy.</span>
+      <span>Results are for educational planning &mdash; not financial, tax, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<div class="pwa-banner" id="pwa-banner" role="region" aria-label="Install CalcPointer App" hidden>
+  <span class="pwa-banner-ic" aria-hidden="true">=</span>
+  <div class="pwa-banner-text">
+    <strong>Install CalcPointer App</strong>
+    <small>Instant home-screen access &bull; Works fast on mobile</small>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
+  <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install on iPhone / iPad</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
+  </div>
+</div>
+<script src="/currencies.js?v=4.1" defer></script>
+<script src="/app.js?v=4.1" defer></script>
+</body>
+</html>

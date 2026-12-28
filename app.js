@@ -745,16 +745,411 @@
     return el ? el.value : '';
   }
 
+  function investGuidance(ratePct) {
+    var rStr = fmtNum(ratePct, 1) + '%';
+    var baseDisc = 'Not guaranteed: This ' + rStr + ' annual rate is only a planning projection informed by historical 2–3 year and 5–10 year market records. Actual future returns are never guaranteed and can be higher, lower, or negative.';
+    if (ratePct <= 4.5) {
+      return {
+        title: 'Typical options around ' + rStr + ' annual return (Historical Reference)',
+        tone: 'info',
+        items: [
+          'Based on recent 2–3 year records, ' + rStr + ' per year has typically aligned with capital-preservation options: high-yield savings accounts, short-term government treasury bills, CDs / term deposits, and money market funds.',
+          'Principal stays steadier than stocks, though real buying power can trail inflation in high-price cycles.',
+          'Compare regulated banks or brokerages in your country and review deposit insurance limits, lock-in periods, and taxes.'
+        ],
+        disclaimer: baseDisc
+      };
+    }
+    if (ratePct <= 7.0) {
+      return {
+        title: 'Typical options around ' + rStr + ' annual return (Historical Reference)',
+        tone: 'good',
+        items: [
+          'Over past 3–10 year records, ' + rStr + ' per year has commonly aligned with moderate diversified portfolios: investment-grade bond funds, balanced multi-asset funds (e.g., 50/50 or 60/40 stocks and bonds), or treasury ladders.',
+          'Mixing income and growth assets helps smooth short-term volatility while aiming to outpace cash.',
+          'Always check annual expense ratios, currency exposure, and holding periods before investing.'
+        ],
+        disclaimer: baseDisc
+      };
+    }
+    if (ratePct <= 10.5) {
+      return {
+        title: 'Typical options around ' + rStr + ' annual return (Historical Reference)',
+        tone: 'good',
+        items: [
+          'Looking at historical 5–10+ year records, broad-market global or domestic equity index ETFs and low-cost mutual funds have averaged near ' + rStr + ' before inflation and taxes—though individual 1–3 year stretches swing sharply up or down.',
+          'Generally suited for long horizons (5–10+ years) using regular monthly contributions to average entry prices.',
+          'Check fund fees, local tax rules, and licensed providers in your region before committing capital.'
+        ],
+        disclaimer: baseDisc
+      };
+    }
+    return {
+      title: 'High-risk assumption check: ' + rStr + ' annual return',
+      tone: 'warn',
+      items: [
+        'Historically, targeting ' + rStr + ' every single year typically involves concentrated growth stocks, small-cap or emerging-market funds, or higher-risk ventures—which experience steep drops and inconsistent 2–3 year records.',
+        'Also test a more conservative 6%–8% scenario so your financial plan stays safe if markets cool down.',
+        'Never treat past bull-market spikes as repeatable future results; review diversification and risk tolerance.'
+      ],
+      disclaimer: baseDisc
+    };
+  }
+
+  function defaultGuidanceFor(calcId) {
+    var map = {
+      'currency': {
+        title: 'FX conversion note & practical tip',
+        tone: 'info',
+        items: [
+          'Use the Swap button or pin frequently used currencies above to compare multiple travel or transfer corridors side by side.',
+          'Banks, cards, and airport kiosks often add a 1%–5% markup on top of mid-market rates.'
+        ],
+        disclaimer: 'Reference estimate only: Rates reflect public market snapshots and recent daily records, not a guaranteed live quote from your bank or money-transfer provider.'
+      },
+      'gold': {
+        title: 'Precious metals pricing note',
+        tone: 'info',
+        items: [
+          'Physical jewelry includes purity karat adjustments, making/crafting fees, and local VAT/GST on top of raw spot metal value.',
+          'Compare dealer buy/sell spreads before purchasing bullion bars, coins, or ornaments.'
+        ],
+        disclaimer: 'Not guaranteed: Spot prices change minute by minute based on global market feeds. Actual jeweler or dealer quotes will vary.'
+      },
+      'mortgage': {
+        title: 'Home loan planning insight',
+        tone: 'info',
+        items: [
+          'Even a 0.5%–1.0% lower interest rate or small extra principal payment can save tens of thousands over a 25–30 year mortgage.',
+          'Remember to budget separately for property tax, home insurance, HOA dues, and annual repairs (~1% of home value/yr).'
+        ],
+        disclaimer: 'Illustrative estimate: Based on fixed-rate amortization math. Actual lender offers, closing fees, taxes, and variable-rate resets are not guaranteed.'
+      },
+      'auto-loan': {
+        title: 'Vehicle financing checklist',
+        tone: 'info',
+        items: [
+          'Longer 72–84 month terms lower monthly payments but sharply increase total interest paid and depreciation risk.',
+          'Compare pre-approved bank/credit-union APRs against dealership financing before signing.'
+        ],
+        disclaimer: 'Planning estimate only: Real loan terms depend on credit history, dealer fees, taxes, insurance, and lender approval.'
+      },
+      'credit-card': {
+        title: 'High-interest payoff insight',
+        tone: 'warn',
+        items: [
+          'Paying only minimum balances stretches repayment across years because revolving APRs compound monthly.',
+          'Directing even a modest fixed extra amount each month dramatically cuts interest charges.'
+        ],
+        disclaimer: 'Estimate only: Assumes no new card purchases and a fixed APR. Actual statement interest depends on daily compounding, fees, and rate changes.'
+      },
+      'loan': {
+        title: 'Loan affordability check',
+        tone: 'info',
+        items: [
+          'Compare total repayment (principal + interest) and origination fees—not just the monthly installment.',
+          'Verify whether your lender allows penalty-free early repayments to cut total interest.'
+        ],
+        disclaimer: 'Illustrative calculation: Standard fixed-rate formula only; actual lender APRs, fees, and eligibility are not guaranteed.'
+      },
+      'salary': {
+        title: 'Compensation comparison tip',
+        tone: 'info',
+        items: [
+          'Factor in paid vacation, bonuses, health benefits, and employer pension contributions when comparing hourly vs. salaried offers.',
+          'Gross earnings differ significantly from take-home pay once income taxes and social deductions apply.'
+        ],
+        disclaimer: 'Estimate only: Based on standard annual work-hour assumptions. Actual net pay depends on local tax brackets, overtime laws, and benefits.'
+      },
+      'raise': {
+        title: 'Negotiation & inflation check',
+        tone: 'info',
+        items: [
+          'Compare your raise percentage against recent 1–2 year local inflation records to see whether your real purchasing power actually increased.',
+          'Track measurable wins and market salary benchmarks before compensation reviews.'
+        ],
+        disclaimer: 'Planning estimate: Pre-tax projection only; net take-home impact varies by tax bracket and deductions.'
+      },
+      'vat': {
+        title: 'Tax / VAT calculation tip',
+        tone: 'info',
+        items: [
+          'Use Remove Tax (reverse) to extract embedded VAT/GST accurately—never simply subtract the percentage from a gross total.',
+          'Double-check whether your local tax authority applies reduced or exempt rates to specific goods or services.'
+        ],
+        disclaimer: 'Informational only: Verify official VAT, GST, or sales-tax rates and filing rules with your local tax authority.'
+      },
+      'margin': {
+        title: 'Pricing & margin insight',
+        tone: 'info',
+        items: [
+          'Remember the distinction: Margin divides profit by selling price, while Markup divides profit by cost.',
+          'Factor in payment fees, returns, ad spend, and shipping when judging true net profitability.'
+        ],
+        disclaimer: 'Estimate only: Gross figures exclude overhead, taxes, and refunds. Past margins do not guarantee future business profit.'
+      },
+      'freelance': {
+        title: 'Freelance rate benchmark tip',
+        tone: 'info',
+        items: [
+          'Billable hours rarely equal 100% of workweek hours—account for proposals, admin, accounting, and unpaid holidays.',
+          'Revisit rates annually based on past 12-month demand, expenses, and client results.'
+        ],
+        disclaimer: 'Planning guide only: Actual market rates and self-employment taxes vary widely by industry, skill level, and country.'
+      },
+      'severance': {
+        title: 'End-of-service planning note',
+        tone: 'info',
+        items: [
+          'Adjust weeks-per-year and cap limits to match your exact employment contract or statutory severance schedule.',
+          'Remember to verify unused vacation payout and notice-period terms separately.'
+        ],
+        disclaimer: 'Estimate only: Employment and labor laws differ sharply by country and contract. Confirm final settlements with HR or a legal professional.'
+      },
+      'net-worth': {
+        title: 'Wealth tracking habit',
+        tone: 'good',
+        items: [
+          'Review your net worth quarterly using consistent asset valuations rather than reacting to daily market swings.',
+          'Keep liquid cash reserves separate from long-term property or retirement accounts.'
+        ],
+        disclaimer: 'Snapshot estimate: Asset values (property, stocks, crypto) fluctuate with market conditions and are never guaranteed.'
+      },
+      'emergency-fund': {
+        title: 'Safety net placement tip',
+        tone: 'good',
+        items: [
+          'Most financial planners suggest 3–6 months of core expenses (or 6–12 months for variable freelance income).',
+          'Store emergency reserves in instant-access, insured cash accounts rather than volatile investments.'
+        ],
+        disclaimer: 'Planning estimate: Assumes steady monthly savings and the chosen APY. Bank savings rates change over time and are not guaranteed.'
+      },
+      'rent-vs-buy': {
+        title: 'Housing decision perspective',
+        tone: 'info',
+        items: [
+          'Renting often wins over shorter stays (< 4–5 years) because buying incurs upfront closing fees and selling commissions.',
+          'Longer stays allow mortgage amortization and appreciation to potentially overtake rent—test conservative 2%–4% growth rates too.'
+        ],
+        disclaimer: 'Not guaranteed: Based on assumed home appreciation, rent growth, and 6% historical average renter investment return. Real housing and stock markets fluctuate unpredictably.'
+      },
+      'electricity': {
+        title: 'Energy-saving check',
+        tone: 'info',
+        items: [
+          'Check your utility bill for tiered pricing or peak-hour tariffs that raise per-kWh costs during afternoons or evenings.',
+          'Heating, cooling, dryers, and older water heaters typically drive the biggest share of household electricity bills.'
+        ],
+        disclaimer: 'Estimate only: Actual bills depend on real appliance duty cycles, standby draw, weather, and utility tariff changes.'
+      },
+      'fuel': {
+        title: 'Trip fuel planning tip',
+        tone: 'info',
+        items: [
+          'Highway cruising, proper tire pressure, and moderate speeds generally improve fuel economy by 10%–20% over stop-and-go city traffic.',
+          'Add a 10%–15% buffer for traffic, hills, air conditioning, and detours on long drives.'
+        ],
+        disclaimer: 'Estimate only: Pump prices and real-world MPG/L-per-100km fluctuate with driving style, load, weather, and traffic.'
+      },
+      'construction': {
+        title: 'Material ordering checklist',
+        tone: 'info',
+        items: [
+          'Keep a 10% waste margin for straight tile/floor layouts and 15% for diagonal patterns or complex room corners.',
+          'Order all tiles or flooring from the same dye/batch lot to keep color tone uniform.'
+        ],
+        disclaimer: 'Estimate only: Always verify final measurements on site with your contractor before placing bulk non-returnable orders.'
+      },
+      'tip': {
+        title: 'Quick etiquette & split note',
+        tone: 'info',
+        items: [
+          'Tipping customs vary globally—15%–20% is common in North America, while service charges may already be included in Europe, Asia, or the Middle East.',
+          'Tap Share Result or WhatsApp below to send the clean per-person total to your group.'
+        ],
+        disclaimer: 'Calculation helper: Check your final printed receipt to confirm whether a service charge or gratuity is already added.'
+      },
+      'tip-split-biz': {
+        title: 'Receipt & expense tip',
+        tone: 'info',
+        items: [
+          'Toggle Pre-Tax vs. Post-Tax tipping to match local dining conventions or company expense policies.',
+          'Use WhatsApp or Copy Report to attach a clean split summary to your group chat or expense log.'
+        ],
+        disclaimer: 'Calculation helper: Always verify final card totals and included service fees on the merchant receipt.'
+      },
+      'sleep': {
+        title: 'Consistent sleep routine tip',
+        tone: 'info',
+        items: [
+          'Adults generally feel sharpest after 5–6 complete 90-minute cycles (7.5–9 hours) plus ~15 minutes to drift off.',
+          'Keeping wake-up time steady each morning helps anchor your natural circadian rhythm.'
+        ],
+        disclaimer: 'General wellness estimate: Average 90-minute cycles vary by individual and age. Consult a clinician for persistent fatigue or sleep disorders.'
+      },
+      'pregnancy': {
+        title: 'Prenatal milestone note',
+        tone: 'info',
+        items: [
+          'Only a small percentage of babies arrive on the exact calculated due date—most healthy births occur between 37 and 42 weeks.',
+          'Track trimester milestones alongside scheduled prenatal checkups.'
+        ],
+        disclaimer: 'Educational estimate only — not medical advice. Confirm your official due date and care plan with your OB-GYN or midwife.'
+      },
+      'age-birthday': {
+        title: 'Exact calendar math note',
+        tone: 'info',
+        items: [
+          'Accounts automatically for leap years (Feb 29) and exact month lengths (28–31 days).',
+          'Update the "Calculate Age As Of" date to check future milestone birthdays or legal age cutoffs.'
+        ],
+        disclaimer: 'Calendar-exact calculation based on the standard Gregorian calendar and your entered dates.'
+      },
+      'date-diff': {
+        title: 'Inclusive vs. Exclusive counting guide',
+        tone: 'info',
+        items: [
+          'Inclusive mode counts both Start Date and End Date (ideal for hotel stays, contracts, and leave schedules — Jan 1 to Jan 30 = 30 days).',
+          'Switch to Exclusive mode for elapsed nights or days between two timestamps.'
+        ],
+        disclaimer: 'Calendar-exact Gregorian date math using your local device date (DST-safe).'
+      },
+      'business-days': {
+        title: 'Working-day schedule note',
+        tone: 'info',
+        items: [
+          'Use the Total Days input or +7 / +15 / +30 / +45 / +90 presets to jump straight to your target deadline.',
+          'Enter local public or company holidays above to deduct them from net working days.'
+        ],
+        disclaimer: 'Uses standard Monday–Friday workweeks. Regional weekends (e.g., Fri–Sat) and statutory holidays vary by country.'
+      },
+      'timezone': {
+        title: 'Global scheduling tip',
+        tone: 'info',
+        items: [
+          'Double-check the (+1 day) or (−1 day) indicator when booking across the Americas, Europe, Asia, and Australia.',
+          'Verify Daylight Saving Time transitions in spring and autumn, as countries shift dates independently.'
+        ],
+        disclaimer: 'Based on standard fixed UTC offsets entered. Confirm live DST rules for future calendar dates.'
+      },
+      'units': {
+        title: 'Unit conversion precision note',
+        tone: 'info',
+        items: [
+          'Try our Universal Unit Converter for full side-by-side matrices across length, weight, temperature, and speed.',
+          'Results use official SI/NIST conversion constants.'
+        ],
+        disclaimer: 'Mathematical conversion based on exact international standard definitions; rounded for easy reading.'
+      },
+      'univ-units': {
+        title: 'All-units reference note',
+        tone: 'info',
+        items: [
+          'Review the full equivalents matrix below to compare metric and imperial values at a glance.',
+          'Exact SI/NIST conversion ratios are applied before final display rounding.'
+        ],
+        disclaimer: 'Mathematical conversion based on exact international standard definitions; verify tolerances for regulated engineering specs.'
+      },
+      'percentage': {
+        title: 'Percentage reading guide',
+        tone: 'info',
+        items: [
+          'All three common questions—X% of Y, ratio %, and % change—compute simultaneously in one view.',
+          'Remember that a 50% drop requires a 100% gain to return to the starting value.'
+        ],
+        disclaimer: 'Exact arithmetic calculation based solely on the numbers entered.'
+      },
+      'pct-change': {
+        title: 'Growth & comparison tip',
+        tone: 'info',
+        items: [
+          'Use A → B % to measure growth or decline from a starting baseline; use Diff % for symmetric comparisons with no fixed baseline.',
+          'Check multipliers (e.g., 1.25×) when compounding multi-step changes.'
+        ],
+        disclaimer: 'Exact arithmetic calculation; historical % changes never guarantee future growth rates.'
+      },
+      'gpa': {
+        title: 'Academic planning tip',
+        tone: 'info',
+        items: [
+          'High-credit courses (4–5 cr) shift your cumulative GPA far more than 1–2 credit seminars.',
+          'Add or remove courses above to test "what-if" semester grade targets.'
+        ],
+        disclaimer: 'Estimate only: Uses the standard unweighted 4.0 scale. Schools differ on +/- weights, honors/AP points, and retake rules.'
+      },
+      'scientific': {
+        title: 'Expression entry tip',
+        tone: 'info',
+        items: [
+          'Switch cleanly between DEG (degrees) and RAD (radians) before evaluating trig functions like sin, cos, or tan.',
+          'Tap = to save the current answer as ANS for chained multi-step formulas.'
+        ],
+        disclaimer: 'Evaluated locally via safe arithmetic parsing; extreme values may reflect standard IEEE-754 floating-point precision limits.'
+      }
+    };
+    return map[calcId] || {
+      title: 'How to use this estimate',
+      tone: 'info',
+      items: ['Review the breakdown rows and formula guide below to see every assumption behind your result.'],
+      disclaimer: 'Educational estimate only — real-world results may vary based on market shifts, personal factors, or local rules and are not guaranteed.'
+    };
+  }
+
+  function getHealthMetrics() {
+    var sys = strVal('f-unitsys') || 'metric';
+    var isImp = sys === 'imperial';
+    var rawW = val('f-kg');
+    var kg = isImp ? rawW * 0.45359237 : rawW;
+    var cm = 170;
+    if (isImp) {
+      var ft = val('f-ft');
+      var inch = val('f-in');
+      cm = (ft * 12 + inch) * 2.54;
+    } else {
+      cm = val('f-cm');
+    }
+    cm = Math.max(100, Math.min(250, cm || 170));
+    kg = Math.max(20, Math.min(350, kg || 70));
+    var toCm = function (v) { return isImp ? v * 2.54 : v; };
+    return {
+      sys: sys,
+      isImp: isImp,
+      kg: kg,
+      lb: kg * 2.20462262,
+      cm: cm,
+      inches: cm / 2.54,
+      toCm: toCm
+    };
+  }
+
+  function escapeHtmlLite(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
   function renderResult(out) {
     var labelEl = document.getElementById('res-label');
     var bigEl = document.getElementById('res-big');
+    var statusEl = document.getElementById('res-status');
     var barBox = document.getElementById('res-breakdown');
     var rowsEl = document.getElementById('res-rows');
     var noteEl = document.getElementById('res-note');
+    var guidanceEl = document.getElementById('res-guidance');
     var extraEl = document.getElementById('res-extra');
 
     if (labelEl) labelEl.textContent = out.label || 'Result';
     if (bigEl) bigEl.textContent = out.big || '—';
+
+    if (statusEl) {
+      if (out.status && out.status.text) {
+        var tone = out.status.tone || 'info';
+        statusEl.className = 'res-status is-' + tone;
+        statusEl.textContent = out.status.text;
+        statusEl.hidden = false;
+      } else {
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+      }
+    }
 
     if (barBox) {
       if (out.segments && out.segments.length) {
@@ -762,7 +1157,7 @@
         out.segments.forEach(function (s) { total += Math.max(0, s.val); });
         if (total > 0) {
           var classes = ['b-a', 'b-b', 'b-c', 'b-d'];
-          var colors = ['#2563EB', '#059669', '#D97706', '#7C3AED'];
+          var colors = ['#1D4ED8', '#059669', '#D97706', '#7C3AED'];
           var barHtml = '';
           var legHtml = '';
           out.segments.forEach(function (s, idx) {
@@ -787,12 +1182,45 @@
       }).join('');
     }
     if (noteEl) noteEl.textContent = out.note || '';
+
+    var calcId = (document.body && document.body.getAttribute('data-calc')) || '';
+    var gData = out.guidance || defaultGuidanceFor(calcId);
+    var fallbackDisc = (defaultGuidanceFor(calcId) || {}).disclaimer ||
+      'Educational estimate only: Past records and standard formulas are used for planning—actual future outcomes are not guaranteed.';
+    var finalDisc = (gData && gData.disclaimer) || fallbackDisc;
+
+    if (guidanceEl) {
+      if (gData && gData.items && gData.items.length) {
+        var gTone = gData.tone || 'info';
+        guidanceEl.className = 'res-guidance is-' + gTone;
+        guidanceEl.innerHTML =
+          '<div class="rg-title">' + escapeHtmlLite(gData.title || 'Guidance & Context') + '</div>' +
+          '<ul class="rg-list">' + gData.items.map(function (it) { return '<li>' + escapeHtmlLite(it) + '</li>'; }).join('') + '</ul>' +
+          '<p class="rg-disclaimer"><strong>Basis &amp; Disclaimer:</strong> ' + escapeHtmlLite(finalDisc) + '</p>';
+        guidanceEl.hidden = false;
+      } else {
+        guidanceEl.hidden = true;
+        guidanceEl.innerHTML = '';
+      }
+    }
+
     if (extraEl) extraEl.innerHTML = out.extra || '';
 
-    window.CP_LAST_SHARE = (out.shareTitle || document.title.split('|')[0].trim()) + '\n' +
-      (out.label || 'Result') + ': ' + (out.big || '') + '\n' +
-      (out.rows || []).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') +
-      '\n\nCalculated on CalcPointer: ' + location.href;
+    var pageTitle = (out.shareTitle || document.title.split('|')[0].trim());
+    var shareLines = [
+      'CalcPointer Summary — ' + pageTitle,
+      '━━━━━━━━━━━━━━━━━━',
+      (out.label || 'Result') + ': ' + (out.big || '—')
+    ];
+    if (out.status && out.status.text) shareLines.push('Status: ' + out.status.text);
+    if (out.rows && out.rows.length) {
+      shareLines.push('');
+      out.rows.forEach(function (r) { shareLines.push('• ' + r[0] + ': ' + r[1]); });
+    }
+    shareLines.push('');
+    shareLines.push('Note: ' + finalDisc);
+    shareLines.push('Try this calculator: ' + location.href);
+    window.CP_LAST_SHARE = shareLines.join('\n');
     var waBtn = document.getElementById('btn-wa');
     if (waBtn) waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(window.CP_LAST_SHARE);
   }
@@ -884,7 +1312,8 @@
     'compound': function () {
       var pv = val('f-principal');
       var pmtAmt = val('f-monthly');
-      var rate = val('f-rate') / 100;
+      var ratePct = val('f-rate');
+      var rate = ratePct / 100;
       var years = Math.max(1, val('f-years'));
       var n = parseInt(strVal('f-freq'), 10) || 12;
       var totalMonths = years * 12;
@@ -895,9 +1324,14 @@
       }
       var contributed = pv + pmtAmt * totalMonths;
       var interest = Math.max(0, bal - contributed);
+      var intShare = bal ? (interest / bal) * 100 : 0;
       return {
         label: 'Future balance after ' + years + ' years',
         big: fmtCur(bal),
+        status: {
+          text: intShare >= 40 ? 'Strong compounding effect' : 'Steady principal growth',
+          tone: intShare >= 40 ? 'good' : 'info'
+        },
         segments: [
           { name: 'Principal', val: pv },
           { name: 'Deposits', val: pmtAmt * totalMonths },
@@ -907,16 +1341,18 @@
           ['Starting principal', fmtCur(pv)],
           ['Total contributions', fmtCur(pmtAmt * totalMonths)],
           ['Compound interest earned', fmtCur(interest)],
-          ['Interest share of total', fmtNum(bal ? (interest / bal) * 100 : 0, 1) + '%']
+          ['Interest share of total', fmtNum(intShare, 1) + '%']
         ],
-        note: 'Assumes steady monthly contributions and the chosen compounding frequency.'
+        note: 'Assumes steady monthly contributions and the chosen compounding frequency.',
+        guidance: investGuidance(ratePct)
       };
     },
 
     'sip': function () {
       var monthly = val('f-monthly');
       var stepUp = val('f-stepup') / 100;
-      var rate = val('f-rate') / 100;
+      var ratePct = val('f-rate');
+      var rate = ratePct / 100;
       var years = Math.max(1, val('f-years'));
       var infl = val('f-infl') / 100;
       var rM = rate / 12;
@@ -930,9 +1366,14 @@
       }
       var gains = Math.max(0, bal - invested);
       var realBal = bal / Math.pow(1 + infl, years);
+      var mult = invested > 0 ? bal / invested : 0;
       return {
         label: 'Projected portfolio value',
         big: fmtCur(bal),
+        status: {
+          text: fmtNum(mult, 2) + 'x money multiple',
+          tone: mult >= 2 ? 'good' : 'info'
+        },
         segments: [
           { name: 'Invested', val: invested },
           { name: 'Estimated returns', val: gains }
@@ -943,7 +1384,8 @@
           ['Final monthly contribution', fmtCur(monthly * Math.pow(1 + stepUp, Math.max(0, years - 1)))],
           ['Inflation-adjusted value', fmtCur(realBal)]
         ],
-        note: 'Projections are illustrative estimates; real investment returns fluctuate over time.'
+        note: 'Projections are illustrative estimates; real investment returns fluctuate over time.',
+        guidance: investGuidance(ratePct)
       };
     },
 
@@ -953,7 +1395,8 @@
       var saved = val('f-saved');
       var monthly = val('f-monthly');
       var match = val('f-match');
-      var rate = val('f-rate') / 100;
+      var ratePct = val('f-rate');
+      var rate = ratePct / 100;
       var years = retAge - age;
       var rM = rate / 12;
       var totalM = years * 12;
@@ -967,6 +1410,10 @@
       return {
         label: 'Projected nest egg at age ' + retAge,
         big: fmtCur(bal),
+        status: {
+          text: fmtCur(safeAnnual / 12) + '/mo est. retirement income',
+          tone: 'good'
+        },
         segments: [
           { name: 'Your savings', val: saved + monthly * totalM },
           { name: 'Employer match', val: match * totalM },
@@ -978,7 +1425,8 @@
           ['Total contributions', fmtCur(contrib)],
           ['Investment growth', fmtCur(growth)]
         ],
-        note: 'Uses the classic 4% withdrawal rule as a planning benchmark for retirement income.'
+        note: 'Uses the classic 4% withdrawal rule as a planning benchmark for retirement income.',
+        guidance: investGuidance(ratePct)
       };
     },
 
@@ -1215,15 +1663,27 @@
     },
 
     'bmi': function () {
-      var kg = val('f-kg');
-      var cm = Math.max(50, val('f-cm'));
+      var hm = getHealthMetrics();
+      var kg = hm.kg;
+      var cm = hm.cm;
       var m = cm / 100;
       var bmi = kg / (m * m);
       var cat = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Healthy weight' : bmi < 30 ? 'Overweight' : 'Obesity';
+      var tone = bmi < 18.5 ? 'warn' : bmi < 25 ? 'good' : bmi < 30 ? 'warn' : 'bad';
       var lo = 18.5 * m * m, hi = 24.9 * m * m;
+      var totalIn = cm / 2.54;
+      var ft = Math.floor(totalIn / 12);
+      var inch = Math.round(totalIn % 12);
+      if (inch === 12) { ft++; inch = 0; }
+      var tips = bmi < 18.5
+        ? ['Add nutrient-dense calories (nuts, olive oil, dairy, whole grains) and aim for gradual weight gain.', 'Include light resistance training to build healthy lean mass.', 'Speak with a clinician if weight dropped unintentionally.']
+        : bmi < 25
+          ? ['You are inside the standard WHO healthy BMI range for adults.', 'Pair BMI with waist circumference or Body Fat % to track body composition.', 'Maintain regular movement (150+ min/week) and adequate protein.']
+          : ['A modest 300–500 kcal/day deficit paired with daily walking and strength work supports steady fat loss.', 'Check Body Fat % alongside BMI if you carry higher muscle mass.', 'Focus on high-fiber foods, protein, and consistent sleep to stay full.'];
       return {
         label: 'Your BMI (' + cat + ')',
         big: fmtNum(bmi, 1),
+        status: { text: cat + ' (WHO scale)', tone: tone },
         segments: [
           { name: 'Healthy range', val: Math.min(24.9, bmi) },
           { name: 'Above healthy', val: Math.max(0, bmi - 24.9) }
@@ -1231,45 +1691,60 @@
         rows: [
           ['WHO category', cat],
           ['Healthy weight range', fmtNum(lo, 1) + ' – ' + fmtNum(hi, 1) + ' kg'],
-          ['Healthy range (lbs)', fmtNum(lo * 2.20462, 0) + ' – ' + fmtNum(hi * 2.20462, 0) + ' lb'],
-          ['Height', fmtNum(cm, 0) + ' cm (' + fmtNum(cm / 30.48, 2) + ' ft)']
+          ['Healthy range (lb)', fmtNum(lo * 2.20462, 0) + ' – ' + fmtNum(hi * 2.20462, 0) + ' lb'],
+          ['Height', fmtNum(cm, 0) + ' cm (' + ft + ' ft ' + inch + ' in)']
         ],
-        note: 'BMI is a general screening tool and does not directly measure muscle vs. body fat.'
+        note: 'BMI is a general screening tool and does not directly measure muscle vs. body fat.',
+        guidance: { title: 'What this BMI means for you', tone: tone, items: tips }
       };
     },
 
     'tdee': function () {
       var sex = strVal('f-sex') || 'm';
       var age = val('f-age');
-      var kg = val('f-kg');
-      var cm = val('f-cm');
+      var hm = getHealthMetrics();
+      var kg = hm.kg;
+      var cm = hm.cm;
       var act = parseFloat(strVal('f-act')) || 1.55;
       var bmr = 10 * kg + 6.25 * cm - 5 * age + (sex === 'm' ? 5 : -161);
       var tdee = bmr * act;
+      var cut = Math.max(1200, tdee - 500);
+      var bulk = tdee + 300;
       return {
         label: 'Daily maintenance calories (TDEE)',
         big: fmtNum(tdee, 0) + ' kcal',
+        status: { text: 'Protein goal: ~' + fmtNum(kg * 1.6, 0) + ' g/day', tone: 'info' },
         segments: [
           { name: 'Resting BMR', val: bmr },
           { name: 'Activity burn', val: Math.max(0, tdee - bmr) }
         ],
         rows: [
           ['Basal Metabolic Rate (BMR)', fmtNum(bmr, 0) + ' kcal/day'],
-          ['Moderate fat loss (-500)', fmtNum(Math.max(1200, tdee - 500), 0) + ' kcal/day'],
-          ['Lean weight gain (+300)', fmtNum(tdee + 300, 0) + ' kcal/day'],
-          ['Protein target (1.6g/kg)', fmtNum(kg * 1.6, 0) + ' g/day']
+          ['Fat loss (-500 kcal)', fmtNum(cut, 0) + ' kcal/day'],
+          ['Lean gain (+300 kcal)', fmtNum(bulk, 0) + ' kcal/day'],
+          ['Body weight used', fmtNum(kg, 1) + ' kg (' + fmtNum(hm.lb, 1) + ' lb)']
         ],
-        note: 'Calculated using the Mifflin-St Jeor equation, the clinical standard for adults.'
+        note: 'Calculated using the Mifflin-St Jeor equation, the clinical standard for adults.',
+        guidance: {
+          title: 'How to use your daily calorie target',
+          tone: 'info',
+          items: [
+            'Stay near ' + fmtNum(tdee, 0) + ' kcal/day to maintain weight; adjust by ~150–200 kcal if your 2-week average scale trend stalls.',
+            'Aim for ~' + fmtNum(kg * 1.6, 0) + ' g of protein daily to preserve lean muscle during weight loss or training.',
+            'Try our Macro Calculator next to split these calories into protein, carbs, and healthy fats.'
+          ]
+        }
       };
     },
 
     'bodyfat': function () {
       var sex = strVal('f-sex') || 'm';
-      var h = Math.max(100, val('f-cm'));
-      var waist = Math.max(40, val('f-waist'));
-      var neck = Math.max(20, val('f-neck'));
-      var hip = Math.max(50, val('f-hip'));
-      var kg = val('f-kg');
+      var hm = getHealthMetrics();
+      var h = hm.cm;
+      var waist = Math.max(40, hm.toCm(val('f-waist')));
+      var neck = Math.max(20, hm.toCm(val('f-neck')));
+      var hip = Math.max(50, hm.toCm(val('f-hip')));
+      var kg = hm.kg;
       var bf = 0;
       if (sex === 'm') {
         bf = 495 / (1.0324 - 0.19077 * Math.log10(Math.max(1, waist - neck)) + 0.15456 * Math.log10(h)) - 450;
@@ -1279,19 +1754,53 @@
       bf = Math.max(3, Math.min(60, bf));
       var fatMass = kg * (bf / 100);
       var leanMass = Math.max(0, kg - fatMass);
+
+      // ACE (American Council on Exercise) category rating: clear good vs excess label
+      var cat = '', tone = 'good', healthyRange = '', advice = '';
+      if (sex === 'm') {
+        healthyRange = '10% – 20% (Athletic / Fitness: good)';
+        if (bf < 6) { cat = 'Essential Fat (Very Low)'; tone = 'warn'; advice = 'Body fat under 6% is very low and hard to sustain safely. Ensure adequate nutrition and recovery.'; }
+        else if (bf < 14) { cat = 'Good — Athletic Range'; tone = 'good'; advice = 'Lean, athletic level with strong metabolic health markers for most adult men.'; }
+        else if (bf < 18) { cat = 'Good — Fitness Range'; tone = 'good'; advice = 'Healthy, sustainable fitness level. Maintain strength training, protein, and daily steps.'; }
+        else if (bf < 25) { cat = 'Average — Acceptable'; tone = 'info'; advice = 'Within normal adult ranges, though dropping toward 15%–20% improves definition and energy.'; }
+        else { cat = 'Above Recommended (Excess Fat)'; tone = 'bad'; advice = 'Higher body fat raises long-term health risk. A gradual 300–500 kcal daily deficit with resistance training works best.'; }
+      } else {
+        healthyRange = '18% – 28% (Athletic / Fitness: good)';
+        if (bf < 14) { cat = 'Essential Fat (Very Low)'; tone = 'warn'; advice = 'Body fat under 14% is very low for women and can affect hormones and energy. Avoid going lower without medical guidance.'; }
+        else if (bf < 21) { cat = 'Good — Athletic Range'; tone = 'good'; advice = 'Lean, athletic level with strong fitness and metabolic markers.'; }
+        else if (bf < 25) { cat = 'Good — Fitness Range'; tone = 'good'; advice = 'Healthy, sustainable fitness range for adult women. Keep up balanced nutrition and strength work.'; }
+        else if (bf < 32) { cat = 'Average — Acceptable'; tone = 'info'; advice = 'Within typical adult ranges. Focusing on protein, fiber, and 8,000+ daily steps can trim excess fat steadily.'; }
+        else { cat = 'Above Recommended (Excess Fat)'; tone = 'bad'; advice = 'Higher body fat increases cardiometabolic strain. Aim for steady, sustainable fat loss rather than crash dieting.'; }
+      }
+
+      var waistHint = sex === 'm'
+        ? 'Waist: measure horizontally right at your navel (belly button) while relaxed after a normal exhale.'
+        : 'Waist: measure the narrowest part of your torso above the navel. Hip: widest point across the glutes.';
       return {
         label: 'Estimated body fat percentage',
         big: fmtNum(bf, 1) + '%',
+        status: { text: cat, tone: tone },
         segments: [
           { name: 'Lean mass', val: leanMass },
           { name: 'Fat mass', val: fatMass }
         ],
         rows: [
+          ['Category rating', cat],
+          ['Healthy target (' + (sex === 'm' ? 'Men' : 'Women') + ')', healthyRange],
           ['Fat mass', fmtNum(fatMass, 1) + ' kg (' + fmtNum(fatMass * 2.20462, 1) + ' lb)'],
           ['Lean body mass', fmtNum(leanMass, 1) + ' kg (' + fmtNum(leanMass * 2.20462, 1) + ' lb)'],
-          ['Formula used', 'U.S. Navy circumference method']
+          ['Formula used', 'U.S. Navy tape-measure method']
         ],
-        note: 'Measure around the narrowest neck, navel waist, and widest hip (women) for best accuracy.'
+        note: 'Measure on bare skin with a flexible tape flat against the body — snug, not digging in.',
+        guidance: {
+          title: 'How to measure accurately & next steps',
+          tone: tone,
+          items: [
+            advice,
+            waistHint,
+            'Neck: measure just below the larynx (Adam’s apple) with the tape sloping slightly downward in front.'
+          ]
+        }
       };
     },
 
@@ -1461,7 +1970,8 @@
       var goal = val('f-goal');
       var cur = val('f-cur');
       var yrs = Math.max(0.25, val('f-years'));
-      var rate = val('f-rate') / 100 / 12;
+      var ratePct = val('f-rate');
+      var rate = ratePct / 100 / 12;
       var n = Math.round(yrs * 12);
       var fvCur = cur * Math.pow(1 + rate, n);
       var gap = Math.max(0, goal - fvCur);
@@ -1469,6 +1979,10 @@
       return {
         label: 'Required monthly savings',
         big: fmtCur(monthly),
+        status: {
+          text: gap <= 0 ? 'Goal already covered!' : 'Target reached in ' + yrs + ' yrs',
+          tone: gap <= 0 ? 'good' : 'info'
+        },
         segments: [
           { name: 'Existing + growth', val: Math.min(goal, fvCur) },
           { name: 'New deposits', val: monthly * n }
@@ -1478,7 +1992,8 @@
           ['Projected value of current savings', fmtCur(fvCur)],
           ['Total new deposits needed', fmtCur(monthly * n)]
         ],
-        note: 'Automating monthly transfers helps keep your savings target on track.'
+        note: 'Automating monthly transfers helps keep your savings target on track.',
+        guidance: investGuidance(ratePct)
       };
     },
 
@@ -2025,7 +2540,16 @@
           ['From exercise sweat', '+' + fmtNum(exL, 2) + ' L'],
           ['Climate & status buffer', '+' + fmtNum(bonusL, 2) + ' L']
         ],
-        note: 'About 20% of daily fluids normally come from water-rich foods like fruits and soups.'
+        note: 'About 20% of daily fluids normally come from water-rich foods like fruits and soups.',
+        guidance: {
+          title: 'Simple daily hydration habits',
+          tone: 'info',
+          items: [
+            'Keep a 500 ml bottle nearby and drink one full glass after waking and before each meal.',
+            'Pale yellow urine generally signals good hydration; dark yellow means add water.',
+            'During heavy sweating or hot weather (> 30°C / 86°F), include electrolytes alongside water.'
+          ]
+        }
       };
     },
 
@@ -2091,6 +2615,531 @@
           ['Tip per person', fmtCur2(tip / ppl)]
         ],
         note: 'Tap WhatsApp below to send the itemized per-person total to your group chat.'
+      };
+    },
+
+    // === 6 NEW GLOBAL CALCULATORS (v4.0) ===
+    'discount': function () {
+      var orig = Math.max(0, val('f-orig'));
+      var d1 = Math.max(0, Math.min(100, val('f-disc1'))) / 100;
+      var d2 = Math.max(0, Math.min(100, val('f-disc2'))) / 100;
+      var taxPct = Math.max(0, Math.min(100, val('f-tax'))) / 100;
+      var afterD1 = orig * (1 - d1);
+      var afterD2 = afterD1 * (1 - d2);
+      var saved = Math.max(0, orig - afterD2);
+      var effPct = orig > 0 ? (saved / orig) * 100 : 0;
+      var tax = afterD2 * taxPct;
+      var finalPrice = afterD2 + tax;
+      return {
+        label: 'Final price after discounts' + (taxPct > 0 ? ' + tax' : ''),
+        big: fmtCur2(finalPrice),
+        status: {
+          text: 'You save ' + fmtCur2(saved) + ' (' + fmtNum(effPct, 1) + '% off)',
+          tone: saved > 0 ? 'good' : 'info'
+        },
+        segments: [
+          { name: 'Final subtotal', val: Math.max(0.01, afterD2) },
+          { name: 'Discount saved', val: Math.max(0.01, saved) },
+          { name: 'Sales tax / VAT', val: Math.max(0.001, tax) }
+        ],
+        rows: [
+          ['Original price', fmtCur2(orig)],
+          ['After 1st discount (' + fmtNum(d1 * 100, 1) + '%)', fmtCur2(afterD1)],
+          ['After extra discount (' + fmtNum(d2 * 100, 1) + '%)', fmtCur2(afterD2)],
+          ['Total saved', fmtCur2(saved) + ' (' + fmtNum(effPct, 1) + '%)'],
+          ['Tax / VAT (' + fmtNum(taxPct * 100, 1) + '%)', fmtCur2(tax)]
+        ],
+        note: 'Stacked discounts apply sequentially, not added directly (e.g., 20% + 10% = 28% off).',
+        guidance: {
+          title: 'Smart deal check',
+          tone: effPct >= 25 ? 'good' : 'info',
+          items: [
+            d2 > 0
+              ? 'Stacked ' + fmtNum(d1 * 100, 0) + '% + extra ' + fmtNum(d2 * 100, 0) + '% equals a true ' + fmtNum(effPct, 1) + '% discount, not ' + fmtNum((d1 + d2) * 100, 0) + '%.'
+              : 'Use the Extra Discount box when stacking a coupon, promo code, or loyalty card on top of a sale.',
+            'Remember to compare total out-the-door price including tax/VAT and shipping.'
+          ]
+        }
+      };
+    },
+
+    'ideal-weight': function () {
+      var sex = strVal('f-sex') || 'm';
+      var hm = getHealthMetrics();
+      var cm = hm.cm;
+      var inches = hm.inches;
+      var over5ft = Math.max(0, inches - 60);
+      var devine = (sex === 'm' ? 50.0 : 45.5) + 2.3 * over5ft;
+      var robinson = (sex === 'm' ? 52.0 : 49.0) + (sex === 'm' ? 1.9 : 1.7) * over5ft;
+      var miller = (sex === 'm' ? 56.2 : 53.1) + (sex === 'm' ? 1.41 : 1.36) * over5ft;
+      var hamwi = (sex === 'm' ? 48.0 : 45.5) + (sex === 'm' ? 2.7 : 2.2) * over5ft;
+      var m = cm / 100;
+      var whoLo = 18.5 * m * m, whoHi = 24.9 * m * m;
+      var avg = (devine + robinson + miller + hamwi) / 4;
+      var showLb = hm.isImp;
+      var fmtW = function (kg) {
+        return showLb
+          ? fmtNum(kg * 2.20462, 1) + ' lb (' + fmtNum(kg, 1) + ' kg)'
+          : fmtNum(kg, 1) + ' kg (' + fmtNum(kg * 2.20462, 1) + ' lb)';
+      };
+      return {
+        label: 'Estimated ideal body weight range',
+        big: showLb ? (fmtNum(avg * 2.20462, 1) + ' lb') : (fmtNum(avg, 1) + ' kg'),
+        status: {
+          text: 'WHO healthy band: ' + (showLb ? (fmtNum(whoLo * 2.20462, 0) + '–' + fmtNum(whoHi * 2.20462, 0) + ' lb') : (fmtNum(whoLo, 1) + '–' + fmtNum(whoHi, 1) + ' kg')),
+          tone: 'good'
+        },
+        segments: [
+          { name: 'WHO min', val: whoLo },
+          { name: 'Healthy spread', val: Math.max(0.5, whoHi - whoLo) }
+        ],
+        rows: [
+          ['WHO healthy BMI range', fmtW(whoLo).split(' (')[0] + ' – ' + fmtW(whoHi).split(' (')[0]],
+          ['Devine formula (1974)', fmtW(devine)],
+          ['Robinson formula (1983)', fmtW(robinson)],
+          ['Miller formula (1983)', fmtW(miller)],
+          ['Hamwi formula (1964)', fmtW(hamwi)]
+        ],
+        note: 'Classic formulas give reference midpoints — muscular athletes often sit comfortably above these figures.',
+        guidance: {
+          title: 'How to interpret your healthy range',
+          tone: 'info',
+          items: [
+            'Aim for the broader WHO healthy band rather than one rigid number — bone frame and muscle mass naturally shift where you feel best.',
+            'Pair scale weight with waist size and Body Fat % to confirm changes come from fat rather than muscle.',
+            'Target 0.25–0.75 kg (0.5–1.5 lb) per week for sustainable weight adjustments.'
+          ]
+        }
+      };
+    },
+
+    'macro': function () {
+      var sex = strVal('f-sex') || 'm';
+      var age = Math.max(12, val('f-age'));
+      var hm = getHealthMetrics();
+      var act = parseFloat(strVal('f-act')) || 1.55;
+      var goal = strVal('f-goal') || 'cut';
+      var bmr = 10 * hm.kg + 6.25 * hm.cm - 5 * age + (sex === 'm' ? 5 : -161);
+      var tdee = bmr * act;
+      var presets = {
+        cut:      { name: 'Fat Loss (−450 kcal)', adj: -450, p: 0.35, c: 0.35, f: 0.30, tip: 'Higher protein (35%) protects muscle while a moderate deficit drives steady fat loss.' },
+        maintain: { name: 'Maintenance',          adj: 0,    p: 0.30, c: 0.40, f: 0.30, tip: 'Balanced split to support steady training energy, recovery, and stable weight.' },
+        gain:     { name: 'Lean Gain (+275 kcal)',adj: 275,  p: 0.28, c: 0.47, f: 0.25, tip: 'Extra carbs fuel workouts and muscle building while keeping fat gain modest.' },
+        lowcarb:  { name: 'Low-Carb Cut',         adj: -300, p: 0.35, c: 0.20, f: 0.45, tip: 'Reduced carbohydrates paired with protein and healthy fats to curb hunger.' }
+      };
+      var pr = presets[goal] || presets.cut;
+      var targetKcal = Math.max(1200, tdee + pr.adj);
+      var pG = (targetKcal * pr.p) / 4;
+      var cG = (targetKcal * pr.c) / 4;
+      var fG = (targetKcal * pr.f) / 9;
+      return {
+        label: 'Daily calories (' + pr.name + ')',
+        big: fmtNum(targetKcal, 0) + ' kcal',
+        status: {
+          text: Math.round(pG) + 'g P · ' + Math.round(cG) + 'g C · ' + Math.round(fG) + 'g F',
+          tone: 'good'
+        },
+        segments: [
+          { name: 'Protein', val: pG * 4 },
+          { name: 'Carbs', val: cG * 4 },
+          { name: 'Fat', val: fG * 9 }
+        ],
+        rows: [
+          ['Protein (' + Math.round(pr.p * 100) + '%)', fmtNum(pG, 0) + ' g / day (' + fmtNum(pG * 4, 0) + ' kcal)'],
+          ['Carbohydrates (' + Math.round(pr.c * 100) + '%)', fmtNum(cG, 0) + ' g / day (' + fmtNum(cG * 4, 0) + ' kcal)'],
+          ['Healthy Fats (' + Math.round(pr.f * 100) + '%)', fmtNum(fG, 0) + ' g / day (' + fmtNum(fG * 9, 0) + ' kcal)'],
+          ['Maintenance TDEE', fmtNum(tdee, 0) + ' kcal / day'],
+          ['Protein per meal (3 meals)', '~' + fmtNum(pG / 3, 0) + ' g per meal']
+        ],
+        note: 'Calculated with Mifflin-St Jeor BMR (4 kcal/g protein & carbs, 9 kcal/g fat).',
+        guidance: {
+          title: 'Easy plate-building tips',
+          tone: 'info',
+          items: [
+            pr.tip,
+            'Hit your protein number first with lean meats, eggs, fish, Greek yogurt, tofu, or legumes.',
+            'Aim for 25–35 g of fiber daily from vegetables, oats, berries, and beans.'
+          ]
+        }
+      };
+    },
+
+    'debt-payoff': function () {
+      var strat = strVal('f-strat') || 'avalanche';
+      var extra = Math.max(0, val('f-extra'));
+      var raw = [
+        { name: 'Debt 1', bal: Math.max(0, val('f-d1-bal')), apr: Math.max(0, val('f-d1-apr')), min: Math.max(0, val('f-d1-min')) },
+        { name: 'Debt 2', bal: Math.max(0, val('f-d2-bal')), apr: Math.max(0, val('f-d2-apr')), min: Math.max(0, val('f-d2-min')) },
+        { name: 'Debt 3', bal: Math.max(0, val('f-d3-bal')), apr: Math.max(0, val('f-d3-apr')), min: Math.max(0, val('f-d3-min')) }
+      ].filter(function (d) { return d.bal > 0; });
+      if (!raw.length) {
+        return { label: 'Debt-free!', big: fmtCur(0), status: { text: 'Enter a balance to plan payoff', tone: 'good' }, rows: [], note: 'Add one or more balances with APR and minimum payment.' };
+      }
+      function sim(mode) {
+        var list = raw.map(function (d) { return { name: d.name, bal: d.bal, apr: d.apr / 100 / 12, min: Math.max(1, d.min) }; });
+        var totalMin = list.reduce(function (s, d) { return s + d.min; }, 0);
+        var budget = totalMin + extra;
+        var months = 0, interest = 0;
+        var maxM = 600;
+        while (months < maxM && list.some(function (d) { return d.bal > 0.01; })) {
+          months++;
+          var avail = budget;
+          list.forEach(function (d) {
+            if (d.bal <= 0.01) return;
+            var intr = d.bal * d.apr;
+            interest += intr;
+            d.bal += intr;
+            var pay = Math.min(d.bal, d.min);
+            d.bal -= pay;
+            avail -= pay;
+          });
+          if (avail > 0.01) {
+            var order = list.filter(function (d) { return d.bal > 0.01; }).sort(function (a, b) {
+              return mode === 'avalanche' ? (b.apr - a.apr) : (a.bal - b.bal);
+            });
+            for (var i = 0; i < order.length && avail > 0.01; i++) {
+              var pay2 = Math.min(order[i].bal, avail);
+              order[i].bal -= pay2;
+              avail -= pay2;
+            }
+          }
+        }
+        return { months: months, interest: interest, paidOff: months < maxM, budget: budget };
+      }
+      var av = sim('avalanche');
+      var sn = sim('snowball');
+      var active = strat === 'avalanche' ? av : sn;
+      var other = strat === 'avalanche' ? sn : av;
+      var totalDebt = raw.reduce(function (s, d) { return s + d.bal; }, 0);
+      var intDiff = sn.interest - av.interest;
+      var fmtDur = function (mo, ok) {
+        if (!ok) return '50+ years';
+        var y = Math.floor(mo / 12), r = mo % 12;
+        return y > 0 ? (y + ' yr' + (y === 1 ? '' : 's') + (r > 0 ? ' ' + r + ' mo' : '')) : (r + ' mo');
+      };
+      var payoffDate = active.paidOff ? new Date(new Date().getFullYear(), new Date().getMonth() + active.months, 1).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '50+ yrs';
+      return {
+        label: (strat === 'avalanche' ? 'Debt Avalanche' : 'Debt Snowball') + ' debt-free timeline',
+        big: fmtDur(active.months, active.paidOff),
+        status: {
+          text: active.paidOff ? ('Est. debt-free by ' + payoffDate) : 'Increase monthly payment to clear balance',
+          tone: active.paidOff ? 'good' : 'warn'
+        },
+        segments: [
+          { name: 'Principal', val: totalDebt },
+          { name: 'Total interest', val: Math.max(0.01, active.interest) }
+        ],
+        rows: [
+          ['Total starting debt', fmtCur(totalDebt)],
+          ['Monthly budget (mins + extra)', fmtCur(active.budget)],
+          ['Total interest (' + (strat === 'avalanche' ? 'Avalanche' : 'Snowball') + ')', fmtCur(active.interest)],
+          ['Comparison (' + (strat === 'avalanche' ? 'Snowball' : 'Avalanche') + ')', fmtDur(other.months, other.paidOff) + ' · ' + fmtCur(other.interest) + ' int.'],
+          ['Avalanche interest savings', intDiff > 1 ? fmtCur(intDiff) : fmtCur(0)]
+        ],
+        note: 'Rolled-over payments automatically apply each cleared debt’s minimum to the next priority balance.',
+        guidance: {
+          title: 'Which payoff strategy fits you best?',
+          tone: 'info',
+          items: [
+            intDiff > 25
+              ? 'Debt Avalanche saves ~' + fmtCur(intDiff) + ' more in interest by wiping out the highest APR balance first.'
+              : 'Both strategies cost nearly the same in interest — choose whichever keeps you motivated.',
+            'Debt Snowball clears the smallest balance first, delivering quick psychological wins to free up cash flow.',
+            'Once your debts are paid off, redirect the ' + fmtCur(active.budget) + '/mo payment straight into emergency savings or index investing.'
+          ]
+        }
+      };
+    },
+
+    'pace': function () {
+      var unit = strVal('f-punit') || 'km';
+      var dist = Math.max(0.01, val('f-dist'));
+      var totalSec = Math.max(1, val('f-hr') * 3600 + val('f-min') * 60 + val('f-sec'));
+      var km = unit === 'mi' ? dist * 1.609344 : dist;
+      var mi = km / 1.609344;
+      var secPerKm = totalSec / km;
+      var secPerMi = totalSec / mi;
+      var kmh = km / (totalSec / 3600);
+      var mph = mi / (totalSec / 3600);
+      function fmtPace(s) {
+        var m = Math.floor(s / 60), r = Math.round(s % 60);
+        if (r === 60) { m++; r = 0; }
+        return m + ':' + (r < 10 ? '0' : '') + r;
+      }
+      function fmtClock(s) {
+        s = Math.round(s);
+        var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+        return (h > 0 ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (r < 10 ? '0' : '') + r;
+      }
+      // Riegel formula prediction: T2 = T1 * (D2/D1)^1.06
+      var pred = function (dKm) { return totalSec * Math.pow(dKm / km, 1.06); };
+      var primary = unit === 'mi' ? (fmtPace(secPerMi) + ' /mi') : (fmtPace(secPerKm) + ' /km');
+      var zone = secPerKm < 270 ? 'Fast / Race effort' : secPerKm < 345 ? 'Moderate Tempo / Steady' : 'Comfortable / Aerobic base';
+      return {
+        label: 'Average running pace',
+        big: primary,
+        status: { text: zone, tone: 'good' },
+        segments: [
+          { name: 'Speed (km/h)', val: Math.max(0.5, kmh) },
+          { name: 'Pace factor', val: Math.max(0.5, secPerKm / 60) }
+        ],
+        rows: [
+          ['Pace per kilometer', fmtPace(secPerKm) + ' min/km'],
+          ['Pace per mile', fmtPace(secPerMi) + ' min/mi'],
+          ['Average speed', fmtNum(kmh, 2) + ' km/h (' + fmtNum(mph, 2) + ' mph)'],
+          ['Est. 5K / 10K finish', fmtClock(pred(5)) + ' / ' + fmtClock(pred(10))],
+          ['Est. Half / Full Marathon', fmtClock(pred(21.0975)) + ' / ' + fmtClock(pred(42.195))]
+        ],
+        note: 'Race time predictions use Pete Riegel’s endurance formula (exponent 1.06).',
+        guidance: {
+          title: 'Training pacing tip',
+          tone: 'info',
+          items: [
+            'Most runners build speed safely by keeping ~80% of weekly distance at an easy, conversational pace and ~20% faster.',
+            'Marathon predictions assume specific endurance training and fueling over 12+ weeks.',
+            'Start races slightly slower than your average target pace to avoid hitting the wall late.'
+          ]
+        }
+      };
+    },
+
+    'aspect-ratio': function () {
+      var ow = Math.max(1, Math.round(val('f-ow')));
+      var oh = Math.max(1, Math.round(val('f-oh')));
+      var nw = Math.max(1, Math.round(val('f-nw')));
+      function gcd(a, b) {
+        a = Math.abs(a); b = Math.abs(b);
+        while (b) { var t = a % b; a = b; b = t; }
+        return a || 1;
+      }
+      var g = gcd(ow, oh);
+      var rw = ow / g, rh = oh / g;
+      var nh = Math.max(1, Math.round((nw * oh) / ow));
+      var mp = (nw * nh) / 1e6;
+      var orient = nw > nh ? 'Landscape (Wide)' : nw < nh ? 'Portrait (Vertical)' : 'Square (1:1)';
+      var decimal = ow / oh;
+      return {
+        label: 'Locked resize dimensions',
+        big: fmtNum(nw, 0) + ' × ' + fmtNum(nh, 0) + ' px',
+        status: { text: 'Ratio ' + rw + ':' + rh + ' · ' + orient, tone: 'info' },
+        segments: [
+          { name: 'Width (' + rw + ')', val: rw },
+          { name: 'Height (' + rh + ')', val: rh }
+        ],
+        rows: [
+          ['Simplified ratio', rw + ' : ' + rh + ' (' + fmtNum(decimal, 3) + ':1)'],
+          ['Original size', fmtNum(ow, 0) + ' × ' + fmtNum(oh, 0) + ' px'],
+          ['New megapixels', fmtNum(mp, 2) + ' MP'],
+          ['Orientation', orient],
+          ['Scaled CSS padding-top', fmtNum((oh / ow) * 100, 2) + '%']
+        ],
+        note: 'Exact proportional scaling keeps images and video frames free of stretching or clipping.',
+        guidance: {
+          title: 'Common platform ratios at a glance',
+          tone: 'info',
+          items: [
+            '16:9 (1920×1080 or 3840×2160) — YouTube, widescreen video, slides.',
+            '9:16 (1080×1920) — Reels, TikTok, YouTube Shorts, mobile stories.',
+            '4:5 (1080×1350) — Instagram feed portraits for maximum mobile screen area.'
+          ],
+          disclaimer: 'Exact proportional math. Always export even pixel dimensions for H.264/H.265 video codecs.'
+        }
+      };
+    },
+
+    // === 4 MORE FLAGSHIP GLOBAL CALCULATORS (50 TOTAL) ===
+    'inflation': function () {
+      var amt = Math.max(0, val('f-amount'));
+      var ratePct = Math.max(0, val('f-inf-rate'));
+      var r = ratePct / 100;
+      var yrs = Math.max(1, Math.round(val('f-inf-yrs')));
+      var futureCost = amt * Math.pow(1 + r, yrs);
+      var realPower = amt / Math.pow(1 + r, yrs);
+      var cumPct = (Math.pow(1 + r, yrs) - 1) * 100;
+      var lossPct = amt > 0 ? ((amt - realPower) / amt) * 100 : 0;
+      var rStr = fmtNum(ratePct, 1) + '%';
+      return {
+        label: 'Equivalent cost after ' + yrs + ' yrs (at ' + rStr + '/yr)',
+        big: fmtCur(futureCost),
+        status: {
+          text: 'Cash loses ~' + fmtNum(lossPct, 1) + '% buying power',
+          tone: lossPct >= 40 ? 'warn' : 'info'
+        },
+        segments: [
+          { name: 'Real value left', val: Math.max(0.01, realPower) },
+          { name: 'Inflation erosion', val: Math.max(0.01, amt - realPower) }
+        ],
+        rows: [
+          ['Amount today', fmtCur(amt)],
+          ['Future cost for same goods', fmtCur(futureCost)],
+          ['Today’s buying power of idle cash', fmtCur(realPower)],
+          ['Total cumulative inflation', '+' + fmtNum(cumPct, 1) + '%'],
+          ['Est. years for prices to double', ratePct > 0 ? fmtNum(72 / ratePct, 1) + ' yrs (Rule of 72)' : '—']
+        ],
+        note: 'Shows how steady inflation affects everyday purchasing power over time.',
+        guidance: {
+          title: 'Context for ' + rStr + ' annual inflation',
+          tone: ratePct > 5 ? 'warn' : 'info',
+          items: [
+            ratePct <= 3.5
+              ? 'Over the past decade in many major economies, headline inflation has frequently hovered in the 2%–3.5% range.'
+              : 'Rates around ' + rStr + ' mirror elevated 2–3 year inflation spikes seen during recent global supply shocks—very punishing for idle cash.',
+            'To maintain buying power after taxes, compare options in our Compound Interest or SIP calculators against this ' + rStr + ' hurdle rate.'
+          ],
+          disclaimer: 'Not guaranteed: This ' + rStr + ' figure is a planning assumption informed by historical 2–3 year and 10-year CPI records. Actual future inflation fluctuates unpredictably and cannot be guaranteed.'
+        }
+      };
+    },
+
+    'break-even': function () {
+      var fixed = Math.max(0, val('f-fixed'));
+      var price = Math.max(0, val('f-price'));
+      var vc = Math.max(0, val('f-var'));
+      var targetProfit = Math.max(0, val('f-target-profit'));
+      var cm = price - vc;
+      if (cm <= 0) {
+        return {
+          label: 'Negative or zero contribution margin',
+          big: 'Price ≤ Cost',
+          status: { text: 'Cannot break even — adjust pricing or cost', tone: 'bad' },
+          segments: [{ name: 'Variable cost', val: Math.max(1, vc) }],
+          rows: [
+            ['Selling price per unit', fmtCur2(price)],
+            ['Variable cost per unit', fmtCur2(vc)],
+            ['Contribution margin', fmtCur2(cm)]
+          ],
+          note: 'Raise your selling price above variable cost per unit to achieve a positive margin.',
+          guidance: {
+            title: 'Immediate action needed',
+            tone: 'bad',
+            items: [
+              'Every unit sold at or below variable cost loses money before paying fixed rent, salaries, or overhead.',
+              'Re-check supplier costs, shipping fees, and pricing tiers.'
+            ],
+            disclaimer: 'Planning estimate based on entered unit economics; actual business profit depends on real demand, overhead, returns, and taxes and is not guaranteed.'
+          }
+        };
+      }
+      var cmRatio = price > 0 ? (cm / price) * 100 : 0;
+      var beUnits = fixed / cm;
+      var beRev = beUnits * price;
+      var goalUnits = (fixed + targetProfit) / cm;
+      return {
+        label: 'Units needed to break even / month',
+        big: fmtNum(Math.ceil(beUnits), 0) + ' units',
+        status: {
+          text: fmtCur(beRev) + ' revenue · ' + fmtNum(cmRatio, 1) + '% margin',
+          tone: cmRatio >= 40 ? 'good' : 'info'
+        },
+        segments: [
+          { name: 'Variable cost', val: Math.max(0.01, vc) },
+          { name: 'Contribution margin', val: Math.max(0.01, cm) }
+        ],
+        rows: [
+          ['Break-even revenue', fmtCur(beRev)],
+          ['Contribution margin / unit', fmtCur2(cm) + ' (' + fmtNum(cmRatio, 1) + '%)'],
+          ['Units for ' + fmtCur(targetProfit) + ' profit', fmtNum(Math.ceil(goalUnits), 0) + ' units'],
+          ['Revenue for target profit', fmtCur(Math.ceil(goalUnits) * price)]
+        ],
+        note: 'Fixed costs are covered once cumulative contribution margin matches monthly overhead.',
+        guidance: {
+          title: 'How to lower your break-even point',
+          tone: cmRatio >= 40 ? 'good' : 'info',
+          items: [
+            'Lowering variable cost or raising price per unit directly expands your ' + fmtCur2(cm) + ' contribution margin.',
+            'Review actual past 3–12 months of returns, ad spend, and seasonality before committing to large inventory orders.'
+          ],
+          disclaimer: 'Not guaranteed: Break-even math assumes constant prices, fixed overhead, and steady demand. Real business revenue and profit fluctuate and are never guaranteed.'
+        }
+      };
+    },
+
+    'ovulation': function () {
+      var lmpIso = strVal('f-lmp') || todayLocalISO();
+      var cycle = Math.max(21, Math.min(40, Math.round(val('f-cycle-len') || 28)));
+      var pLen = Math.max(2, Math.min(10, Math.round(val('f-period-len') || 5)));
+      var nextIso = addLocalDays(lmpIso, cycle);
+      var ovIso = addLocalDays(lmpIso, cycle - 14);
+      var fertStartIso = addLocalDays(ovIso, -5);
+      var fmtShort = function (iso) {
+        var d = parseLocalDate(iso);
+        return d ? d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : '—';
+      };
+      var ovDayNum = Math.max(1, cycle - 14);
+      var lutealDays = 14;
+      return {
+        label: 'Estimated peak ovulation day',
+        big: fmtShort(ovIso),
+        status: {
+          text: 'Fertile window: ' + fmtShort(fertStartIso).replace(/^[A-Za-z]+, /, '') + ' – ' + fmtShort(ovIso).replace(/^[A-Za-z]+, /, ''),
+          tone: 'good'
+        },
+        segments: [
+          { name: 'Follicular phase', val: Math.max(1, ovDayNum) },
+          { name: 'Luteal phase', val: lutealDays }
+        ],
+        rows: [
+          ['6-day fertile window', fmtShort(fertStartIso) + ' → ' + fmtShort(ovIso)],
+          ['Estimated cycle day', 'Day ' + ovDayNum + ' of ' + cycle],
+          ['Next period estimate', fmtShort(nextIso)],
+          ['Period duration entered', pLen + ' days']
+        ],
+        note: 'Assumes an average 14-day luteal phase before the start of your next period.',
+        guidance: {
+          title: 'Understanding your estimated window',
+          tone: 'info',
+          items: [
+            'The highest likelihood window typically falls across the 2–3 days before ovulation and ovulation day itself.',
+            'Track your actual cycle over 3–6 consecutive months to refine your average cycle length.',
+            'Never rely on calendar predictions alone for contraception.'
+          ],
+          disclaimer: 'Not guaranteed / not medical advice: Based on historical average cycle lengths. Stress, travel, hormones, or illness shift ovulation timing—consult a doctor or midwife for clinical guidance.'
+        }
+      };
+    },
+
+    'paint': function () {
+      var len = Math.max(0.5, val('f-rm-len'));
+      var wid = Math.max(0.5, val('f-rm-wid'));
+      var ht = Math.max(1, val('f-rm-ht'));
+      var coats = Math.max(1, Math.round(val('f-coats') || 2));
+      var open = Math.max(0, val('f-openings'));
+      var cov = Math.max(2, val('f-coverage') || 10);
+      var price = Math.max(0, val('f-paint-price'));
+      var gross = 2 * (len + wid) * ht;
+      var net = Math.max(0, gross - open);
+      var coated = net * coats;
+      var litersRaw = coated / cov;
+      var litersBuf = litersRaw * 1.1; // 10% roller/texture buffer
+      var gal = litersBuf / 3.78541;
+      var estCost = litersBuf * price;
+      return {
+        label: 'Recommended paint (incl. 10% buffer)',
+        big: fmtNum(litersBuf, 1) + ' L',
+        status: {
+          text: fmtNum(gal, 2) + ' US gallons · Est. ' + fmtCur2(estCost),
+          tone: 'good'
+        },
+        segments: [
+          { name: 'Wall area painted', val: Math.max(0.1, net) },
+          { name: 'Openings deducted', val: Math.max(0.1, open) }
+        ],
+        rows: [
+          ['Gross wall area', fmtNum(gross, 1) + ' m² (' + fmtNum(gross * 10.7639, 0) + ' sq ft)'],
+          ['Net paintable area', fmtNum(net, 1) + ' m² (' + coats + ' coats = ' + fmtNum(coated, 1) + ' m²)'],
+          ['Base paint needed', fmtNum(litersRaw, 1) + ' L (' + fmtNum(litersBuf, 1) + ' L w/ buffer)'],
+          ['Estimated paint cost', fmtCur2(estCost)]
+        ],
+        note: 'Walls only — add (Length × Width) if painting the ceiling too.',
+        guidance: {
+          title: 'Painting prep checklist',
+          tone: 'info',
+          items: [
+            'Porous raw plaster, stucco, or dark-to-light color changes generally need an extra primer coat before topcoats.',
+            'Buy from the same manufacturer batch code so tint stays identical across every wall.'
+          ],
+          disclaimer: 'Estimate only: Actual coverage depends on wall texture, applicator type, brand formula, and painter technique. Material cost excludes primer, tools, labor, and taxes and is not guaranteed.'
+        }
       };
     }
   };
@@ -2393,12 +3442,21 @@
         if (navigator.share) {
           navigator.share({ title: document.title, text: txt, url: location.href })
             .catch(function () {
-              copyText(txt).then(function () { showToast('Result Copied!'); });
+              copyText(txt).then(function () { showToast('Full Report Copied!'); });
             });
         } else {
-          copyText(txt).then(function () { showToast('Result Copied!'); })
+          copyText(txt).then(function () { showToast('Full Report Copied!'); })
             .catch(function () { showToast('Unable to copy'); });
         }
+      });
+    }
+
+    var copyBtn = document.getElementById('btn-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var txt = window.CP_LAST_SHARE || document.title + ' ' + location.href;
+        copyText(txt).then(function () { showToast('Summary Copied to Clipboard!'); })
+          .catch(function () { showToast('Unable to copy'); });
       });
     }
 
@@ -2491,6 +3549,43 @@
       }
     }
 
+    // Aspect Ratio quick preset pills
+    var arPills = document.getElementById('ar-pills');
+    if (arPills) {
+      arPills.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-w]') : null;
+        if (!btn) return;
+        var w = btn.getAttribute('data-w'), h = btn.getAttribute('data-h');
+        var ow = document.getElementById('f-ow'), oh = document.getElementById('f-oh'), nw = document.getElementById('f-nw'), snw = document.getElementById('s-f-nw');
+        if (ow) ow.value = w;
+        if (oh) oh.value = h;
+        if (nw) nw.value = w;
+        if (snw) snw.value = w;
+        run();
+      });
+    }
+
+    // Seamless Metric <-> Imperial toggle for Health calculators + female hip field toggle on Body Fat
+    if (id === 'bmi' || id === 'tdee' || id === 'bodyfat' || id === 'ideal-weight' || id === 'macro') {
+      initHealthUnitToggle(id, form, defaults, run);
+    }
+
+    // Ovulation calculator default to Today + quick Today reset pill
+    if (id === 'ovulation') {
+      var lmpEl = document.getElementById('f-lmp');
+      var lmpBtn = document.getElementById('btn-lmp-today');
+      if (lmpEl && !lmpEl.value) {
+        lmpEl.value = addLocalDays(todayLocalISO(), -14);
+        defaults['f-lmp'] = lmpEl.value;
+      }
+      if (lmpBtn && lmpEl) {
+        lmpBtn.addEventListener('click', function () {
+          lmpEl.value = todayLocalISO();
+          run();
+        });
+      }
+    }
+
     // DST-safe local date helpers & two-way sync for Business Days / Date Duration calculators
     if (id === 'business-days' || id === 'date-diff') {
       initDateDurationSync(id, form, defaults, run);
@@ -2500,6 +3595,103 @@
     run();
     if (id === 'currency' || id === 'gold') loadLiveRates(run);
     if (id === 'gold') loadLiveMetals(run);
+  }
+
+  function initHealthUnitToggle(id, form, defaults, run) {
+    var sysInput = document.getElementById('f-unitsys');
+    var unitSeg = document.getElementById('health-unit-seg');
+    var grpCm = document.getElementById('grp-cm');
+    var grpFtIn = document.getElementById('grp-ftin');
+    var cmEl = document.getElementById('f-cm');
+    var cmSlider = document.getElementById('s-f-cm');
+    var ftEl = document.getElementById('f-ft');
+    var inEl = document.getElementById('f-in');
+    var kgEl = document.getElementById('f-kg');
+    var kgSlider = document.getElementById('s-f-kg');
+    var wgtLbl = document.getElementById('u-wgt-lbl');
+    var lenLbls = form.querySelectorAll('[data-len-lbl]');
+    var hipGrp = document.getElementById('grp-hip');
+    var sexInput = document.getElementById('f-sex');
+    var lastSys = (sysInput && sysInput.value) || 'metric';
+
+    function syncHip() {
+      if (!hipGrp || !sexInput) return;
+      hipGrp.hidden = sexInput.value !== 'f';
+    }
+    syncHip();
+    var sexSeg = form.querySelector('.seg[data-target="f-sex"]');
+    if (sexSeg && hipGrp) {
+      sexSeg.addEventListener('click', function () { setTimeout(syncHip, 0); });
+    }
+
+    function applyUnits(nextSys, convertValues) {
+      var isImp = nextSys === 'imperial';
+      if (grpCm) grpCm.hidden = isImp;
+      if (grpFtIn) grpFtIn.hidden = !isImp;
+      if (wgtLbl) wgtLbl.textContent = isImp ? 'lb' : 'kg';
+      lenLbls.forEach(function (el) { el.textContent = isImp ? 'in' : 'cm'; });
+
+      if (convertValues && nextSys !== lastSys) {
+        if (isImp) {
+          // metric -> imperial
+          if (cmEl && ftEl && inEl) {
+            var totalIn = (parseFloat(cmEl.value) || 170) / 2.54;
+            var ft = Math.floor(totalIn / 12);
+            var inc = Math.round((totalIn % 12) * 2) / 2;
+            if (inc >= 12) { ft++; inc = 0; }
+            ftEl.value = String(ft);
+            inEl.value = String(inc);
+          }
+          if (kgEl) {
+            var lbVal = Math.round((parseFloat(kgEl.value) || 70) * 2.20462);
+            kgEl.value = String(lbVal);
+            if (kgSlider) { kgSlider.min = '66'; kgSlider.max = '360'; kgSlider.value = String(lbVal); }
+          }
+          ['f-waist', 'f-neck', 'f-hip'].forEach(function (fid) {
+            var el = document.getElementById(fid);
+            if (el) el.value = String(Math.round(((parseFloat(el.value) || 0) / 2.54) * 10) / 10);
+          });
+        } else {
+          // imperial -> metric
+          if (cmEl && ftEl && inEl) {
+            var cVal = Math.round(((parseFloat(ftEl.value) || 5) * 12 + (parseFloat(inEl.value) || 8)) * 2.54);
+            cmEl.value = String(cVal);
+            if (cmSlider) cmSlider.value = String(cVal);
+          }
+          if (kgEl) {
+            var kVal = Math.round((parseFloat(kgEl.value) || 154) * 0.45359237);
+            kgEl.value = String(kVal);
+            if (kgSlider) { kgSlider.min = '30'; kgSlider.max = '160'; kgSlider.value = String(kVal); }
+          }
+          ['f-waist', 'f-neck', 'f-hip'].forEach(function (fid) {
+            var el = document.getElementById(fid);
+            if (el) el.value = String(Math.round(((parseFloat(el.value) || 0) * 2.54) * 10) / 10);
+          });
+        }
+      }
+      lastSys = nextSys;
+    }
+
+    if (unitSeg && sysInput) {
+      unitSeg.addEventListener('click', function () {
+        setTimeout(function () {
+          applyUnits(sysInput.value || 'metric', true);
+          run();
+        }, 0);
+      });
+    }
+    var resetBtn = document.getElementById('btn-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        setTimeout(function () {
+          lastSys = 'metric';
+          if (kgSlider) { kgSlider.min = '30'; kgSlider.max = '160'; }
+          applyUnits(sysInput ? (sysInput.value || 'metric') : 'metric', false);
+          syncHip();
+          run();
+        }, 0);
+      });
+    }
   }
 
   function todayLocalISO() {
