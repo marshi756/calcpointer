@@ -214,6 +214,11 @@
       "permanent": true
     },
     {
+      "source": "/end-of-service-calculator.html",
+      "destination": "/global-severance-calculator.html",
+      "permanent": true
+    },
+    {
       "source": "/saudi-end-of-service-calculator.html",
       "destination": "/global-severance-calculator.html",
       "permanent": true

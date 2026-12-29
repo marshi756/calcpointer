@@ -338,6 +338,7 @@
     lsSet('cp_cur_sym', co.sym);
     syncCountryButton();
     syncCurrencyAffixes();
+    if (window.CP_ON_COUNTRY_CHANGE) window.CP_ON_COUNTRY_CHANGE(co);
     if (window.CP_RECALC) window.CP_RECALC();
     showToast(co.flag + ' ' + co.name + ' (' + co.cur + ')');
   }
@@ -564,21 +565,39 @@
 
   function initCalcCurrencyOverride() {
     var btn = document.getElementById('calc-cur-override');
-    if (!btn) return;
-    syncCurrencyButton('calc-cur', getCur());
-    btn.addEventListener('click', function () {
-      if (!currencyPickerAPI) return;
-      currencyPickerAPI.open({
-        title: 'Select Calculation Currency',
-        selected: getCur(),
-        trigger: btn,
-        onSelect: function (code) {
-          lsSet('cp_cur', code);
-          lsSet('cp_cur_sym', getCurSym(code));
-          syncCurrencyAffixes();
-          if (window.CP_RECALC) window.CP_RECALC();
-          showToast(getCurFlag(code) + ' ' + code + ' — ' + getCurName(code));
-        }
+    if (btn) {
+      syncCurrencyButton('calc-cur', getCur());
+      btn.addEventListener('click', function () {
+        if (!currencyPickerAPI) return;
+        currencyPickerAPI.open({
+          title: 'Select Calculation Currency',
+          selected: getCur(),
+          trigger: btn,
+          onSelect: function (code) {
+            lsSet('cp_cur', code);
+            lsSet('cp_cur_sym', getCurSym(code));
+            syncCurrencyAffixes();
+            if (window.CP_RECALC) window.CP_RECALC();
+            showToast(getCurFlag(code) + ' ' + code + ' — ' + getCurName(code));
+          }
+        });
+      });
+    }
+    document.querySelectorAll('[data-cur-picker]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        if (!currencyPickerAPI) return;
+        currencyPickerAPI.open({
+          title: 'Choose Currency',
+          selected: getCur(),
+          trigger: chip,
+          onSelect: function (code) {
+            lsSet('cp_cur', code);
+            lsSet('cp_cur_sym', getCurSym(code));
+            syncCurrencyAffixes();
+            if (window.CP_RECALC) window.CP_RECALC();
+            showToast(getCurFlag(code) + ' ' + code + ' — ' + getCurName(code));
+          }
+        });
       });
     });
   }
@@ -708,25 +727,54 @@
     if (!wrap || !grid) return;
     var cards = [].slice.call(grid.querySelectorAll('.tool-card'));
 
-    input.addEventListener('input', function () {
-      var q = input.value.trim().toLowerCase();
+    function normSearch(s) {
+      return (s || '').toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function runSearch() {
+      var q = normSearch(input.value);
       if (!q) {
         wrap.hidden = true;
         if (mainDir) mainDir.hidden = false;
         if (none) none.hidden = true;
-        return;
+        return [];
       }
-      var n = 0;
+      var tokens = q.split(' ').filter(Boolean);
+      var matches = [];
       cards.forEach(function (card) {
-        var k = card.getAttribute('data-k') || '';
-        var ok = k.indexOf(q) > -1;
+        var titleTxt = normSearch((card.querySelector('strong') || {}).textContent || '');
+        var rawK = normSearch(card.getAttribute('data-k') || '');
+        var hay = titleTxt + ' ' + rawK;
+        var ok = tokens.every(function (tok) { return hay.indexOf(tok) > -1; });
         card.hidden = !ok;
-        if (ok) n++;
+        if (ok) {
+          var score = 0;
+          if (titleTxt.indexOf(q) > -1) score += 100;
+          else if (rawK.indexOf(q) > -1) score += 40;
+          if (titleTxt.indexOf(tokens[0]) === 0) score += 20;
+          matches.push({ card: card, score: score });
+        }
       });
+      matches.sort(function (a, b) { return b.score - a.score; });
+      var frag = document.createDocumentFragment();
+      matches.forEach(function (m) { frag.appendChild(m.card); });
+      grid.appendChild(frag);
       wrap.hidden = false;
       if (mainDir) mainDir.hidden = true;
-      if (count) count.textContent = '(' + n + ' found)';
-      if (none) none.hidden = n > 0;
+      if (count) count.textContent = '(' + matches.length + ' found)';
+      if (none) none.hidden = matches.length > 0;
+      return matches;
+    }
+
+    input.addEventListener('input', runSearch);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var matches = runSearch();
+        if (matches.length && matches[0].card && matches[0].card.href) {
+          e.preventDefault();
+          location.href = matches[0].card.href;
+        }
+      }
     });
   }
 
@@ -1193,8 +1241,12 @@
       if (gData && gData.items && gData.items.length) {
         var gTone = gData.tone || 'info';
         guidanceEl.className = 'res-guidance is-' + gTone;
+        var artHtml = gData.article ? '<div class="rg-article">' + escapeHtmlLite(gData.article) + '</div>' : '';
+        var formHtml = gData.formula ? '<pre class="rg-formula">' + escapeHtmlLite(gData.formula) + '</pre>' : '';
         guidanceEl.innerHTML =
           '<div class="rg-title">' + escapeHtmlLite(gData.title || 'Guidance & Context') + '</div>' +
+          artHtml +
+          formHtml +
           '<ul class="rg-list">' + gData.items.map(function (it) { return '<li>' + escapeHtmlLite(it) + '</li>'; }).join('') + '</ul>' +
           '<p class="rg-disclaimer"><strong>Basis &amp; Disclaimer:</strong> ' + escapeHtmlLite(finalDisc) + '</p>';
         guidanceEl.hidden = false;
@@ -1213,6 +1265,8 @@
       (out.label || 'Result') + ': ' + (out.big || '—')
     ];
     if (out.status && out.status.text) shareLines.push('Status: ' + out.status.text);
+    if (gData && gData.article) shareLines.push('Reference: ' + gData.article);
+    if (gData && gData.formula) shareLines.push('Formula: ' + gData.formula.replace(/\n/g, ' | '));
     if (out.rows && out.rows.length) {
       shareLines.push('');
       out.rows.forEach(function (r) { shareLines.push('• ' + r[0] + ': ' + r[1]); });
@@ -1918,28 +1972,366 @@
     },
 
     'severance': function () {
-      var salary = val('f-salary');
-      var years = val('f-years');
-      var weeksPerYr = val('f-weeks');
-      var capMonths = val('f-cap');
-      var bonus = val('f-bonus');
-      var rawPay = (salary / 4.3333) * weeksPerYr * years;
-      var cap = capMonths > 0 ? salary * capMonths : Infinity;
-      var baseAward = Math.min(rawPay, cap);
+      var law = strVal('f-law') || 'GLOBAL';
+      var sep = strVal('f-sep') || 'term';
+      var salary = Math.max(0, val('f-salary'));
+      var years = Math.max(0, val('f-years'));
+      var bonus = Math.max(0, val('f-bonus'));
+      var weeksPerYr = Math.max(0, val('f-weeks'));
+      var capMonths = Math.max(0, val('f-cap'));
+      var baseAward = 0;
+      var statusText = '';
+      var statusTone = 'good';
+      var ruleNote = '';
+      var lawName = '';
+      var article = '';
+      var formula = '';
+      var factor = 1;
+      var rows = [];
+      var tips = [];
+
+      if (law === 'SA') {
+        lawName = 'Saudi Arabia';
+        article = 'Saudi Labor Law — Royal Decree M/51, Articles 84 & 85';
+        formula = 'First 5 yrs: Years × 0.5 mo\nAfter 5 yrs: Extra Years × 1.0 mo\nResignation factor (Art. 85): <2y=0% | 2–5y=⅓ | 5–10y=⅔ | 10+y=100%';
+        var first5 = Math.min(years, 5), after5 = Math.max(0, years - 5);
+        var fullAward = (first5 * 0.5 + after5 * 1.0) * salary;
+        if (sep === 'resign') {
+          if (years < 2) { factor = 0; statusText = 'Art. 85 · Under 2 yrs (0%)'; statusTone = 'warn'; }
+          else if (years < 5) { factor = 1 / 3; statusText = 'Art. 85 · Resignation 2–5 yrs (⅓ award)'; statusTone = 'info'; }
+          else if (years < 10) { factor = 2 / 3; statusText = 'Art. 85 · Resignation 5–10 yrs (⅔ award)'; statusTone = 'info'; }
+          else { factor = 1; statusText = 'Art. 85 · Resignation 10+ yrs (100%)'; statusTone = 'good'; }
+        } else {
+          factor = 1; statusText = 'Art. 84 · Contract End / Termination (100%)'; statusTone = 'good';
+        }
+        baseAward = fullAward * factor;
+        ruleNote = 'Saudi Art. 84/85: 0.5 month/yr for first 5 years, then 1 full month/yr.';
+        rows.push(['First 5 yrs (' + fmtNum(first5, 2) + ' × 0.5 mo)', fmtCur(first5 * 0.5 * salary)]);
+        if (after5 > 0) rows.push(['After 5 yrs (' + fmtNum(after5, 2) + ' × 1.0 mo)', fmtCur(after5 * salary)]);
+        if (sep === 'resign') rows.push(['Art. 85 resignation factor', fmtNum(factor * 100, 1) + '% of ' + fmtCur(fullAward)]);
+        tips.push('Verify with HR whether Basic Salary or Actual Wage (basic + housing/transport) applies.');
+        tips.push('Under Art. 87, certain force-majeure resignations qualify for 100% even under 10 years.');
+      } else if (law === 'AE') {
+        lawName = 'United Arab Emirates';
+        article = 'UAE Federal Decree-Law No. 33 of 2021, Article 51';
+        formula = 'First 5 yrs: (21 ÷ 30) × Basic Salary × Years\nAfter 5 yrs: (30 ÷ 30) × Basic Salary × Extra Years\nEligibility: ≥1 yr | Max cap: 24 months’ wage';
+        if (years < 1) {
+          baseAward = 0; statusText = 'Law No. 33 · Under 1 year (Not eligible)'; statusTone = 'warn';
+        } else {
+          var f5 = Math.min(years, 5), a5 = Math.max(0, years - 5);
+          var rawAe = (f5 * (21 / 30) + a5) * salary;
+          var capAe = salary * 24;
+          baseAward = Math.min(rawAe, capAe);
+          statusText = rawAe > capAe ? 'Law No. 33 · Capped at 24 months' : 'Law No. 33 · 21d/yr (≤5y), 30d/yr (>5y)';
+          statusTone = rawAe > capAe ? 'warn' : 'good';
+          rows.push(['First 5 yrs (' + fmtNum(f5, 2) + ' × 21/30 mo)', fmtCur(f5 * (21 / 30) * salary)]);
+          if (a5 > 0) rows.push(['After 5 yrs (' + fmtNum(a5, 2) + ' × 1.0 mo)', fmtCur(a5 * salary)]);
+          if (rawAe > capAe) rows.push(['24-month cap applied', fmtCur(capAe)]);
+        }
+        ruleNote = 'UAE Law 33 applies to Basic Salary only (excluding allowances) with a 2-year cap.';
+        tips.push('Unpaid leave days are excluded from total continuous service years.');
+        tips.push('Unused annual leave is paid out separately from end-of-service gratuity.');
+      } else if (law === 'QA') {
+        lawName = 'Qatar';
+        article = 'Qatar Labor Law No. 14 of 2004, Article 54';
+        formula = 'Statutory min: (3 weeks = 21 ÷ 30 mo) × Basic Salary × Years\nEligibility: ≥1 completed year of service';
+        if (years < 1) {
+          baseAward = 0; statusText = 'Art. 54 · Under 1 year (Not eligible)'; statusTone = 'warn';
+        } else {
+          baseAward = salary * (21 / 30) * years;
+          statusText = 'Art. 54 · Min 3 weeks/yr of basic salary';
+          rows.push(['Statutory min (' + fmtNum(years, 2) + ' × 21/30 mo)', fmtCur(baseAward)]);
+        }
+        ruleNote = 'Qatar statutory minimum is 3 weeks of basic salary per year after 1 year of service.';
+        tips.push('Employment contracts may grant a higher payout than the 3-week minimum.');
+      } else if (law === 'KW') {
+        lawName = 'Kuwait';
+        article = 'Kuwait Private Sector Labor Law No. 6 of 2010, Art. 51 & 53';
+        formula = 'First 5 yrs: (15 ÷ 26) × Wage × Years\nAfter 5 yrs: 1.0 × Wage × Extra Years | Cap: 18 mos\nResignation (Art. 53): <3y=0% | 3–5y=50% | 5–10y=⅔ | 10+y=100%';
+        var kf5 = Math.min(years, 5), ka5 = Math.max(0, years - 5);
+        var kRaw = (kf5 * (15 / 26) + ka5) * salary;
+        var kCapped = Math.min(kRaw, salary * 18);
+        if (sep === 'resign') {
+          if (years < 3) { factor = 0; statusText = 'Art. 53 · Resignation <3 yrs (0%)'; statusTone = 'warn'; }
+          else if (years < 5) { factor = 0.5; statusText = 'Art. 53 · Resignation 3–5 yrs (50%)'; statusTone = 'info'; }
+          else if (years < 10) { factor = 2 / 3; statusText = 'Art. 53 · Resignation 5–10 yrs (⅔)'; statusTone = 'info'; }
+          else { factor = 1; statusText = 'Art. 53 · Resignation 10+ yrs (100%)'; statusTone = 'good'; }
+        } else {
+          factor = 1; statusText = kRaw > salary * 18 ? 'Law No. 6 · Capped at 18 months' : 'Law No. 6 · Termination (100%)';
+        }
+        baseAward = kCapped * factor;
+        rows.push(['First 5 yrs (' + fmtNum(kf5, 2) + ' × 15/26 mo)', fmtCur(kf5 * (15 / 26) * salary)]);
+        if (ka5 > 0) rows.push(['After 5 yrs (' + fmtNum(ka5, 2) + ' × 1.0 mo)', fmtCur(ka5 * salary)]);
+        if (sep === 'resign') rows.push(['Art. 53 resignation factor', fmtNum(factor * 100, 1) + '% of ' + fmtCur(kCapped)]);
+        ruleNote = 'Kuwait uses a 26-day month for years 1–5 and caps total indemnity at 18 months.';
+        tips.push('Applies to final remuneration including regular contractual allowances.');
+      } else if (law === 'BH') {
+        lawName = 'Bahrain';
+        article = 'Bahrain Labor Law No. 36 of 2012, Article 116';
+        formula = 'First 3 yrs: 0.5 × Monthly Salary × Years\nAfter 3 yrs: 1.0 × Monthly Salary × Extra Years';
+        var bf3 = Math.min(years, 3), ba3 = Math.max(0, years - 3);
+        baseAward = (bf3 * 0.5 + ba3) * salary;
+        statusText = 'Art. 116 · 0.5 mo/yr (≤3y), 1 mo/yr (>3y)';
+        rows.push(['First 3 yrs (' + fmtNum(bf3, 2) + ' × 0.5 mo)', fmtCur(bf3 * 0.5 * salary)]);
+        if (ba3 > 0) rows.push(['After 3 yrs (' + fmtNum(ba3, 2) + ' × 1.0 mo)', fmtCur(ba3 * salary)]);
+        ruleNote = 'Standard expatriate leaving indemnity formula in Bahrain (fractions prorated).';
+        tips.push('Check whether your employer contributes to Bahrain’s SIO indemnity savings scheme.');
+      } else if (law === 'OM') {
+        lawName = 'Oman';
+        article = 'Oman Labor Law — Royal Decree 53/2023, Article 61';
+        formula = 'Award = 1.0 × Basic Monthly Salary × Years of Service (prorated)';
+        baseAward = salary * years;
+        statusText = 'RD 53/2023 · 1 full month per year';
+        rows.push(['Service award (' + fmtNum(years, 2) + ' × 1.0 mo)', fmtCur(baseAward)]);
+        ruleNote = 'Oman RD 53/2023 awards 1 full month of basic wage per year of service.';
+        tips.push('Confirm whether your employment contract grants a higher gratuity rate.');
+      } else if (law === 'US') {
+        lawName = 'United States';
+        article = 'US Federal Law (No mandatory statutory severance — Typical Guide)';
+        formula = 'No federal law (FLSA)\nTypical layoff package: (Monthly Salary ÷ 4.3333) × Weeks/Yr × Years';
+        var usRaw = (salary / 4.3333) * weeksPerYr * years;
+        var usCap = capMonths > 0 ? salary * capMonths : Infinity;
+        baseAward = Math.min(usRaw, usCap);
+        statusText = 'Custom US guide: ' + weeksPerYr + ' wks/yr' + (capMonths > 0 ? ' · Cap ' + capMonths + ' mos' : '');
+        statusTone = 'info';
+        rows.push(['Service award (' + fmtNum(years, 2) + ' yrs × ' + weeksPerYr + ' wks)', fmtCur(baseAward)]);
+        ruleNote = 'No US federal severance requirement — most corporate layoffs offer 1–2 weeks per year.';
+        tips.push('Review WARN Act notice rules (60 days) for large layoffs and state laws on accrued PTO payout.');
+        tips.push('Negotiate COBRA health coverage subsidy, bonus proration, and equity vesting if applicable.');
+      } else if (law === 'CA') {
+        lawName = 'Canada';
+        article = 'Canada Employment Standards (ESA / CLC) & Common Law Guide';
+        formula = 'ESA statutory min ≈ 1 week/yr (typical 26-wk cap in Ontario)\nCommon-law notice can be higher — adjust Weeks/Year below';
+        var caRaw = (salary / 4.3333) * weeksPerYr * years;
+        var caCap = capMonths > 0 ? salary * capMonths : Infinity;
+        baseAward = Math.min(caRaw, caCap);
+        statusText = 'Canada guide: ' + weeksPerYr + ' wks/yr' + (capMonths > 0 ? ' · Cap ' + capMonths + ' mos' : '');
+        statusTone = 'info';
+        rows.push(['Service award (' + fmtNum(years, 2) + ' yrs × ' + weeksPerYr + ' wks)', fmtCur(baseAward)]);
+        ruleNote = 'Canadian minimums vary by province (e.g., Ontario ESA, BC, Alberta) and federal CLC.';
+        tips.push('Do not sign a release before checking common-law reasonable notice (often 2–4 wks/yr).');
+      } else if (law === 'GB') {
+        lawName = 'United Kingdom';
+        article = 'UK Employment Rights Act 1996, Section 162 (Statutory Redundancy)';
+        formula = 'Standard (ages 22–40): 1.0 wk/yr (capped at 20 yrs)\n<22 yrs: 0.5 wk/yr | 41+ yrs: 1.5 wks/yr\nEligibility: ≥2 yrs | Weekly pay statutory cap applies';
+        var ukYrs = Math.min(20, Math.floor(years));
+        if (years < 2) {
+          baseAward = 0; statusText = 'ERA 1996 · Under 2 yrs (Not eligible)'; statusTone = 'warn';
+        } else {
+          var wkGross = salary / 4.3333;
+          var ukWkCap = (getCur() === 'GBP') ? Math.min(wkGross, 700) : wkGross;
+          baseAward = ukWkCap * ukYrs;
+          statusText = 'ERA 1996 · ' + ukYrs + ' capped yrs (1.0 wk/yr base)';
+          statusTone = (getCur() === 'GBP' && wkGross > 700) ? 'info' : 'good';
+          rows.push(['Reckonable years (max 20)', ukYrs + ' yrs × ' + fmtCur(ukWkCap) + '/wk']);
+          if (getCur() === 'GBP' && wkGross > 700) rows.push(['Statutory weekly cap note', '£700/wk cap applied (verify current tax year)']);
+        }
+        ruleNote = 'Uses standard 1.0 wk/yr band (ages 22–40). Use 0.5× under 22 or 1.5× for years aged 41+.';
+        tips.push('Statutory redundancy up to £30,000 is generally tax-free in the UK.');
+        tips.push('Statutory weekly cap updates every April on GOV.UK.');
+      } else if (law === 'DE') {
+        lawName = 'Germany';
+        article = 'Germany KSchG §1a (Dismissal Protection Act — Abfindung Guide)';
+        formula = 'Benchmark = 0.5 × Gross Monthly Salary × Years of Service\n(Rounded up if ≥6 months over a full year under §1a)';
+        var deYrs = Math.floor(years) + ((years - Math.floor(years)) >= 0.5 ? 1 : 0);
+        baseAward = 0.5 * salary * deYrs;
+        statusText = 'KSchG §1a guide · 0.5 mo/yr (' + deYrs + ' yrs)';
+        statusTone = 'info';
+        rows.push(['KSchG §1a guide (0.5 × ' + deYrs + ' yrs)', fmtCur(baseAward)]);
+        ruleNote = 'Germany has no universal statutory severance; 0.5 mo/yr is the standard court/settlement rule.';
+        tips.push('Strong works-council or long-tenure settlements frequently exceed 0.5 mo/yr.');
+        tips.push('Check potential tax savings under the Fünftelregelung (one-fifth rule) with a Steuerberater.');
+      } else if (law === 'FR') {
+        lawName = 'France';
+        article = 'France Code du Travail — Art. L1234-9 & R1234-2';
+        formula = 'First 10 yrs: 0.25 (¼) mo × Gross Salary × Years\nAfter 10 yrs: 0.333 (⅓) mo × Gross Salary × Extra Years\nEligibility: ≥8 months (0.67 yr) continuous service';
+        if (years < 0.666) {
+          baseAward = 0; statusText = 'Art. L1234-9 · Under 8 mos (Not eligible)'; statusTone = 'warn';
+        } else {
+          var fr10 = Math.min(years, 10), frAfter = Math.max(0, years - 10);
+          baseAward = (fr10 * 0.25 + frAfter * (1 / 3)) * salary;
+          statusText = 'Art. R1234-2 · ¼ mo (≤10y), ⅓ mo (>10y)';
+          rows.push(['First 10 yrs (' + fmtNum(fr10, 2) + ' × ¼ mo)', fmtCur(fr10 * 0.25 * salary)]);
+          if (frAfter > 0) rows.push(['After 10 yrs (' + fmtNum(frAfter, 2) + ' × ⅓ mo)', fmtCur(frAfter * (1 / 3) * salary)]);
+        }
+        ruleNote = 'French statutory minimum (indemnité légale) — collective agreements (CCN) can be higher.';
+        tips.push('Verify your convention collective (e.g., Syntec) — it often pays more than the statutory floor.');
+      } else if (law === 'NL') {
+        lawName = 'Netherlands';
+        article = 'Netherlands Civil Code — Burgerlijk Wetboek Art. 7:673';
+        formula = 'Transitievergoeding = (1 ÷ 3) × Gross Monthly Salary × Years\nAccrues prorated from Day 1 (statutory annual max cap applies)';
+        var nlRaw = (1 / 3) * salary * years;
+        var nlCap = (getCur() === 'EUR') ? 94000 : Infinity;
+        baseAward = Math.min(nlRaw, nlCap);
+        statusText = (nlRaw > nlCap) ? 'Art. 7:673 · Capped at €94,000 guide' : 'Art. 7:673 · ⅓ month per year (from Day 1)';
+        statusTone = (nlRaw > nlCap) ? 'warn' : 'good';
+        rows.push(['Transition payment (⅓ × ' + fmtNum(years, 2) + ' yrs)', fmtCur(nlRaw)]);
+        if (nlRaw > nlCap) rows.push(['Statutory cap note', fmtCur(nlCap) + ' (or 1 yr salary if higher)']);
+        ruleNote = 'Dutch transition payment equals ⅓ gross monthly salary per year including 8% holiday allowance.';
+        tips.push('Include your 8% vakantiegeld (holiday pay) and fixed bonuses in gross monthly salary.');
+      } else if (law === 'ES') {
+        lawName = 'Spain';
+        article = 'Spain Workers’ Statute (Estatuto de los Trabajadores) Art. 53';
+        formula = 'Objective Dismissal: (20 ÷ 30) mo × Salary × Years | Cap: 12 mos\n(Note: Unfair dismissal Art. 56 = 33 days/yr, 24-month cap)';
+        var esRaw = (20 / 30) * salary * years;
+        var esCap = salary * 12;
+        baseAward = Math.min(esRaw, esCap);
+        statusText = esRaw > esCap ? 'Art. 53 · Capped at 12 months' : 'Art. 53 · Objective dismissal (20 days/yr)';
+        statusTone = esRaw > esCap ? 'warn' : 'good';
+        rows.push(['Objective (20/30 × ' + fmtNum(years, 2) + ' yrs)', fmtCur(esRaw)]);
+        if (esRaw > esCap) rows.push(['12-month statutory cap applied', fmtCur(esCap)]);
+        ruleNote = 'Spanish objective dismissal (20 days/yr, 12-mo cap). Unfair dismissal (33 d/yr) is higher.';
+        tips.push('Include prorated 13th/14th month pagas extras in your monthly salary figure.');
+      } else if (law === 'IT') {
+        lawName = 'Italy';
+        article = 'Italy Civil Code — Article 2120 (TFR Statutory Severance)';
+        formula = 'Annual TFR accrual ≈ Annual Gross ÷ 13.5 (~7.41%/yr)\nMonthly equivalent ≈ 0.889 × Monthly Salary × Years (excl. revaluation)';
+        baseAward = (salary * 12 / 13.5) * years;
+        statusText = 'Art. 2120 · TFR (~1/13.5 annual pay/yr)';
+        rows.push(['Est. TFR accrual (' + fmtNum(years, 2) + ' yrs)', fmtCur(baseAward)]);
+        ruleNote = 'Italian TFR accrues on EVERY exit (resignation, retirement, or termination), plus annual revaluation.';
+        tips.push('Actual TFR balance includes statutory inflation revaluation (1.5% + 75% of CPI index).');
+      } else if (law === 'IE') {
+        lawName = 'Ireland';
+        article = 'Ireland Redundancy Payments Acts 1967–2022';
+        formula = 'Award = (2 weeks × Years) + 1 Bonus Week\nEligibility: ≥2 yrs | Statutory weekly pay cap: €600/wk';
+        if (years < 2) {
+          baseAward = 0; statusText = 'Redundancy Act · Under 2 yrs (Not eligible)'; statusTone = 'warn';
+        } else {
+          var ieWk = salary / 4.3333;
+          var ieCapWk = (getCur() === 'EUR') ? Math.min(ieWk, 600) : ieWk;
+          var ieWks = 2 * years + 1;
+          baseAward = ieCapWk * ieWks;
+          statusText = 'Ireland · 2 wks/yr + 1 bonus week';
+          statusTone = (getCur() === 'EUR' && ieWk > 600) ? 'info' : 'good';
+          rows.push(['Statutory weeks (2×' + fmtNum(years, 2) + ' + 1)', fmtNum(ieWks, 2) + ' wks × ' + fmtCur(ieCapWk)]);
+          if (getCur() === 'EUR' && ieWk > 600) rows.push(['Weekly ceiling applied', '€600/wk statutory cap']);
+        }
+        ruleNote = 'Irish statutory redundancy (2 wks/yr + 1 bonus week, capped at €600/wk) is tax-free.';
+        tips.push('Check whether your employer offers additional ex-gratia redundancy on top of statutory pay.');
+      } else if (law === 'CH') {
+        lawName = 'Switzerland';
+        article = 'Switzerland Code of Obligations (OR) Art. 339b — Custom Guide';
+        formula = 'Mandatory OR Art. 339b applies only at Age 50+ & 20+ yrs (2–8 mos)\nUse Weeks/Year below for negotiated corporate severance';
+        var chRaw = (salary / 4.3333) * weeksPerYr * years;
+        var chCap = capMonths > 0 ? salary * capMonths : Infinity;
+        baseAward = Math.min(chRaw, chCap);
+        statusText = 'Swiss guide: ' + weeksPerYr + ' wks/yr' + (capMonths > 0 ? ' · Cap ' + capMonths + ' mos' : '');
+        statusTone = 'info';
+        rows.push(['Custom Swiss guide (' + fmtNum(years, 2) + ' yrs)', fmtCur(baseAward)]);
+        ruleNote = 'Mandatory statutory leaving grant only applies after 20 yrs service and age 50+.';
+        tips.push('Check any Social Plan (Sozialplan) if part of a collective dismissal in Switzerland.');
+      } else if (law === 'EU') {
+        lawName = 'Europe (General Custom)';
+        article = 'No Single EU-Wide Law — Each Country Sets Its Own Rule';
+        formula = 'EU countries differ (e.g., DE 0.5 mo/yr | FR 0.25–0.33 | NL 0.33 | ES 0.67)\nCustom formula below: (Monthly Salary ÷ 4.3333) × Weeks/Yr × Years';
+        var euRaw = (salary / 4.3333) * weeksPerYr * years;
+        var euCap = capMonths > 0 ? salary * capMonths : Infinity;
+        baseAward = Math.min(euRaw, euCap);
+        statusText = 'EU Custom: ' + weeksPerYr + ' wks/yr' + (capMonths > 0 ? ' · Cap ' + capMonths + ' mos' : '');
+        statusTone = 'info';
+        rows.push(['Custom European estimate (' + fmtNum(years, 2) + ' yrs)', fmtCur(baseAward)]);
+        ruleNote = 'There is no unified EU severance formula — pick DE, FR, NL, ES, IT, IE, UK, or CH for exact rules.';
+        tips.push('Select your specific European country in the dropdown above if listed for statutory math.');
+      } else if (law === 'IN') {
+        lawName = 'India';
+        article = 'India Payment of Gratuity Act, 1972 — Section 4';
+        formula = 'Gratuity = (15 ÷ 26) × (Basic + DA) × Completed Years\n(6+ months rounds up | Min 5 yrs service | Statutory cap ₹20,00,000)';
+        var compYrs = Math.floor(years) + ((years - Math.floor(years)) >= 0.5 ? 1 : 0);
+        if (years < 5) {
+          baseAward = 0; statusText = 'Gratuity Act · Min 5 yrs required'; statusTone = 'warn';
+          rows.push(['Completed years (rounded)', compYrs + ' yrs (under 5-yr threshold)']);
+        } else {
+          var inRaw = (15 / 26) * salary * compYrs;
+          var inCap = 2000000;
+          baseAward = getCur() === 'INR' ? Math.min(inRaw, inCap) : inRaw;
+          statusText = (getCur() === 'INR' && inRaw > inCap) ? 'Gratuity Act · Statutory ₹20L cap' : 'Gratuity Act · 15/26 × ' + compYrs + ' yrs';
+          statusTone = (getCur() === 'INR' && inRaw > inCap) ? 'warn' : 'good';
+          rows.push(['Formula (15/26 × ' + compYrs + ' yrs)', fmtCur(inRaw)]);
+          if (getCur() === 'INR' && inRaw > inCap) rows.push(['Statutory limit applied', fmtCur(inCap)]);
+        }
+        ruleNote = 'India Act applies to Basic + Dearness Allowance (DA); 6+ months rounds up to the next year.';
+        tips.push('Tax exemption limit under the Act is ₹20,00,000 for most private-sector employees.');
+      } else if (law === 'PK') {
+        lawName = 'Pakistan';
+        article = 'Pakistan Industrial & Commercial Employment (Standing Orders) Ord. 1968';
+        formula = 'Gratuity = 30 days’ wages (1.0 mo) × Completed Years\n(Fractions >6 months round up to 1 full year)';
+        var pkYrs = Math.floor(years) + ((years - Math.floor(years)) > 0.5 ? 1 : 0);
+        baseAward = salary * pkYrs;
+        statusText = 'Standing Orders · 1 mo × ' + pkYrs + ' yrs';
+        rows.push(['Gratuity (30 days × ' + pkYrs + ' yrs)', fmtCur(baseAward)]);
+        ruleNote = 'Statutory gratuity is 30 days’ wages per completed year where no Provident Fund replaces it.';
+        tips.push('Check whether your employer operates a recognized Provident Fund instead of gratuity.');
+      } else if (law === 'AU') {
+        lawName = 'Australia';
+        article = 'Australia Fair Work Act 2009 — NES Section 119';
+        formula = 'NES Redundancy Weeks: 1–2y=4 | 2–3y=6 | 3–4y=7 | 4–5y=8\n5–6y=10 | 6–7y=11 | 7–8y=13 | 8–9y=14 | 9–10y=16 | 10+y=12 wks';
+        var auWks = 0;
+        if (years >= 10) auWks = 12;
+        else if (years >= 9) auWks = 16;
+        else if (years >= 8) auWks = 14;
+        else if (years >= 7) auWks = 13;
+        else if (years >= 6) auWks = 11;
+        else if (years >= 5) auWks = 10;
+        else if (years >= 4) auWks = 8;
+        else if (years >= 3) auWks = 7;
+        else if (years >= 2) auWks = 6;
+        else if (years >= 1) auWks = 4;
+        if (years < 1) {
+          baseAward = 0; statusText = 'Fair Work NES · Under 1 yr (0 wks)'; statusTone = 'warn';
+        } else {
+          baseAward = (salary / 4.3333) * auWks;
+          statusText = 'Fair Work NES · ' + auWks + ' weeks base pay';
+          rows.push(['NES table (' + fmtNum(years, 1) + ' yrs)', auWks + ' weeks']);
+        }
+        ruleNote = 'Australia Fair Work NES redundancy (applies to employers with 15+ staff; excludes casuals).';
+        tips.push('At 10+ years, weeks drop from 16 to 12 because Long Service Leave normally kicks in.');
+      } else if (law === 'PH') {
+        lawName = 'Philippines';
+        article = 'Philippines Labor Code (PD 442) — Article 298';
+        formula = 'Redundancy / Labor-saving: 1.0 mo/yr (min 1 mo)\n(Fraction of ≥6 months counts as 1 full year)';
+        var phYrs = Math.max(1, Math.floor(years) + ((years - Math.floor(years)) >= 0.5 ? 1 : 0));
+        baseAward = salary * phYrs;
+        statusText = 'Art. 298 · 1 mo × ' + phYrs + ' yr(s) min';
+        rows.push(['Separation pay (' + phYrs + ' × 1.0 mo)', fmtCur(baseAward)]);
+        ruleNote = 'Redundancy under PH Art. 298 grants 1 month pay per year (retrenchment is 0.5 mo/yr).';
+        tips.push('Also include prorated 13th-month pay in the Notice / Leave / Bonus box.');
+      } else {
+        lawName = 'Universal / Custom Rule';
+        article = 'Custom Employment Contract Formula';
+        formula = 'Award = min(Cap, (Monthly Salary ÷ 4.3333) × Weeks/Yr × Years)';
+        var rawPay = (salary / 4.3333) * weeksPerYr * years;
+        var cap = capMonths > 0 ? salary * capMonths : Infinity;
+        baseAward = Math.min(rawPay, cap);
+        statusText = 'Custom: ' + weeksPerYr + ' wks/yr' + (capMonths > 0 ? ' · Cap ' + capMonths + ' mos' : '');
+        statusTone = 'info';
+        rows.push(['Service award (' + fmtNum(years, 2) + ' yrs)', fmtCur(baseAward)]);
+        ruleNote = 'Universal estimator — adjust weeks-per-year and statutory cap to match your contract.';
+        tips.push('Pick your country above (GCC, US, Canada, UK, Europe, India, Pakistan, Australia, PH) for preset law math.');
+      }
+
       var total = baseAward + bonus;
+      rows.push(['Notice / unused leave / bonus', fmtCur(bonus)]);
+      rows.push(['Effective months of pay', fmtNum(salary > 0 ? total / salary : 0, 2) + ' months']);
+
       return {
-        label: 'Estimated severance payout',
+        label: 'Estimated payout — ' + lawName,
         big: fmtCur(total),
+        status: { text: statusText, tone: statusTone },
         segments: [
-          { name: 'Service award', val: baseAward },
-          { name: 'Notice / bonus', val: bonus }
+          { name: 'Service award', val: Math.max(0.01, baseAward) },
+          { name: 'Notice / bonus', val: Math.max(0, bonus) }
         ],
-        rows: [
-          ['Service award (' + years + ' yrs)', fmtCur(baseAward)],
-          ['Notice / unused leave / bonus', fmtCur(bonus)],
-          ['Effective months of pay', fmtNum(salary > 0 ? total / salary : 0, 2) + ' months']
-        ],
-        note: 'Universal estimator — adjust weeks-per-year and statutory cap to match your employment contract.'
+        rows: rows,
+        note: ruleNote,
+        guidance: {
+          title: lawName + ' — Official Rule & Formula',
+          article: article,
+          formula: formula,
+          tone: statusTone === 'warn' ? 'warn' : 'info',
+          items: tips,
+          disclaimer: 'Estimate only: Labor laws depend on exact hire/exit dates, basic vs. gross wage definitions, statutory annual cap updates, unpaid leave, and contract terms. Always verify your final settlement with HR, your labor ministry, or a legal advisor.'
+        }
       };
     },
 
@@ -3591,10 +3983,121 @@
       initDateDurationSync(id, form, defaults, run);
     }
 
+    // Auto-sync Country Labor Law <-> Top Header Country & Currency on End-of-Service calculator
+    if (id === 'severance') {
+      initSeveranceLawSync(run);
+    }
+
     syncCurrencyAffixes();
     run();
     if (id === 'currency' || id === 'gold') loadLiveRates(run);
     if (id === 'gold') loadLiveMetals(run);
+  }
+
+  function initSeveranceLawSync(run) {
+    var lawSel = document.getElementById('f-law');
+    var grpSep = document.getElementById('grp-sep');
+    var grpCustom = document.getElementById('grp-custom-law');
+    var lblSalary = document.getElementById('lbl-salary');
+    var ruleHint = document.getElementById('law-rule-hint');
+    var wkEl = document.getElementById('f-weeks');
+    var capEl = document.getElementById('f-cap');
+    if (!lawSel) return;
+
+    var SUPPORTED = {
+      SA: 'SAR', AE: 'AED', QA: 'QAR', KW: 'KWD', BH: 'BHD', OM: 'OMR',
+      US: 'USD', CA: 'CAD',
+      GB: 'GBP', DE: 'EUR', FR: 'EUR', NL: 'EUR', ES: 'EUR', IT: 'EUR', IE: 'EUR', CH: 'CHF', EU: 'EUR',
+      IN: 'INR', PK: 'PKR', AU: 'AUD', PH: 'PHP'
+    };
+    var OTHER_EU = {
+      AT:1, BE:1, PT:1, SE:1, DK:1, FI:1, PL:1, CZ:1, GR:1, RO:1, HU:1, NO:1, SK:1, BG:1, HR:1, LT:1, LV:1, EE:1, SI:1, CY:1, MT:1, LU:1
+    };
+    var CUSTOM_DEFAULTS = {
+      US: [2, 12],
+      CA: [1, 26],
+      CH: [2, 12],
+      EU: [2, 24],
+      GLOBAL: [2, 24]
+    };
+    var LABELS = {
+      SA: ['Monthly Basic / Actual Salary', 'Auto-matched: Saudi Art. 84/85 (0.5 mo first 5 yrs, 1 mo after).'],
+      AE: ['Monthly Basic Salary', 'Auto-matched: UAE Law No. 33 (21d/yr first 5 yrs, 30d/yr after, 24-mo cap).'],
+      QA: ['Monthly Basic Salary', 'Auto-matched: Qatar Law No. 14, Art. 54 (min 3 wks/yr after 1 yr).'],
+      KW: ['Monthly Total Salary', 'Auto-matched: Kuwait Law No. 6 (15/26 mo first 5 yrs, 1 mo/yr after, 18-mo cap).'],
+      BH: ['Monthly Basic Salary', 'Auto-matched: Bahrain Law No. 36 (0.5 mo/yr first 3 yrs, 1 mo/yr after).'],
+      OM: ['Monthly Basic Salary', 'Auto-matched: Oman RD 53/2023 (1 full month/yr of service).'],
+      US: ['Gross Monthly Salary', 'US guide (no federal mandate) — edit typical Weeks/Yr & Cap below.'],
+      CA: ['Gross Monthly Salary', 'Canada ESA / common-law guide — edit Weeks/Yr & Cap below.'],
+      GB: ['Gross Monthly Salary', 'Auto-matched: UK ERA 1996 §162 (1 wk/yr standard, 20-yr cap, £700/wk cap note).'],
+      DE: ['Gross Monthly Salary', 'Auto-matched: Germany KSchG §1a guide (0.5 mo/yr).'],
+      FR: ['Gross Monthly Salary', 'Auto-matched: France Art. L1234-9/R1234-2 (¼ mo ≤10y, ⅓ mo >10y).'],
+      NL: ['Gross Monthly Salary (incl. 8%)', 'Auto-matched: Netherlands Art. 7:673 (⅓ mo/yr from Day 1).'],
+      ES: ['Gross Monthly Salary (incl. pagas)', 'Auto-matched: Spain Art. 53 objective dismissal (20 d/yr, 12-mo cap).'],
+      IT: ['Gross Monthly Salary', 'Auto-matched: Italy Art. 2120 TFR (~1/13.5 annual pay/yr).'],
+      IE: ['Gross Monthly Salary', 'Auto-matched: Ireland Redundancy Acts (2 wks/yr + 1 bonus wk, €600/wk cap).'],
+      CH: ['Gross Monthly Salary', 'Switzerland guide — mandatory OR Art. 339b only applies age 50+ & 20+ yrs.'],
+      EU: ['Gross Monthly Salary', 'Other EU country — no single EU law; adjust Weeks/Yr & Cap below.'],
+      IN: ['Last Drawn Salary (Basic + DA)', 'Auto-matched: India Gratuity Act 1972 (15/26 × yrs, 5-yr min, ₹20L cap).'],
+      PK: ['Last Drawn Monthly Wage', 'Auto-matched: Pakistan Standing Orders Ord. 1968 (30 d/yr).'],
+      AU: ['Gross Monthly Salary (excl. super)', 'Auto-matched: Australia Fair Work NES §119 table (4–16 wks).'],
+      PH: ['Gross Monthly Salary', 'Auto-matched: Philippines Labor Code Art. 298 (1 mo/yr).'],
+      GLOBAL: ['Gross Monthly Salary', 'Custom severance mode — adjust weeks/year and cap below.']
+    };
+
+    function applyLawUI(code, seedCustom) {
+      if (grpSep) grpSep.hidden = !(code === 'SA' || code === 'KW');
+      var isCustom = !!CUSTOM_DEFAULTS[code];
+      if (grpCustom) grpCustom.hidden = !isCustom;
+      if (isCustom && seedCustom) {
+        if (wkEl) wkEl.value = String(CUSTOM_DEFAULTS[code][0]);
+        if (capEl) capEl.value = String(CUSTOM_DEFAULTS[code][1]);
+      }
+      var meta = LABELS[code] || LABELS.GLOBAL;
+      if (lblSalary) lblSalary.textContent = meta[0];
+      if (ruleHint) ruleHint.textContent = meta[1];
+    }
+
+    function syncFromHeaderCountry(co, seedCustom) {
+      var iso = (co && co.iso) ? co.iso : getCountry().iso;
+      var law = SUPPORTED[iso] ? iso : (OTHER_EU[iso] ? 'EU' : 'GLOBAL');
+      lawSel.value = law;
+      applyLawUI(law, seedCustom);
+    }
+
+    // Initial sync with whatever country is currently selected in header
+    syncFromHeaderCountry(getCountry(), true);
+
+    // When user changes the header country picker, auto-switch the labor law too
+    window.CP_ON_COUNTRY_CHANGE = function (co) {
+      syncFromHeaderCountry(co, true);
+    };
+
+    // Keep Reset button synced cleanly with active header country
+    var resetBtn = document.getElementById('btn-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        setTimeout(function () { syncFromHeaderCountry(getCountry(), true); run(); }, 0);
+      });
+    }
+
+    // When user switches Country Labor Law dropdown directly, auto-switch header country & currency too
+    lawSel.addEventListener('change', function () {
+      var code = lawSel.value;
+      applyLawUI(code, true);
+      if (SUPPORTED[code]) {
+        var cur = SUPPORTED[code];
+        lsSet('cp_cur', cur);
+        lsSet('cp_cur_sym', getCurSym(cur));
+        if (COUNTRY_MAP[code]) {
+          lsSet('cp_country', code);
+          syncCountryButton();
+        }
+        syncCurrencyAffixes();
+        showToast(getCountry().flag + ' ' + (COUNTRY_MAP[code] ? COUNTRY_MAP[code].name : code) + ' (' + cur + ') law applied');
+      }
+      run();
+    });
   }
 
   function initHealthUnitToggle(id, form, defaults, run) {
