@@ -95,7 +95,7 @@
     },
     {
       "source": "/ar-saudi-overtime-pay-calculator.html",
-      "destination": "/hourly-to-salary-calculator.html",
+      "destination": "/overtime-pay-calculator.html",
       "permanent": true
     },
     {
@@ -245,12 +245,12 @@
     },
     {
       "source": "/saudi-overtime-pay-calculator.html",
-      "destination": "/hourly-to-salary-calculator.html",
+      "destination": "/overtime-pay-calculator.html",
       "permanent": true
     },
     {
       "source": "/saudi-vacation-salary-calculator.html",
-      "destination": "/global-severance-calculator.html",
+      "destination": "/vacation-leave-salary-calculator.html",
       "permanent": true
     },
     {
@@ -350,7 +350,7 @@
     },
     {
       "source": "/cgpa-to-percentage-calculator.html",
-      "destination": "/percentage-calculator.html",
+      "destination": "/gpa-to-percentage-calculator.html",
       "permanent": true
     },
     {

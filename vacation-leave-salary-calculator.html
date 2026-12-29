@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vacation &amp; Annual Leave Salary Calculator | CalcPointer</title>
+  <meta name="description" content="Calculate exact annual leave salary, unused vacation day encashment, and daily pay rate using 30-day, 26-day, or 22-working-day payroll divisors.">
+  <link rel="canonical" href="https://calcpointer.com/vacation-leave-salary-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Vacation &amp; Annual Leave Salary Calculator | CalcPointer">
+  <meta property="og:description" content="Calculate exact annual leave salary, unused vacation day encashment, and daily pay rate using 30-day, 26-day, or 22-working-day payroll divisors.">
+  <meta property="og:url" content="https://calcpointer.com/vacation-leave-salary-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vacation &amp; Annual Leave Salary Calculator | CalcPointer">
+  <meta name="twitter:description" content="Calculate exact annual leave salary, unused vacation day encashment, and daily pay rate using 30-day, 26-day, or 22-working-day payroll divisors.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CalcPointer">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=5.1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vacation & Annual Leave Salary Calculator","url":"https://calcpointer.com/vacation-leave-salary-calculator.html","applicationCategory":"Tax, Salary & Business","operatingSystem":"Web","description":"Calculate exact annual leave salary, unused vacation day encashment, and daily pay rate using 30-day, 26-day, or 22-working-day payroll divisors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Tax, Salary & Business","item":"https://calcpointer.com/#cat-business"},{"@type":"ListItem","position":3,"name":"Vacation Leave Pay","item":"https://calcpointer.com/vacation-leave-salary-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I use Basic Salary or Gross Salary?","acceptedAnswer":{"@type":"Answer","text":"Many countries calculate leave salary on total contractual wage while calculating exit encashment on basic salary alone. Check your HR policy."}},{"@type":"Question","name":"Why do employers use different divisors like 30 or 22?","acceptedAnswer":{"@type":"Answer","text":"A 30-day divisor values calendar days including weekends; a 22- or 26-day divisor values only scheduled working days."}},{"@type":"Question","name":"Is the leave encashment figure guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Carry-over caps, forfeited days, notice offsets, taxes, and contract clauses can change your final settlement payout."}},{"@type":"Question","name":"Does unused leave payout include end-of-service gratuity?","acceptedAnswer":{"@type":"Answer","text":"No. Use our End-of-Service & Severance Calculator to estimate gratuity separately and add both figures together."}}]}</script>
+</head>
+<body data-calc="vacation-salary">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Menu</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
+        <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
+        <span class="country-name" id="cp-country-name">United States</span>
+        <span class="cur-btn-chev" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<div class="country-modal" id="country-modal" role="dialog" aria-modal="true" aria-label="Choose Country" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong>Select Your Country</strong>
+      <button type="button" class="icon-btn" id="country-close" aria-label="Close country selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="country-search" placeholder="Search 195+ countries or currency (USD, INR, SAR, GBP...)" aria-label="Search countries" autocomplete="off">
+    </div>
+    <ul class="country-list" id="country-list" role="listbox" aria-label="Countries"></ul>
+    <div class="country-empty" id="country-empty" hidden>No matching countries found.</div>
+  </div>
+</div>
+<div class="country-modal currency-modal" id="currency-modal" role="dialog" aria-modal="true" aria-label="Choose Currency" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong id="currency-modal-title">Select Currency</strong>
+      <button type="button" class="icon-btn" id="currency-close" aria-label="Close currency selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="currency-search" placeholder="Search country, currency, or code (e.g. SAR, India, USD)..." aria-label="Search currencies" autocomplete="off">
+    </div>
+    <ul class="country-list" id="currency-list" role="listbox" aria-label="Currencies A to Z"></ul>
+    <div class="country-empty" id="currency-empty" hidden>No matching currencies found.</div>
+  </div>
+</div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="home-back-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <a href="/#cat-business" class="bc-cat">Tax, Salary &amp; Business</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-cur">Vacation Leave Pay</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Vacation &amp; Annual Leave Salary Calculator</h1>
+      <p class="page-lead">Calculate exact annual leave salary, unused vacation day encashment, and daily pay rate using 30-day, 26-day, or 22-working-day payroll divisors.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <div class="calc-cur-bar">
+          <label for="calc-cur-override">Currency</label>
+          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
+            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
+            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
+            <span class="cur-btn-chev" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      
+    <div class="field">
+      <label for="f-vac-sal">Monthly Salary (Basic or Gross)</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-vac-sal" value="6000" min="1" max="10000000" step="50" inputmode="decimal">
+      </div>
+      <input type="range" id="s-f-vac-sal" data-sync="f-vac-sal" min="1" max="30000" step="100" value="6000" aria-label="Monthly Salary (Basic or Gross) slider">
+      
+    </div>
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-vac-days">Leave Days Taken / Accrued</label>
+      <div class="input-wrap"><input type="number" id="f-vac-days" value="21" min="0.5" max="180" step="0.5" inputmode="decimal"><span class="affix end">days</span></div>
+      <input type="range" id="s-f-vac-days" data-sync="f-vac-days" min="0.5" max="60" step="1" value="21" aria-label="Leave Days Taken / Accrued slider">
+      
+    </div>
+        <div class="field">
+          <label for="f-vac-div">Payroll Day Divisor</label>
+          <select id="f-vac-div">
+            <option value="30" selected>30 days (Calendar month standard)</option>
+            <option value="26">26 days (6-day workweek)</option>
+            <option value="22">22 days (5-day workweek)</option>
+            <option value="21.67">21.67 days (260 ÷ 12)</option>
+          </select>
+        </div>
+      </div>
+      <div class="seg" data-target="f-vac-mode" role="group" aria-label="Payout mode">
+        <button type="button" class="active" data-v="leave">Paid Leave Salary</button>
+        <button type="button" data-v="encash">Unused Leave Encashment</button>
+      </div>
+      <input type="hidden" id="f-vac-mode" value="leave">
+      
+    <div class="field">
+      <label for="f-vac-bonus">Fixed Leave Allowance / Ticket Stipend (Optional)</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-vac-bonus" value="0" min="0" max="1000000" step="50" inputmode="decimal">
+      </div>
+      
+      
+    </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-business" href="/global-severance-calculator.html" data-k="end-of-service, gratuity &amp; severance calculator (us, canada, europe, uk, gulf, india) end-of-service &amp; severance auto-applies us, canada, uk, europe, saudi, uae, gulf, india, pakistan &amp; australia laws. end of service calculator eos esob gratuity severance redundancy payout usa america canada europe eu uk germany france netherlands spain italy ireland switzerland saudi arabia uae qatar kuwait bahrain oman india pakistan australia philippines tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <span class="tool-body">
+      <strong>End-of-Service &amp; Severance</strong>
+      <small>Auto-applies US, Canada, UK, Europe, Saudi, UAE, Gulf, India, Pakistan &amp; Australia laws.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/overtime-pay-calculator.html" data-k="overtime pay &amp; holiday wage calculator overtime pay calculate regular, overtime (1.25×/1.5×/2×), and weekend or holiday gross pay. overtime pay calculator time and a half double time holiday pay hourly rate salary overtime labor law extra hours wage tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Overtime Pay</strong>
+      <small>Calculate regular, overtime (1.25×/1.5×/2×), and weekend or holiday gross pay.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/hourly-to-salary-calculator.html" data-k="hourly to annual salary &amp; paycheck calculator hourly to salary convert hourly wages to gross and net annual, monthly, and bi-weekly pay. hourly to salary calculator paycheck wage annual monthly biweekly net take home pay tax rate tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2M2 9h20"/></svg></span>
+    <span class="tool-body">
+      <strong>Hourly to Salary</strong>
+      <small>Convert hourly wages to gross and net annual, monthly, and bi-weekly pay.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/salary-raise-calculator.html" data-k="salary raise &amp; pay increase calculator salary raise calculate your new salary, gross raise, and after-tax monthly take-home gain. salary raise calculator pay increase promotion percentage net monthly marginal tax hourly rate tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8 12l4-4 4 4"/></svg></span>
+    <span class="tool-body">
+      <strong>Salary Raise</strong>
+      <small>Calculate your new salary, gross raise, and after-tax monthly take-home gain.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/business-days-calculator.html" data-k="days between dates &amp; business days counter days between dates count total days, weekdays, weekends, and holidays between any two dates. days between dates counter between days calculator business days working days duration date difference weekdays exclude weekends holidays everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+    <span class="tool-body">
+      <strong>Days Between Dates</strong>
+      <small>Count total days, weekdays, weekends, and holidays between any two dates.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/age-date-difference-calculator.html" data-k="exact age &amp; date difference calculator age &amp; date difference years, months, days, weeks, and hours between any two calendar dates. age calculator date difference days between dates countdown birthday tenure duration weeks hours everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+    <span class="tool-body">
+      <strong>Age &amp; Date Difference</strong>
+      <small>Years, months, days, weeks, and hours between any two calendar dates.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/savings-goal-calculator.html" data-k="savings goal &amp; emergency fund calculator savings goal find the exact monthly deposit needed to reach any target balance on time. savings goal calculator emergency fund monthly deposit target house deposit travel wedding apy finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Savings Goal</strong>
+      <small>Find the exact monthly deposit needed to reach any target balance on time.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/emergency-fund-calculator.html" data-k="emergency fund savings calculator emergency fund calculate your 3–12 month cash safety net and exact months needed to fund it. emergency fund calculator rainy day savings 3 months 6 months cash reserve safety net runway finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <span class="tool-body">
+      <strong>Emergency Fund</strong>
+      <small>Calculate your 3–12 month cash safety net and exact months needed to fund it.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>A 30-day calendar divisor is common across Gulf and monthly-salaried contracts, while 22 or 26 days reflects standard working-day formulas.</li><li>Use Paid Leave Salary to value upcoming time off, or Unused Leave Encashment to estimate remaining leave payout on exit.</li><li>Add fixed leave allowances or annual travel stipends separately to see your total pre-leave cash figure.</li><li>Remember to subtract unpaid absences or tax withholdings that apply on your payslip.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Vacation Leave Pay Calculator Works</h2>
+      <p>Paid annual leave and unused leave encashment are among the most common payroll calculations for employees preparing for vacation or changing jobs.</p><p>Enter your monthly salary (confirm whether your contract uses basic wage or full gross wage), the number of leave days accrued or taken, and the payroll day divisor specified in your company policy.</p><p>Toggle between Paid Leave Salary and Unused Leave Encashment, and optionally include any contractual leave allowance or ticket stipend. You immediately receive your daily wage rate, leave payout total, and equivalent months of pay.</p><p>Company handbooks and regional labor statutes define whether weekends and public holidays inside a vacation count as leave days, so confirm the final figure with HR before relying on it.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Daily Pay Rate = Monthly Salary ÷ Divisor (30, 26, 22, or 21.67)<br>Leave / Encashment Pay = Daily Pay Rate × Leave Days<br>Total Payout = Leave Pay + Fixed Leave Allowance</div>
+      <p>Always match the divisor (30 vs. 26 vs. 22) and wage basis (Basic vs. Gross) stated in your employment contract.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: 21 Days on a 30-Day Divisor</h3><p style="margin:0;">On a 6,000 monthly salary divided by 30 (200/day), 21 days of paid annual leave equals 4,200 gross before any travel allowance.</p></div><div class="example-box"><h3>Example 2: Exit Leave Encashment</h3><p style="margin:0;">Leaving a job with 12 unused days on a 22-working-day divisor with a 4,400 basic wage equals 200/day × 12 = 2,400 encashment.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>Should I use Basic Salary or Gross Salary?</summary><p>Many countries calculate leave salary on total contractual wage while calculating exit encashment on basic salary alone. Check your HR policy.</p></details><details class="faq-item"><summary>Why do employers use different divisors like 30 or 22?</summary><p>A 30-day divisor values calendar days including weekends; a 22- or 26-day divisor values only scheduled working days.</p></details><details class="faq-item"><summary>Is the leave encashment figure guaranteed?</summary><p>No. Carry-over caps, forfeited days, notice offsets, taxes, and contract clauses can change your final settlement payout.</p></details><details class="faq-item"><summary>Does unused leave payout include end-of-service gratuity?</summary><p>No. Use our End-of-Service &amp; Severance Calculator to estimate gratuity separately and add both figures together.</p></details>
+    </article>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Built for global accuracy.</span>
+      <span>Results are for educational planning &mdash; not financial, tax, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<div class="pwa-banner" id="pwa-banner" role="region" aria-label="Install CalcPointer App" hidden>
+  <span class="pwa-banner-ic" aria-hidden="true">=</span>
+  <div class="pwa-banner-text">
+    <strong>Install CalcPointer App</strong>
+    <small>Instant home-screen access &bull; Works fast on mobile</small>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
+  <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install on iPhone / iPad</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
+  </div>
+</div>
+<script src="/currencies.js?v=5.1" defer></script>
+<script src="/app.js?v=5.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overtime Pay &amp; Holiday Wage Calculator | CalcPointer</title>
+  <meta name="description" content="Free overtime pay calculator converting monthly salary or hourly wages into exact overtime, double-time, and holiday pay totals in 165+ currencies.">
+  <link rel="canonical" href="https://calcpointer.com/overtime-pay-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Overtime Pay &amp; Holiday Wage Calculator | CalcPointer">
+  <meta property="og:description" content="Free overtime pay calculator converting monthly salary or hourly wages into exact overtime, double-time, and holiday pay totals in 165+ currencies.">
+  <meta property="og:url" content="https://calcpointer.com/overtime-pay-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Overtime Pay &amp; Holiday Wage Calculator | CalcPointer">
+  <meta name="twitter:description" content="Free overtime pay calculator converting monthly salary or hourly wages into exact overtime, double-time, and holiday pay totals in 165+ currencies.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CalcPointer">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=5.1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Overtime Pay & Holiday Wage Calculator","url":"https://calcpointer.com/overtime-pay-calculator.html","applicationCategory":"Tax, Salary & Business","operatingSystem":"Web","description":"Free overtime pay calculator converting monthly salary or hourly wages into exact overtime, double-time, and holiday pay totals in 165+ currencies.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Tax, Salary & Business","item":"https://calcpointer.com/#cat-business"},{"@type":"ListItem","position":3,"name":"Overtime Pay","item":"https://calcpointer.com/overtime-pay-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this calculate take-home pay after tax?","acceptedAnswer":{"@type":"Answer","text":"No. Overtime totals shown are gross pre-tax amounts. Income tax, social insurance, or pension deductions depend on your local payroll laws."}},{"@type":"Question","name":"Which monthly hours divisor should I use?","acceptedAnswer":{"@type":"Answer","text":"A 40-hour workweek averages about 173.3 hours/month (40 × 52 ÷ 12). A 48-hour workweek averages 208 hours/month."}},{"@type":"Question","name":"Are these overtime rates guaranteed by law?","acceptedAnswer":{"@type":"Answer","text":"No. Labor laws specify different multipliers and wage bases across countries and sectors. Verify your contract and national labor code."}},{"@type":"Question","name":"What is the difference between 1.5× and 2.0×?","acceptedAnswer":{"@type":"Answer","text":"1.5× adds 50% above your base hourly wage (time and a half). 2.0× doubles your base hourly wage (double time), common on rest days or public holidays."}}]}</script>
+</head>
+<body data-calc="overtime">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Menu</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a href="/#cat-finance">Finance</a><a href="/#cat-metals">FX &amp; Gold</a><a href="/#cat-business">Business</a><a href="/#cat-health">Health</a><a href="/#cat-home">Home &amp; Auto</a><a href="/#cat-tools">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
+        <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
+        <span class="country-name" id="cp-country-name">United States</span>
+        <span class="cur-btn-chev" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<div class="country-modal" id="country-modal" role="dialog" aria-modal="true" aria-label="Choose Country" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong>Select Your Country</strong>
+      <button type="button" class="icon-btn" id="country-close" aria-label="Close country selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="country-search" placeholder="Search 195+ countries or currency (USD, INR, SAR, GBP...)" aria-label="Search countries" autocomplete="off">
+    </div>
+    <ul class="country-list" id="country-list" role="listbox" aria-label="Countries"></ul>
+    <div class="country-empty" id="country-empty" hidden>No matching countries found.</div>
+  </div>
+</div>
+<div class="country-modal currency-modal" id="currency-modal" role="dialog" aria-modal="true" aria-label="Choose Currency" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong id="currency-modal-title">Select Currency</strong>
+      <button type="button" class="icon-btn" id="currency-close" aria-label="Close currency selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="currency-search" placeholder="Search country, currency, or code (e.g. SAR, India, USD)..." aria-label="Search currencies" autocomplete="off">
+    </div>
+    <ul class="country-list" id="currency-list" role="listbox" aria-label="Currencies A to Z"></ul>
+    <div class="country-empty" id="currency-empty" hidden>No matching currencies found.</div>
+  </div>
+</div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="home-back-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <a href="/#cat-business" class="bc-cat">Tax, Salary &amp; Business</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-cur">Overtime Pay</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Overtime Pay &amp; Holiday Wage Calculator</h1>
+      <p class="page-lead">Free overtime pay calculator converting monthly salary or hourly wages into exact overtime, double-time, and holiday pay totals in 165+ currencies.</p>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <div class="calc-cur-bar">
+          <label for="calc-cur-override">Currency</label>
+          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
+            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
+            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
+            <span class="cur-btn-chev" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      <div class="seg" data-target="f-basis" role="group" aria-label="Base pay input">
+        <button type="button" class="active" data-v="hourly">Hourly Rate</button>
+        <button type="button" data-v="monthly">Monthly Salary</button>
+      </div>
+      <input type="hidden" id="f-basis" value="hourly">
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-base-pay">Hourly Rate / Monthly Salary</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-base-pay" value="25" min="0.01" max="10000000" step="0.5" inputmode="decimal">
+      </div>
+      
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-std-hrs">Monthly Standard Hours (Salary Mode)</label>
+      <div class="input-wrap"><input type="number" id="f-std-hrs" value="208" min="80" max="300" step="1" inputmode="decimal"><span class="affix end">hrs</span></div>
+      
+      
+    </div>
+      </div>
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-reg-hrs">Regular Hours Worked</label>
+      <div class="input-wrap"><input type="number" id="f-reg-hrs" value="160" min="0" max="400" step="0.5" inputmode="decimal"><span class="affix end">hrs</span></div>
+      
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-ot-hrs">Overtime Hours</label>
+      <div class="input-wrap"><input type="number" id="f-ot-hrs" value="18" min="0" max="300" step="0.5" inputmode="decimal"><span class="affix end">hrs</span></div>
+      <input type="range" id="s-f-ot-hrs" data-sync="f-ot-hrs" min="0" max="80" step="1" value="18" aria-label="Overtime Hours slider">
+      
+    </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-ot-mult">Overtime Rate Multiplier</label>
+          <select id="f-ot-mult">
+            <option value="1.25">1.25× (Common base + 25%)</option>
+            <option value="1.5" selected>1.5× (Time and a half)</option>
+            <option value="1.75">1.75×</option>
+            <option value="2">2.0× (Double time)</option>
+          </select>
+        </div>
+        
+    <div class="field">
+      <label for="f-hol-hrs">Holiday / Weekend Hours (2×)</label>
+      <div class="input-wrap"><input type="number" id="f-hol-hrs" value="0" min="0" max="150" step="0.5" inputmode="decimal"><span class="affix end">hrs</span></div>
+      
+      
+    </div>
+      </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-business" href="/hourly-to-salary-calculator.html" data-k="hourly to annual salary &amp; paycheck calculator hourly to salary convert hourly wages to gross and net annual, monthly, and bi-weekly pay. hourly to salary calculator paycheck wage annual monthly biweekly net take home pay tax rate tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2M2 9h20"/></svg></span>
+    <span class="tool-body">
+      <strong>Hourly to Salary</strong>
+      <small>Convert hourly wages to gross and net annual, monthly, and bi-weekly pay.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/vacation-leave-salary-calculator.html" data-k="vacation &amp; annual leave salary calculator vacation leave pay estimate paid annual leave wages, unused leave encashment &amp; daily pay rate. vacation salary calculator annual leave pay unused leave encashment holiday payout daily wage rate payroll exit settlement tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+    <span class="tool-body">
+      <strong>Vacation Leave Pay</strong>
+      <small>Estimate paid annual leave wages, unused leave encashment &amp; daily pay rate.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/global-severance-calculator.html" data-k="end-of-service, gratuity &amp; severance calculator (us, canada, europe, uk, gulf, india) end-of-service &amp; severance auto-applies us, canada, uk, europe, saudi, uae, gulf, india, pakistan &amp; australia laws. end of service calculator eos esob gratuity severance redundancy payout usa america canada europe eu uk germany france netherlands spain italy ireland switzerland saudi arabia uae qatar kuwait bahrain oman india pakistan australia philippines tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <span class="tool-body">
+      <strong>End-of-Service &amp; Severance</strong>
+      <small>Auto-applies US, Canada, UK, Europe, Saudi, UAE, Gulf, India, Pakistan &amp; Australia laws.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/salary-raise-calculator.html" data-k="salary raise &amp; pay increase calculator salary raise calculate your new salary, gross raise, and after-tax monthly take-home gain. salary raise calculator pay increase promotion percentage net monthly marginal tax hourly rate tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8 12l4-4 4 4"/></svg></span>
+    <span class="tool-body">
+      <strong>Salary Raise</strong>
+      <small>Calculate your new salary, gross raise, and after-tax monthly take-home gain.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/freelance-rate-calculator.html" data-k="freelance hourly rate &amp; project pricing calculator freelance rate find your sustainable hourly and day rate after taxes, expenses &amp; time off. freelance rate calculator consultant hourly day rate pricing contractor self employed billable hours overhead tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></span>
+    <span class="tool-body">
+      <strong>Freelance Rate</strong>
+      <small>Find your sustainable hourly and day rate after taxes, expenses &amp; time off.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/business-days-calculator.html" data-k="days between dates &amp; business days counter days between dates count total days, weekdays, weekends, and holidays between any two dates. days between dates counter between days calculator business days working days duration date difference weekdays exclude weekends holidays everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+    <span class="tool-body">
+      <strong>Days Between Dates</strong>
+      <small>Count total days, weekdays, weekends, and holidays between any two dates.</small>
+    </span>
+  </a><a class="tool-card c-business" href="/vat-sales-tax-calculator.html" data-k="global vat, gst &amp; sales tax calculator (add &amp; remove) vat / gst &amp; sales tax forward (add tax) and reverse (extract embedded tax) for any rate worldwide. vat calculator gst sales tax reverse vat remove add tax hst uk eu australia canada us invoice receipt tax, salary &amp; business">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3l-3 2-2-2-2 2-2-2-2 2-3-2z"/><path d="M9 9h6M9 13h6"/></svg></span>
+    <span class="tool-body">
+      <strong>VAT / GST &amp; Sales Tax</strong>
+      <small>Forward (add tax) and reverse (extract embedded tax) for any rate worldwide.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Calculator</strong>
+      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Choose Hourly Rate for direct shift math, or Monthly Salary to derive your effective hourly base automatically.</li><li>Common overtime multipliers range from 1.25× to 1.5× (time and a half), with 2.0× frequently applied to public holidays or rest days.</li><li>Always verify whether statutory overtime uses Basic Wage alone or Actual/Gross Wage in your country.</li><li>Double-check local weekly hour caps before calculating extra shift eligibility.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Overtime Pay Calculator Works</h2>
+      <p>Whether you work hourly shifts or earn a fixed monthly salary, calculating extra-hours pay accurately protects your paycheck and helps employers budget payroll cleanly.</p><p>Switch between Hourly Rate and Monthly Salary mode. In salary mode, enter your monthly standard working hours (commonly 208 hours for a 48-hour week or 173.3 hours for a 40-hour week) to derive your hourly base.</p><p>Enter regular hours worked, overtime hours with the applicable multiplier (1.25×, 1.5×, 1.75×, or 2.0×), and any holiday or weekend double-time hours. The calculator breaks down regular pay, overtime earnings, holiday earnings, and combined gross total instantly.</p><p>Because overtime rules vary widely by jurisdiction—and some salaried exempt roles exclude overtime—treat this result as a gross pre-tax planning estimate and confirm payroll rules with HR.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Hourly Base = Monthly Salary ÷ Standard Monthly Hours (in Salary Mode)<br>Overtime Pay = Overtime Hours × Hourly Base × Multiplier<br>Total Gross Pay = (Regular Hrs × Base) + Overtime Pay + (Holiday Hrs × Base × 2)</div>
+      <p>Standard monthly hour benchmarks: 40 hrs/wk ≈ 173.3 hrs/mo | 48 hrs/wk ≈ 208 hrs/mo.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: Hourly Time-and-a-Half</h3><p style="margin:0;">At $25/hour, working 160 regular hours ($4,000) plus 18 overtime hours at 1.5× ($37.50/hr = $675) yields $4,675 gross pay before taxes.</p></div><div class="example-box"><h3>Example 2: Monthly Salary Plus Holiday Shift</h3><p style="margin:0;">A 4,800 monthly salary on a 208-hour base equals 23.08/hour. Ten overtime hours at 1.5× plus 8 holiday hours at 2× add 346.15 + 369.23 = 715.38 in extra pay.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>Does this calculate take-home pay after tax?</summary><p>No. Overtime totals shown are gross pre-tax amounts. Income tax, social insurance, or pension deductions depend on your local payroll laws.</p></details><details class="faq-item"><summary>Which monthly hours divisor should I use?</summary><p>A 40-hour workweek averages about 173.3 hours/month (40 × 52 ÷ 12). A 48-hour workweek averages 208 hours/month.</p></details><details class="faq-item"><summary>Are these overtime rates guaranteed by law?</summary><p>No. Labor laws specify different multipliers and wage bases across countries and sectors. Verify your contract and national labor code.</p></details><details class="faq-item"><summary>What is the difference between 1.5× and 2.0×?</summary><p>1.5× adds 50% above your base hourly wage (time and a half). 2.0× doubles your base hourly wage (double time), common on rest days or public holidays.</p></details>
+    </article>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Built for global accuracy.</span>
+      <span>Results are for educational planning &mdash; not financial, tax, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<div class="pwa-banner" id="pwa-banner" role="region" aria-label="Install CalcPointer App" hidden>
+  <span class="pwa-banner-ic" aria-hidden="true">=</span>
+  <div class="pwa-banner-text">
+    <strong>Install CalcPointer App</strong>
+    <small>Instant home-screen access &bull; Works fast on mobile</small>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
+  <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install on iPhone / iPad</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
+  </div>
+</div>
+<script src="/currencies.js?v=5.1" defer></script>
+<script src="/app.js?v=5.1" defer></script>
+</body>
+</html>

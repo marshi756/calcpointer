@@ -1133,6 +1133,78 @@
           'Tap = to save the current answer as ANS for chained multi-step formulas.'
         ],
         disclaimer: 'Evaluated locally via safe arithmetic parsing; extreme values may reflect standard IEEE-754 floating-point precision limits.'
+      },
+      'overtime': {
+        title: 'Overtime payroll check',
+        tone: 'info',
+        items: [
+          'Confirm whether your contract uses Basic Wage or Full Gross Wage when computing hourly overtime rates.',
+          'Double-check holiday and rest-day multipliers under your local labor statute.'
+        ],
+        disclaimer: 'Gross estimate only: Excludes income tax, social insurance, and statutory caps. Confirm final payroll rules with HR or a labor specialist.'
+      },
+      'vacation-salary': {
+        title: 'Annual leave payout check',
+        tone: 'info',
+        items: [
+          'Match the payroll divisor (30, 26, or 22 days) specified in your employment contract or employee handbook.',
+          'Add contractual travel stipends separately; exit gratuity is calculated on the End-of-Service tool.'
+        ],
+        disclaimer: 'Estimate only: Leave accrual caps, unpaid absences, taxes, and contract rules vary by employer and jurisdiction and are not guaranteed.'
+      },
+      'emi-prepayment': {
+        title: 'Prepayment strategy tip',
+        tone: 'good',
+        items: [
+          'Extra payments made early in a loan yield far bigger compounding interest savings than the same amount paid near maturity.',
+          'Confirm your lender reduces remaining tenure rather than lowering monthly EMI, and check for prepayment penalties.'
+        ],
+        disclaimer: 'Projection only: Assumes a fixed APR and steady extra payments with zero penalties. Variable-rate loans fluctuate and savings are not guaranteed.'
+      },
+      'refinance': {
+        title: 'Refinance break-even check',
+        tone: 'info',
+        items: [
+          'Include every upfront cost—origination, appraisal, title, and legal fees—to get an honest break-even timeline.',
+          'Avoid blindly resetting back to a long term if lower monthly payments raise lifetime total interest.'
+        ],
+        disclaimer: 'Planning estimate: Assumes fixed rates and excludes taxes, insurance, and escrow shifts. Request official lender quotes before refinancing.'
+      },
+      'capital-gains': {
+        title: 'Capital gains planning note',
+        tone: 'info',
+        items: [
+          'Enter documented buy/sell commissions and transaction fees to avoid overstating taxable profit.',
+          'Verify holding-period thresholds and annual tax-free exemptions that apply in your tax residency.'
+        ],
+        disclaimer: 'Educational estimate only — not tax advice. Tax rates, surcharges, exemptions, and loss-offset rules vary by country and are not guaranteed.'
+      },
+      'heart-rate': {
+        title: 'Training zone guidance',
+        tone: 'info',
+        items: [
+          'Measure resting heart rate after waking for a more accurate personalized Karvonen (HRR) calculation.',
+          'Pair Zone 2 steady cardio with brief higher-zone efforts based on your fitness level and recovery.'
+        ],
+        disclaimer: 'Wellness estimate only: Individual Max HR varies ±10–12 bpm. Heat, stress, caffeine, and medications affect BPM—consult a clinician if unsure.'
+      },
+      'lean-body': {
+        title: 'Body composition reading tip',
+        tone: 'info',
+        items: [
+          'Compare Boer, James, and Hume side by side to gauge a realistic lean-tissue range.',
+          'Use lean body mass alongside Body Fat % when tracking long-term strength or fat-loss trends.'
+        ],
+        disclaimer: 'Formula estimate only: Population equations cannot measure muscle directly; athletes and clinical needs should verify with DEXA or a professional.'
+      },
+      'gpa-to-pct': {
+        title: 'Transcript conversion tip',
+        tone: 'info',
+        items: [
+          'Switch between Standard Linear, CBSE ×9.5, and VTU formulas to compare common academic scales.',
+          'Always confirm the exact conversion formula accepted by your target university or employer.'
+        ],
+        disclaimer: 'Reference estimate only: Institutions apply unique rounding, honors weighting, and transcript policies. Official evaluations supersede calculator estimates.'
       }
     };
     return map[calcId] || {
@@ -1998,19 +2070,19 @@
         var fullAward = (first5 * 0.5 + after5 * 1.0) * salary;
         if (sep === 'resign') {
           if (years < 2) { factor = 0; statusText = 'Art. 85 · Under 2 yrs (0%)'; statusTone = 'warn'; }
-          else if (years < 5) { factor = 1 / 3; statusText = 'Art. 85 · Resignation 2–5 yrs (⅓ award)'; statusTone = 'info'; }
-          else if (years < 10) { factor = 2 / 3; statusText = 'Art. 85 · Resignation 5–10 yrs (⅔ award)'; statusTone = 'info'; }
+          else if (years <= 5) { factor = 1 / 3; statusText = 'Art. 85 · Resignation 2–5 yrs (⅓ award)'; statusTone = 'info'; }
+          else if (years < 10) { factor = 2 / 3; statusText = 'Art. 85 · Resignation >5–10 yrs (⅔ award)'; statusTone = 'info'; }
           else { factor = 1; statusText = 'Art. 85 · Resignation 10+ yrs (100%)'; statusTone = 'good'; }
         } else {
           factor = 1; statusText = 'Art. 84 · Contract End / Termination (100%)'; statusTone = 'good';
         }
         baseAward = fullAward * factor;
-        ruleNote = 'Saudi Art. 84/85: 0.5 month/yr for first 5 years, then 1 full month/yr.';
+        ruleNote = 'Saudi Art. 84/85: 0.5 month/yr for first 5 years, then 1 full month/yr (prorated).';
         rows.push(['First 5 yrs (' + fmtNum(first5, 2) + ' × 0.5 mo)', fmtCur(first5 * 0.5 * salary)]);
         if (after5 > 0) rows.push(['After 5 yrs (' + fmtNum(after5, 2) + ' × 1.0 mo)', fmtCur(after5 * salary)]);
         if (sep === 'resign') rows.push(['Art. 85 resignation factor', fmtNum(factor * 100, 1) + '% of ' + fmtCur(fullAward)]);
-        tips.push('Verify with HR whether Basic Salary or Actual Wage (basic + housing/transport) applies.');
-        tips.push('Under Art. 87, certain force-majeure resignations qualify for 100% even under 10 years.');
+        tips.push('Uses last Actual Wage (basic + fixed housing/transport allowances) — verify exact contract terms with HR.');
+        tips.push('2025 amendment (RD M/44): resignations must be written; deemed accepted after 30 days (7-day withdrawal window). Art. 87 covers force-majeure exceptions.');
       } else if (law === 'AE') {
         lawName = 'United Arab Emirates';
         article = 'UAE Federal Decree-Law No. 33 of 2021, Article 51';
@@ -2053,8 +2125,8 @@
         var kCapped = Math.min(kRaw, salary * 18);
         if (sep === 'resign') {
           if (years < 3) { factor = 0; statusText = 'Art. 53 · Resignation <3 yrs (0%)'; statusTone = 'warn'; }
-          else if (years < 5) { factor = 0.5; statusText = 'Art. 53 · Resignation 3–5 yrs (50%)'; statusTone = 'info'; }
-          else if (years < 10) { factor = 2 / 3; statusText = 'Art. 53 · Resignation 5–10 yrs (⅔)'; statusTone = 'info'; }
+          else if (years <= 5) { factor = 0.5; statusText = 'Art. 53 · Resignation 3–5 yrs (50%)'; statusTone = 'info'; }
+          else if (years < 10) { factor = 2 / 3; statusText = 'Art. 53 · Resignation >5–10 yrs (⅔)'; statusTone = 'info'; }
           else { factor = 1; statusText = 'Art. 53 · Resignation 10+ yrs (100%)'; statusTone = 'good'; }
         } else {
           factor = 1; statusText = kRaw > salary * 18 ? 'Law No. 6 · Capped at 18 months' : 'Law No. 6 · Termination (100%)';
@@ -2084,7 +2156,7 @@
         statusText = 'RD 53/2023 · 1 full month per year';
         rows.push(['Service award (' + fmtNum(years, 2) + ' × 1.0 mo)', fmtCur(baseAward)]);
         ruleNote = 'Oman RD 53/2023 awards 1 full month of basic wage per year of service.';
-        tips.push('Confirm whether your employment contract grants a higher gratuity rate.');
+        tips.push('Note: Years worked before RD 53/2023 took effect used the legacy 15-day rate for the first 3 years (RD 35/2003).');
       } else if (law === 'US') {
         lawName = 'United States';
         article = 'US Federal Law (No mandatory statutory severance — Typical Guide)';
@@ -2113,22 +2185,22 @@
       } else if (law === 'GB') {
         lawName = 'United Kingdom';
         article = 'UK Employment Rights Act 1996, Section 162 (Statutory Redundancy)';
-        formula = 'Standard (ages 22–40): 1.0 wk/yr (capped at 20 yrs)\n<22 yrs: 0.5 wk/yr | 41+ yrs: 1.5 wks/yr\nEligibility: ≥2 yrs | Weekly pay statutory cap applies';
+        formula = 'Standard (ages 22–40): 1.0 wk/yr (capped at 20 yrs)\n<22 yrs: 0.5 wk/yr | 41+ yrs: 1.5 wks/yr\nCap (from 6 Apr 2026): £751/wk (max £22,530)';
         var ukYrs = Math.min(20, Math.floor(years));
         if (years < 2) {
           baseAward = 0; statusText = 'ERA 1996 · Under 2 yrs (Not eligible)'; statusTone = 'warn';
         } else {
           var wkGross = salary / 4.3333;
-          var ukWkCap = (getCur() === 'GBP') ? Math.min(wkGross, 700) : wkGross;
+          var ukWkCap = (getCur() === 'GBP') ? Math.min(wkGross, 751) : wkGross;
           baseAward = ukWkCap * ukYrs;
           statusText = 'ERA 1996 · ' + ukYrs + ' capped yrs (1.0 wk/yr base)';
-          statusTone = (getCur() === 'GBP' && wkGross > 700) ? 'info' : 'good';
+          statusTone = (getCur() === 'GBP' && wkGross > 751) ? 'info' : 'good';
           rows.push(['Reckonable years (max 20)', ukYrs + ' yrs × ' + fmtCur(ukWkCap) + '/wk']);
-          if (getCur() === 'GBP' && wkGross > 700) rows.push(['Statutory weekly cap note', '£700/wk cap applied (verify current tax year)']);
+          if (getCur() === 'GBP' && wkGross > 751) rows.push(['Statutory weekly cap applied', '£751/wk (since 6 Apr 2026; was £719 in 2025/26)']);
         }
         ruleNote = 'Uses standard 1.0 wk/yr band (ages 22–40). Use 0.5× under 22 or 1.5× for years aged 41+.';
         tips.push('Statutory redundancy up to £30,000 is generally tax-free in the UK.');
-        tips.push('Statutory weekly cap updates every April on GOV.UK.');
+        tips.push('Weekly cap updates every April on GOV.UK (£751/wk from 6 Apr 2026; £719/wk for Apr 2025–Apr 2026).');
       } else if (law === 'DE') {
         lawName = 'Germany';
         article = 'Germany KSchG §1a (Dismissal Protection Act — Abfindung Guide)';
@@ -2159,16 +2231,16 @@
       } else if (law === 'NL') {
         lawName = 'Netherlands';
         article = 'Netherlands Civil Code — Burgerlijk Wetboek Art. 7:673';
-        formula = 'Transitievergoeding = (1 ÷ 3) × Gross Monthly Salary × Years\nAccrues prorated from Day 1 (statutory annual max cap applies)';
+        formula = 'Transitievergoeding = (1 ÷ 3) × Gross Monthly Salary × Years\nAccrues from Day 1 | 2026 cap: €102,000 (or 1 yr salary if higher)';
         var nlRaw = (1 / 3) * salary * years;
-        var nlCap = (getCur() === 'EUR') ? 94000 : Infinity;
+        var nlCap = (getCur() === 'EUR') ? Math.max(102000, salary * 12) : Infinity;
         baseAward = Math.min(nlRaw, nlCap);
-        statusText = (nlRaw > nlCap) ? 'Art. 7:673 · Capped at €94,000 guide' : 'Art. 7:673 · ⅓ month per year (from Day 1)';
+        statusText = (nlRaw > nlCap) ? 'Art. 7:673 · 2026 statutory cap applied' : 'Art. 7:673 · ⅓ month per year (from Day 1)';
         statusTone = (nlRaw > nlCap) ? 'warn' : 'good';
         rows.push(['Transition payment (⅓ × ' + fmtNum(years, 2) + ' yrs)', fmtCur(nlRaw)]);
-        if (nlRaw > nlCap) rows.push(['Statutory cap note', fmtCur(nlCap) + ' (or 1 yr salary if higher)']);
+        if (nlRaw > nlCap) rows.push(['2026 statutory cap applied', fmtCur(nlCap) + ' (max €102k or 1 yr salary)']);
         ruleNote = 'Dutch transition payment equals ⅓ gross monthly salary per year including 8% holiday allowance.';
-        tips.push('Include your 8% vakantiegeld (holiday pay) and fixed bonuses in gross monthly salary.');
+        tips.push('Include your 8% vakantiegeld (holiday pay) and fixed bonuses; 2025 cap was €98,000, 2026 cap is €102,000.');
       } else if (law === 'ES') {
         lawName = 'Spain';
         article = 'Spain Workers’ Statute (Estatuto de los Trabajadores) Art. 53';
@@ -2251,7 +2323,7 @@
           if (getCur() === 'INR' && inRaw > inCap) rows.push(['Statutory limit applied', fmtCur(inCap)]);
         }
         ruleNote = 'India Act applies to Basic + Dearness Allowance (DA); 6+ months rounds up to the next year.';
-        tips.push('Tax exemption limit under the Act is ₹20,00,000 for most private-sector employees.');
+        tips.push('Private-sector tax-free ceiling is ₹20,00,000 (₹25L applies to Central Govt employees). Fixed-term staff qualify after 1 yr pro-rata.');
       } else if (law === 'PK') {
         lawName = 'Pakistan';
         article = 'Pakistan Industrial & Commercial Employment (Standing Orders) Ord. 1968';
@@ -3533,6 +3605,421 @@
           disclaimer: 'Estimate only: Actual coverage depends on wall texture, applicator type, brand formula, and painter technique. Material cost excludes primer, tools, labor, and taxes and is not guaranteed.'
         }
       };
+    },
+
+    'overtime': function () {
+      var basis = strVal('f-basis') || 'hourly';
+      var baseInput = Math.max(0, val('f-base-pay'));
+      var stdHrs = Math.max(40, val('f-std-hrs') || 208);
+      var regHrs = Math.max(0, val('f-reg-hrs'));
+      var otHrs = Math.max(0, val('f-ot-hrs'));
+      var mult = Math.max(1, parseFloat(strVal('f-ot-mult') || '1.5'));
+      var holHrs = Math.max(0, val('f-hol-hrs'));
+      var hourlyBase = basis === 'monthly' ? (baseInput / stdHrs) : baseInput;
+      var regPay = basis === 'monthly' ? baseInput : (regHrs * hourlyBase);
+      var otRate = hourlyBase * mult;
+      var otPay = otHrs * otRate;
+      var holRate = hourlyBase * 2;
+      var holPay = holHrs * holRate;
+      var total = regPay + otPay + holPay;
+      var extraPay = otPay + holPay;
+      var totalHrs = (basis === 'monthly' ? stdHrs : regHrs) + otHrs + holHrs;
+      return {
+        label: 'Total gross pay (incl. overtime & holiday)',
+        big: fmtCur2(total),
+        status: {
+          text: 'Extra pay: ' + fmtCur2(extraPay) + ' · Hourly base ' + fmtCur2(hourlyBase) + '/hr',
+          tone: extraPay > 0 ? 'good' : 'info'
+        },
+        segments: [
+          { name: 'Regular pay', val: Math.max(0.01, regPay) },
+          { name: 'Overtime (' + mult + '×)', val: Math.max(0, otPay) },
+          { name: 'Holiday (2×)', val: Math.max(0, holPay) }
+        ],
+        rows: [
+          ['Hourly base rate', fmtCur2(hourlyBase) + '/hr' + (basis === 'monthly' ? ' (÷ ' + fmtNum(stdHrs, 0) + ' hrs)' : '')],
+          ['Regular base pay', fmtCur2(regPay)],
+          ['Overtime pay (' + fmtNum(otHrs, 1) + ' hrs × ' + mult + '×)', fmtCur2(otPay) + ' (' + fmtCur2(otRate) + '/hr)'],
+          ['Holiday / weekend (' + fmtNum(holHrs, 1) + ' hrs × 2×)', fmtCur2(holPay)],
+          ['Total hours counted', fmtNum(totalHrs, 1) + ' hrs']
+        ],
+        note: 'Gross pre-tax pay calculated before statutory deductions or allowances.',
+        guidance: {
+          title: 'Overtime payroll check',
+          tone: 'info',
+          items: [
+            'Verify whether your local labor code computes overtime using Basic Salary or Total Actual Wage.',
+            'Switch to Monthly Salary mode if your contract quotes a fixed monthly figure rather than an hourly rate.'
+          ],
+          disclaimer: 'Estimate only: Excludes income tax, social insurance, and statutory hour caps. Final overtime entitlement depends on your employment contract and local labor law and is not guaranteed.'
+        }
+      };
+    },
+
+    'vacation-salary': function () {
+      var sal = Math.max(0, val('f-vac-sal'));
+      var days = Math.max(0, val('f-vac-days'));
+      var div = Math.max(15, parseFloat(strVal('f-vac-div') || '30'));
+      var mode = strVal('f-vac-mode') || 'leave';
+      var bonus = Math.max(0, val('f-vac-bonus'));
+      var daily = sal / div;
+      var leavePay = daily * days;
+      var total = leavePay + bonus;
+      var monthsEq = sal > 0 ? total / sal : 0;
+      return {
+        label: mode === 'encash' ? 'Estimated unused leave encashment' : 'Estimated paid annual leave salary',
+        big: fmtCur2(total),
+        status: {
+          text: fmtCur2(daily) + '/day × ' + fmtNum(days, 1) + ' days · ' + fmtNum(monthsEq, 2) + ' mo pay',
+          tone: 'good'
+        },
+        segments: [
+          { name: mode === 'encash' ? 'Leave encashment' : 'Leave salary', val: Math.max(0.01, leavePay) },
+          { name: 'Allowance / stipend', val: Math.max(0, bonus) }
+        ],
+        rows: [
+          ['Daily pay rate (÷ ' + fmtNum(div, div % 1 === 0 ? 0 : 2) + ')', fmtCur2(daily) + '/day'],
+          [mode === 'encash' ? 'Encashed leave (' + fmtNum(days, 1) + ' d)' : 'Paid leave (' + fmtNum(days, 1) + ' d)', fmtCur2(leavePay)],
+          ['Fixed leave allowance / stipend', fmtCur2(bonus)],
+          ['Equivalent months of salary', fmtNum(monthsEq, 2) + ' months']
+        ],
+        note: 'Uses ' + fmtNum(div, div % 1 === 0 ? 0 : 2) + '-day payroll divisor — adjust to match your contract.',
+        guidance: {
+          title: 'Annual leave payout check',
+          tone: 'info',
+          items: [
+            'Many contracts compute paid leave on gross salary while calculating unused leave encashment on basic salary only.',
+            'Check whether weekends and public holidays falling inside your trip count toward leave days.'
+          ],
+          disclaimer: 'Estimate only: Employer carry-over caps, notice deductions, taxes, and labor statutes vary globally. Verify final leave settlements with HR — payouts are not guaranteed.'
+        }
+      };
+    },
+
+    'emi-prepayment': function () {
+      var bal = Math.max(0, val('f-pp-bal'));
+      var apr = Math.max(0, val('f-pp-rate'));
+      var yrs = Math.max(0.25, val('f-pp-yrs') || 1);
+      var extra = Math.max(0, val('f-pp-extra'));
+      var lump = Math.max(0, val('f-pp-lump'));
+      var r = apr / 100 / 12;
+      var n = Math.max(1, Math.round(yrs * 12));
+      var baseEmi = r === 0 ? (bal / n) : pmt(r, n, bal);
+      // Baseline schedule
+      var baseInt = Math.max(0, baseEmi * n - bal);
+      // Accelerated simulation
+      var curBal = Math.max(0, bal - lump);
+      var accInt = 0;
+      var accMonths = 0;
+      var maxIter = n + 12;
+      while (curBal > 0.01 && accMonths < maxIter) {
+        var interest = curBal * r;
+        var pay = baseEmi + extra;
+        if (pay <= interest) {
+          accMonths = maxIter;
+          break;
+        }
+        var principalPaid = Math.min(curBal, pay - interest);
+        accInt += interest;
+        curBal -= principalPaid;
+        accMonths++;
+      }
+      var intSaved = Math.max(0, baseInt - accInt);
+      var mosSaved = Math.max(0, n - accMonths);
+      var yrsSaved = mosSaved / 12;
+      return {
+        label: 'Total interest saved',
+        big: fmtCur(intSaved),
+        status: {
+          text: mosSaved > 0 ? ('Paid off ' + mosSaved + ' months (' + fmtNum(yrsSaved, 1) + ' yrs) earlier') : 'Add extra monthly or lump-sum payment to see savings',
+          tone: mosSaved > 0 ? 'good' : 'info'
+        },
+        segments: [
+          { name: 'Interest saved', val: Math.max(0, intSaved) },
+          { name: 'Remaining interest', val: Math.max(0.01, accInt) },
+          { name: 'Principal balance', val: Math.max(0.01, bal) }
+        ],
+        rows: [
+          ['Original monthly EMI', fmtCur2(baseEmi) + ' (' + n + ' mos)'],
+          ['Accelerated monthly payment', fmtCur2(baseEmi + extra) + ' (' + accMonths + ' mos)'],
+          ['Original total interest', fmtCur(baseInt)],
+          ['New total interest', fmtCur(accInt)],
+          ['Time cut from loan', mosSaved + ' mos (' + fmtNum(yrsSaved, 1) + ' yrs)']
+        ],
+        note: 'Assumes one-time lump sum applies today directly to principal and extra payments reduce tenure.',
+        guidance: {
+          title: 'Prepayment strategy tip',
+          tone: 'good',
+          items: [
+            'Ask your lender in writing to apply extra payments toward principal and shorten tenure (not advance next month’s EMI).',
+            'Check your agreement for prepayment penalties or early-closure fees before sending a lump sum.'
+          ],
+          disclaimer: 'Projection only: Assumes a fixed APR and consistent payments with no penalties. Variable interest rates, skipped payments, and lender fees change actual savings and are not guaranteed.'
+        }
+      };
+    },
+
+    'refinance': function () {
+      var bal = Math.max(0, val('f-rf-bal'));
+      var oldApr = Math.max(0, val('f-rf-old-rate'));
+      var oldYrs = Math.max(1, val('f-rf-old-yrs') || 1);
+      var newApr = Math.max(0, val('f-rf-new-rate'));
+      var newYrs = Math.max(1, val('f-rf-new-yrs') || 1);
+      var costs = Math.max(0, val('f-rf-cost'));
+      var oldR = oldApr / 100 / 12;
+      var oldN = Math.round(oldYrs * 12);
+      var newR = newApr / 100 / 12;
+      var newN = Math.round(newYrs * 12);
+      var oldEmi = oldR === 0 ? (bal / oldN) : pmt(oldR, oldN, bal);
+      var newEmi = newR === 0 ? (bal / newN) : pmt(newR, newN, bal);
+      var monthlyDiff = oldEmi - newEmi;
+      var oldInt = Math.max(0, oldEmi * oldN - bal);
+      var newInt = Math.max(0, newEmi * newN - bal);
+      var netLifeSavings = oldInt - (newInt + costs);
+      var breakEven = monthlyDiff > 0.01 ? Math.ceil(costs / monthlyDiff) : 0;
+      return {
+        label: 'Net lifetime savings (after closing costs)',
+        big: (netLifeSavings >= 0 ? '' : '−') + fmtCur(Math.abs(netLifeSavings)),
+        status: {
+          text: monthlyDiff > 0 ? ('Saves ' + fmtCur2(monthlyDiff) + '/mo · Break-even in ' + breakEven + ' mos (' + fmtNum(breakEven / 12, 1) + ' yrs)') : ('Monthly payment rises ' + fmtCur2(Math.abs(monthlyDiff)) + '/mo'),
+          tone: netLifeSavings > 0 && monthlyDiff > 0 ? 'good' : 'warn'
+        },
+        segments: [
+          { name: 'New total interest', val: Math.max(0.01, newInt) },
+          { name: 'Closing costs', val: Math.max(0, costs) },
+          { name: 'Net savings', val: Math.max(0, netLifeSavings) }
+        ],
+        rows: [
+          ['Current monthly payment', fmtCur2(oldEmi) + ' (' + oldApr.toFixed(2) + '% · ' + oldYrs + 'y)'],
+          ['New monthly payment', fmtCur2(newEmi) + ' (' + newApr.toFixed(2) + '% · ' + newYrs + 'y)'],
+          ['Monthly payment difference', (monthlyDiff >= 0 ? 'Save ' : '+') + fmtCur2(Math.abs(monthlyDiff)) + '/mo'],
+          ['Break-even timeline', monthlyDiff > 0 ? (breakEven + ' months (' + fmtNum(breakEven / 12, 1) + ' yrs)') : 'No monthly break-even'],
+          ['Total interest comparison', fmtCur(oldInt) + ' → ' + fmtCur(newInt)]
+        ],
+        note: 'Principal & interest comparison only; excludes property taxes, insurance, and escrow adjustments.',
+        guidance: {
+          title: 'Refinance decision check',
+          tone: netLifeSavings > 0 ? 'good' : 'warn',
+          items: [
+            'Refinancing typically pays off only if you keep the property longer than your break-even period (' + (breakEven > 0 ? breakEven + ' months' : 'N/A') + ').',
+            'Watch out for resetting to a longer loan term—lower monthly payments can still hide higher total lifetime interest.'
+          ],
+          disclaimer: 'Estimate only: Actual mortgage quotes depend on credit score, LTV, lender fees, and market rate moves. Past rate trends do not guarantee future offers — request official lender disclosures.'
+        }
+      };
+    },
+
+    'capital-gains': function () {
+      var buy = Math.max(0, val('f-cg-buy'));
+      var sell = Math.max(0, val('f-cg-sell'));
+      var fees = Math.max(0, val('f-cg-fees'));
+      var exempt = Math.max(0, val('f-cg-exempt'));
+      var rate = Math.max(0, Math.min(100, val('f-cg-rate')));
+      var term = strVal('f-cg-term') || 'long';
+      var netGain = sell - buy - fees;
+      var taxable = Math.max(0, netGain - exempt);
+      var tax = taxable * (rate / 100);
+      var afterTax = netGain - tax;
+      var effRate = netGain > 0 ? (tax / netGain) * 100 : 0;
+      var roiPct = (buy + fees) > 0 ? (afterTax / (buy + fees)) * 100 : 0;
+      return {
+        label: netGain >= 0 ? 'Net after-tax profit kept' : 'Net capital loss (no tax owed)',
+        big: (afterTax >= 0 ? '' : '−') + fmtCur2(Math.abs(afterTax)),
+        status: {
+          text: netGain >= 0 ? ('Est. tax: ' + fmtCur2(tax) + ' (' + fmtNum(effRate, 1) + '% effective) · ' + (term === 'long' ? 'Long-term' : 'Short-term')) : ('Taxable gain: ' + fmtCur2(0) + ' · Loss ROI ' + fmtNum(roiPct, 1) + '%'),
+          tone: netGain >= 0 ? 'good' : 'warn'
+        },
+        segments: [
+          { name: 'After-tax profit', val: Math.max(0, afterTax) },
+          { name: 'Tax owed', val: Math.max(0, tax) },
+          { name: 'Cost basis + fees', val: Math.max(0.01, buy + fees) }
+        ],
+        rows: [
+          ['Net gain / (loss) before tax', (netGain >= 0 ? '' : '−') + fmtCur2(Math.abs(netGain))],
+          ['Annual tax-free exemption', fmtCur2(Math.min(exempt, Math.max(0, netGain)))],
+          ['Taxable gain', fmtCur2(taxable)],
+          ['Estimated tax (' + fmtNum(rate, 1) + '%)', fmtCur2(tax)],
+          ['After-tax return (ROI)', (roiPct >= 0 ? '+' : '') + fmtNum(roiPct, 1) + '%']
+        ],
+        note: (term === 'long' ? 'Long-term (> 1 yr)' : 'Short-term (≤ 1 yr)') + ' rate entered manually — adjust to match your local tax bracket.',
+        guidance: {
+          title: 'Capital gains tax note',
+          tone: 'info',
+          items: [
+            'Holding assets beyond 1 year qualifies for reduced long-term capital gains tax rates in many countries.',
+            'Keep receipts for broker fees, stamp duties, or direct property improvements to verify your adjusted cost basis.'
+          ],
+          disclaimer: 'Educational estimate only — not tax advice. Capital gains brackets, exemptions, surcharges, and loss-carryforward rules vary by country and residency and are not guaranteed.'
+        }
+      };
+    },
+
+    'heart-rate': function () {
+      var age = Math.max(12, Math.min(100, val('f-hr-age') || 30));
+      var rest = Math.max(30, Math.min(120, val('f-hr-rest') || 60));
+      var method = strVal('f-hr-method') || 'karvonen';
+      var maxHr = method === 'tanaka' ? Math.round(208 - 0.7 * age) : Math.round(220 - age);
+      var hrr = Math.max(20, maxHr - rest);
+      function bpm(pct) {
+        return method === 'karvonen' ? Math.round(rest + hrr * pct) : Math.round(maxHr * pct);
+      }
+      var z1 = [bpm(0.50), bpm(0.60)];
+      var z2 = [bpm(0.60), bpm(0.70)];
+      var z3 = [bpm(0.70), bpm(0.80)];
+      var z4 = [bpm(0.80), bpm(0.90)];
+      var z5 = [bpm(0.90), maxHr];
+      return {
+        label: 'Estimated maximum heart rate (' + (method === 'tanaka' ? 'Tanaka' : method === 'karvonen' ? 'Karvonen HRR' : '220 − Age') + ')',
+        big: maxHr + ' bpm',
+        status: {
+          text: 'Zone 2 Aerobic / Fat Burn: ' + z2[0] + '–' + z2[1] + ' bpm',
+          tone: 'good'
+        },
+        segments: [
+          { name: 'Zone 1–2 Easy', val: Math.max(1, z2[1] - z1[0]) },
+          { name: 'Zone 3 Tempo', val: Math.max(1, z3[1] - z3[0]) },
+          { name: 'Zone 4–5 Peak', val: Math.max(1, z5[1] - z4[0]) }
+        ],
+        rows: [
+          ['Zone 1 — Warm-Up (50–60%)', z1[0] + '–' + z1[1] + ' bpm'],
+          ['Zone 2 — Fat Burn / Base (60–70%)', z2[0] + '–' + z2[1] + ' bpm'],
+          ['Zone 3 — Aerobic / Tempo (70–80%)', z3[0] + '–' + z3[1] + ' bpm'],
+          ['Zone 4 — Threshold (80–90%)', z4[0] + '–' + z4[1] + ' bpm'],
+          ['Zone 5 — VO₂ Max Peak (90–100%)', z5[0] + '–' + z5[1] + ' bpm']
+        ],
+        note: method === 'karvonen' ? ('Heart Rate Reserve (HRR) = ' + maxHr + ' − ' + rest + ' = ' + hrr + ' bpm.') : ('Switch to Karvonen (HRR) to factor in your ' + rest + ' bpm resting heart rate.'),
+        guidance: {
+          title: 'Cardio training tip',
+          tone: 'info',
+          items: [
+            'Spend the bulk of weekly endurance volume in Zone 2 — a steady pace where you can still speak short sentences.',
+            'Measure resting heart rate calmly upon waking for the sharpest Karvonen target zones.'
+          ],
+          disclaimer: 'General wellness estimate only — not medical advice. Real Max HR can vary ±10–12 bpm by genetics, heat, caffeine, or medications. Consult a physician before vigorous exercise.'
+        }
+      };
+    },
+
+    'lean-body': function () {
+      var m = getHealthMetrics();
+      var sex = strVal('f-sex') || 'm';
+      var w = m.kg;
+      var h = m.cm;
+      var boer, james, hume;
+      if (sex === 'f') {
+        boer = 0.252 * w + 0.473 * h - 48.3;
+        james = 1.07 * w - 148 * Math.pow(w / h, 2);
+        hume = 0.29569 * w + 0.41813 * h - 43.2933;
+      } else {
+        boer = 0.407 * w + 0.267 * h - 19.2;
+        james = 1.1 * w - 128 * Math.pow(w / h, 2);
+        hume = 0.32810 * w + 0.33929 * h - 29.5336;
+      }
+      boer = Math.max(10, Math.min(w, boer));
+      james = Math.max(10, Math.min(w, james));
+      hume = Math.max(10, Math.min(w, hume));
+      var avg = (boer + james + hume) / 3;
+      var fat = Math.max(0, w - avg);
+      var lbmPct = w > 0 ? (avg / w) * 100 : 0;
+      var fatPct = 100 - lbmPct;
+      var unit = m.isImp ? 'lb' : 'kg';
+      var conv = function (kgVal) { return m.isImp ? kgVal * 2.20462262 : kgVal; };
+      return {
+        label: 'Estimated lean body mass (3-formula avg)',
+        big: fmtNum(conv(avg), 1) + ' ' + unit,
+        status: {
+          text: fmtNum(lbmPct, 1) + '% lean · ' + fmtNum(fatPct, 1) + '% est. fat (' + fmtNum(conv(fat), 1) + ' ' + unit + ')',
+          tone: 'good'
+        },
+        segments: [
+          { name: 'Lean body mass', val: Math.max(0.1, avg) },
+          { name: 'Estimated fat mass', val: Math.max(0.1, fat) }
+        ],
+        rows: [
+          ['Boer formula (1984)', fmtNum(conv(boer), 1) + ' ' + unit + ' (' + fmtNum((boer / w) * 100, 1) + '%)'],
+          ['Hume formula (1966)', fmtNum(conv(hume), 1) + ' ' + unit + ' (' + fmtNum((hume / w) * 100, 1) + '%)'],
+          ['James formula (1976)', fmtNum(conv(james), 1) + ' ' + unit + ' (' + fmtNum((james / w) * 100, 1) + '%)'],
+          ['Estimated body fat mass', fmtNum(conv(fat), 1) + ' ' + unit + ' (' + fmtNum(fatPct, 1) + '%)'],
+          ['Daily protein guide (1.6 g/kg LBM)', fmtNum(avg * 1.6, 0) + ' g/day']
+        ],
+        note: 'Inputs: ' + (sex === 'f' ? 'Female' : 'Male') + ' · ' + fmtNum(conv(w), 1) + ' ' + unit + ' · ' + (m.isImp ? (strVal('f-ft') + ' ft ' + strVal('f-in') + ' in') : (fmtNum(h, 0) + ' cm')) + '.',
+        guidance: {
+          title: 'Body composition reading tip',
+          tone: 'info',
+          items: [
+            'Lean body mass represents muscle, bone, organs, skin, and water combined — everything except stored fat.',
+            'Comparing Boer, Hume, and James together helps spot outliers on larger or very athletic frames.'
+          ],
+          disclaimer: 'Estimate only — not medical advice. Height/weight equations rely on population averages and cannot directly scan muscle vs. fat; verify with a DEXA scan or clinician if needed.'
+        }
+      };
+    },
+
+    'gpa-to-pct': function () {
+      var mode = strVal('f-gp-mode') || 'gpa-to-pct';
+      var raw = Math.max(0, val('f-gp-score'));
+      var scale = parseFloat(strVal('f-gp-scale') || '4');
+      var formula = strVal('f-gp-formula') || 'linear';
+      var pct = 0;
+      var gpa = 0;
+      var formulaLabel = 'Standard Linear';
+      if (mode === 'pct-to-gpa') {
+        pct = Math.min(100, raw);
+        if (formula === 'cbse95' && scale === 10) {
+          gpa = pct / 9.5;
+          formulaLabel = 'CBSE 10-Point (÷ 9.5)';
+        } else if (formula === 'vtu' && scale === 10) {
+          gpa = (pct / 10) + 0.75;
+          formulaLabel = 'VTU Reverse (% ÷ 10 + 0.75)';
+        } else {
+          gpa = (pct / 100) * scale;
+          formulaLabel = 'Standard Linear (% ÷ 100 × ' + scale + ')';
+        }
+        gpa = Math.max(0, Math.min(scale, gpa));
+      } else {
+        gpa = Math.min(scale, raw);
+        if (formula === 'cbse95' && scale === 10) {
+          pct = gpa * 9.5;
+          formulaLabel = 'CBSE 10-Point (× 9.5)';
+        } else if (formula === 'vtu' && scale === 10) {
+          pct = (gpa - 0.75) * 10;
+          formulaLabel = 'VTU ((CGPA − 0.75) × 10)';
+        } else {
+          pct = (gpa / scale) * 100;
+          formulaLabel = 'Standard Linear (GPA ÷ ' + scale + ' × 100)';
+        }
+        pct = Math.max(0, Math.min(100, pct));
+      }
+      var band = pct >= 90 ? 'Distinction / Summa / A+' : pct >= 80 ? 'First Class / A' : pct >= 70 ? 'First Division / B+' : pct >= 60 ? 'Second Class / B' : pct >= 50 ? 'Pass / C' : 'Below Typical Pass';
+      var linPct = (gpa / scale) * 100;
+      return {
+        label: mode === 'pct-to-gpa' ? ('Equivalent GPA on ' + scale.toFixed(1) + ' scale') : 'Estimated equivalent percentage',
+        big: mode === 'pct-to-gpa' ? (fmtNum(gpa, 2) + ' / ' + scale.toFixed(1)) : (fmtNum(pct, 1) + '%'),
+        status: {
+          text: band + ' · ' + formulaLabel,
+          tone: pct >= 70 ? 'good' : pct >= 50 ? 'info' : 'warn'
+        },
+        segments: [
+          { name: 'Converted score', val: Math.max(0.01, pct) },
+          { name: 'Remaining to 100%', val: Math.max(0, 100 - pct) }
+        ],
+        rows: [
+          ['Input score', mode === 'pct-to-gpa' ? (fmtNum(pct, 1) + '%') : (fmtNum(gpa, 2) + ' / ' + scale.toFixed(1))],
+          ['Formula applied', formulaLabel],
+          ['Standard linear equivalent', fmtNum(linPct, 1) + '% (' + fmtNum((pct / 100) * 4, 2) + ' / 4.0)'],
+          ['Typical academic band', band]
+        ],
+        note: scale === 10 ? 'Select CBSE ×9.5 or VTU above when converting 10.0 Indian university transcripts.' : 'CBSE ×9.5 and VTU apply specifically to the 10.0 scale; Linear is used for 4.0 and 5.0 scales.',
+        guidance: {
+          title: 'Transcript conversion tip',
+          tone: 'info',
+          items: [
+            'Many universities publish an official conversion rule on the back of the printed transcript.',
+            'Comparing Linear vs. CBSE/VTU estimates helps prepare self-reported applications clearly.'
+          ],
+          disclaimer: 'Reference estimate only: Universities, credential evaluators, and employers apply unique official conversion tables and rounding policies — results are not guaranteed.'
+        }
+      };
     }
   };
 
@@ -3958,7 +4445,7 @@
     }
 
     // Seamless Metric <-> Imperial toggle for Health calculators + female hip field toggle on Body Fat
-    if (id === 'bmi' || id === 'tdee' || id === 'bodyfat' || id === 'ideal-weight' || id === 'macro') {
+    if (id === 'bmi' || id === 'tdee' || id === 'bodyfat' || id === 'ideal-weight' || id === 'macro' || id === 'lean-body') {
       initHealthUnitToggle(id, form, defaults, run);
     }
 
@@ -4029,7 +4516,7 @@
       OM: ['Monthly Basic Salary', 'Auto-matched: Oman RD 53/2023 (1 full month/yr of service).'],
       US: ['Gross Monthly Salary', 'US guide (no federal mandate) — edit typical Weeks/Yr & Cap below.'],
       CA: ['Gross Monthly Salary', 'Canada ESA / common-law guide — edit Weeks/Yr & Cap below.'],
-      GB: ['Gross Monthly Salary', 'Auto-matched: UK ERA 1996 §162 (1 wk/yr standard, 20-yr cap, £700/wk cap note).'],
+      GB: ['Gross Monthly Salary', 'Auto-matched: UK ERA 1996 §162 (1 wk/yr standard, 20-yr cap, £751/wk 2026 cap).'],
       DE: ['Gross Monthly Salary', 'Auto-matched: Germany KSchG §1a guide (0.5 mo/yr).'],
       FR: ['Gross Monthly Salary', 'Auto-matched: France Art. L1234-9/R1234-2 (¼ mo ≤10y, ⅓ mo >10y).'],
       NL: ['Gross Monthly Salary (incl. 8%)', 'Auto-matched: Netherlands Art. 7:673 (⅓ mo/yr from Day 1).'],
