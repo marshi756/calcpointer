@@ -90,70 +90,119 @@
       }
     } catch (e) {}
 
-    // 2. Skip banner if already installed in standalone mode
+    var banner = document.getElementById('pwa-banner');
+    var installBtn = document.getElementById('pwa-install-btn');
+    var closeBtn = document.getElementById('pwa-close-btn');
+    var hdrBtn = document.getElementById('hdr-get-app');
+    var drawerBtn = document.getElementById('drawer-get-app');
+    var iosModal = document.getElementById('pwa-ios-modal');
+    var iosClose = document.getElementById('pwa-ios-close');
+    var guideTitle = document.getElementById('pwa-guide-title');
+    var guideSteps = document.getElementById('pwa-guide-steps');
+
+    function hideAllInstallUI() {
+      if (banner) banner.hidden = true;
+      if (hdrBtn) hdrBtn.hidden = true;
+      if (drawerBtn) drawerBtn.hidden = true;
+    }
+
+    // 2. Hide install UI completely if already running as installed standalone app
     var isStandalone = false;
     try {
       isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
         window.navigator.standalone === true;
     } catch (e) {}
-    if (isStandalone) return;
-
-    var banner = document.getElementById('pwa-banner');
-    var installBtn = document.getElementById('pwa-install-btn');
-    var closeBtn = document.getElementById('pwa-close-btn');
-    var iosModal = document.getElementById('pwa-ios-modal');
-    var iosClose = document.getElementById('pwa-ios-close');
-    if (!banner || !installBtn || !closeBtn) return;
+    if (isStandalone) {
+      hideAllInstallUI();
+      return;
+    }
 
     function isDismissed() {
       var ts = parseInt(lsGet('cp_pwa_dismissed') || '0', 10);
       return ts > 0 && (Date.now() - ts) < 7 * 24 * 60 * 60 * 1000;
     }
 
+    function closeMobileDrawer() {
+      var nav = document.getElementById('top-nav');
+      var scrim = document.getElementById('nav-scrim');
+      var mBtn = document.getElementById('menu-toggle');
+      if (nav) nav.classList.remove('open');
+      if (scrim) scrim.classList.remove('open');
+      document.body.classList.remove('nav-open');
+      if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
+    }
+
     var deferredPrompt = null;
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
     var isSafariIOS = isIOS && !/crios|fxios|edgios|opios/i.test(navigator.userAgent || '');
+    var isAndroid = /android/i.test(navigator.userAgent || '');
 
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      if (!isDismissed()) {
+      if (banner && !isDismissed()) {
         banner.hidden = false;
       }
     });
 
     window.addEventListener('appinstalled', function () {
       deferredPrompt = null;
-      banner.hidden = true;
+      hideAllInstallUI();
       lsSet('cp_pwa_dismissed', String(Date.now() + 365 * 24 * 60 * 60 * 1000));
       showToast('CalcPointer installed on your device!');
     });
 
-    if (isSafariIOS && !isDismissed()) {
+    if (banner && isSafariIOS && !isDismissed()) {
       banner.hidden = false;
     }
 
-    installBtn.addEventListener('click', function () {
+    function showInstallGuide() {
+      if (!iosModal) return;
+      if (guideTitle && guideSteps) {
+        if (isSafariIOS) {
+          guideTitle.textContent = 'Install on iPhone / iPad';
+          guideSteps.innerHTML = '1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.';
+        } else if (isAndroid) {
+          guideTitle.textContent = 'Install CalcPointer App';
+          guideSteps.innerHTML = '1. Tap the browser menu (<strong>&vellip;</strong>) in the top-right corner.<br>2. Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.<br>3. Confirm to get CalcPointer right on your home screen &mdash; no Play Store needed.';
+        } else {
+          guideTitle.textContent = 'Install CalcPointer App';
+          guideSteps.innerHTML = '1. Click the <strong>install icon</strong> in your browser&rsquo;s address bar (or open the browser menu).<br>2. Select <strong>Install CalcPointer</strong> / <strong>Add to Home Screen</strong>.<br>3. Launch anytime in one click, even on slow connections.';
+        }
+      }
+      iosModal.hidden = false;
+    }
+
+    function triggerInstall() {
+      closeMobileDrawer();
       if (deferredPrompt) {
         deferredPrompt.prompt();
         deferredPrompt.userChoice.then(function (choice) {
           deferredPrompt = null;
-          banner.hidden = true;
-          if (choice && choice.outcome !== 'accepted') {
+          if (banner) banner.hidden = true;
+          if (choice && choice.outcome === 'accepted') {
+            hideAllInstallUI();
+          } else {
             lsSet('cp_pwa_dismissed', String(Date.now()));
           }
         }).catch(function () {
-          banner.hidden = true;
+          if (banner) banner.hidden = true;
         });
-      } else if (isSafariIOS && iosModal) {
-        iosModal.hidden = false;
+      } else {
+        showInstallGuide();
       }
-    });
+    }
 
-    closeBtn.addEventListener('click', function () {
-      banner.hidden = true;
-      lsSet('cp_pwa_dismissed', String(Date.now()));
-    });
+    if (installBtn) installBtn.addEventListener('click', triggerInstall);
+    if (hdrBtn) hdrBtn.addEventListener('click', triggerInstall);
+    if (drawerBtn) drawerBtn.addEventListener('click', triggerInstall);
+
+    if (closeBtn && banner) {
+      closeBtn.addEventListener('click', function () {
+        banner.hidden = true;
+        lsSet('cp_pwa_dismissed', String(Date.now()));
+      });
+    }
 
     if (iosClose && iosModal) {
       iosClose.addEventListener('click', function () { iosModal.hidden = true; });

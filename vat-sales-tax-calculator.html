@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="/style.css?v=6.0">
+  <link rel="stylesheet" href="/style.css?v=6.1">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Global VAT, GST & Sales Tax Calculator","url":"https://calcpointer.com/vat-sales-tax-calculator.html","applicationCategory":"Tax, Salary & Business","operatingSystem":"Web","description":"Instant global VAT, GST, HST, and sales tax calculator. Switch between adding tax to a net price and reverse-calculating embedded tax from a gross receipt.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Tax, Salary & Business","item":"https://calcpointer.com/business-salary-calculators.html"},{"@type":"ListItem","position":3,"name":"VAT / GST & Sales Tax","item":"https://calcpointer.com/vat-sales-tax-calculator.html"}]}</script>
@@ -54,8 +54,10 @@
       <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
       <a href="/finance-calculators.html">Finance</a><a href="/currency-metals-calculators.html">FX &amp; Gold</a><a href="/business-salary-calculators.html">Business</a><a href="/health-wellness-calculators.html">Health</a><a href="/home-auto-energy-calculators.html">Home &amp; Auto</a><a href="/everyday-utilities-calculators.html">Utilities</a>
       <a href="/about.html">About</a>
+      <button type="button" class="drawer-get-app-btn" id="drawer-get-app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg><span>Get App &mdash; Install Free</span></button>
     </nav>
     <div class="header-actions">
+      <button type="button" class="get-app-btn" id="hdr-get-app" aria-label="Install CalcPointer App" title="Install CalcPointer on your phone or computer"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg><span>Get App</span></button>
       <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
         <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
         <span class="country-name" id="cp-country-name">United States</span>
@@ -310,14 +312,14 @@
   <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
   <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
 </div>
-<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-guide-title" hidden>
   <div class="pwa-ios-card">
-    <h3>Install on iPhone / iPad</h3>
-    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <h3 id="pwa-guide-title">Install CalcPointer App</h3>
+    <p id="pwa-guide-steps">1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
     <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
   </div>
 </div>
-<script src="/currencies.js?v=6.0" defer></script>
-<script src="/app.js?v=6.0" defer></script>
+<script src="/currencies.js?v=6.1" defer></script>
+<script src="/app.js?v=6.1" defer></script>
 </body>
 </html>
