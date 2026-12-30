@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Interest Calculator (Years, Months &amp; Days) | CalcPointer</title>
+  <meta name="description" content="Free simple interest calculator computing exact interest earned or owed and final maturity amount across years, months, or exact calendar days.">
+  <link rel="canonical" href="https://calcpointer.com/simple-interest-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Simple Interest Calculator (Years, Months &amp; Days) | CalcPointer">
+  <meta property="og:description" content="Free simple interest calculator computing exact interest earned or owed and final maturity amount across years, months, or exact calendar days.">
+  <meta property="og:url" content="https://calcpointer.com/simple-interest-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Simple Interest Calculator (Years, Months &amp; Days) | CalcPointer">
+  <meta name="twitter:description" content="Free simple interest calculator computing exact interest earned or owed and final maturity amount across years, months, or exact calendar days.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CalcPointer">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=6.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Simple Interest Calculator","url":"https://calcpointer.com/simple-interest-calculator.html","applicationCategory":"Finance & Investing","operatingSystem":"Web","description":"Free simple interest calculator computing exact interest earned or owed and final maturity amount across years, months, or exact calendar days.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Finance & Investing","item":"https://calcpointer.com/finance-calculators.html"},{"@type":"ListItem","position":3,"name":"Simple Interest","item":"https://calcpointer.com/simple-interest-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between simple and compound interest?","acceptedAnswer":{"@type":"Answer","text":"Simple interest applies strictly to your original principal. Compound interest adds earned interest back into the balance so future periods earn interest on interest."}},{"@type":"Question","name":"Does a 360-day vs. 365-day year change daily results?","acceptedAnswer":{"@type":"Answer","text":"Yes. Commercial banks sometimes use a 360-day basis (Actual/360), producing slightly higher daily interest than the standard 365-day year."}},{"@type":"Question","name":"Are simple interest savings returns guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Actual returns depend on your contract terms, taxes, inflation, and any early withdrawal penalties."}},{"@type":"Question","name":"Can this tool calculate flat-rate auto loan interest?","acceptedAnswer":{"@type":"Answer","text":"Yes. Flat-rate car loans calculate total interest using the simple interest formula on the original loan amount before dividing equally by months."}}]}</script>
+</head>
+<body data-calc="simple-interest">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Menu</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a href="/finance-calculators.html">Finance</a><a href="/currency-metals-calculators.html">FX &amp; Gold</a><a href="/business-salary-calculators.html">Business</a><a href="/health-wellness-calculators.html">Health</a><a href="/home-auto-energy-calculators.html">Home &amp; Auto</a><a href="/everyday-utilities-calculators.html">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
+        <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
+        <span class="country-name" id="cp-country-name">United States</span>
+        <span class="cur-btn-chev" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<div class="country-modal" id="country-modal" role="dialog" aria-modal="true" aria-label="Choose Country" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong>Select Your Country</strong>
+      <button type="button" class="icon-btn" id="country-close" aria-label="Close country selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="country-search" placeholder="Search 195+ countries or currency (USD, INR, SAR, GBP...)" aria-label="Search countries" autocomplete="off">
+    </div>
+    <ul class="country-list" id="country-list" role="listbox" aria-label="Countries"></ul>
+    <div class="country-empty" id="country-empty" hidden>No matching countries found.</div>
+  </div>
+</div>
+<div class="country-modal currency-modal" id="currency-modal" role="dialog" aria-modal="true" aria-label="Choose Currency" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong id="currency-modal-title">Select Currency</strong>
+      <button type="button" class="icon-btn" id="currency-close" aria-label="Close currency selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="currency-search" placeholder="Search country, currency, or code (e.g. SAR, India, USD)..." aria-label="Search currencies" autocomplete="off">
+    </div>
+    <ul class="country-list" id="currency-list" role="listbox" aria-label="Currencies A to Z"></ul>
+    <div class="country-empty" id="currency-empty" hidden>No matching currencies found.</div>
+  </div>
+</div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="home-back-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <a href="/finance-calculators.html" class="bc-cat">Finance &amp; Investing</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-cur">Simple Interest</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Simple Interest Calculator</h1>
+      <p class="page-lead">Free simple interest calculator computing exact interest earned or owed and final maturity amount across years, months, or exact calendar days.</p>
+      <div class="eeat-byline">
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg> Formula verified by CalcPointer Editorial</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Updated Dec 2026</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/editorial-policy.html">Methodology</a>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <div class="calc-cur-bar">
+          <label for="calc-cur-override">Currency</label>
+          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
+            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
+            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
+            <span class="cur-btn-chev" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      
+    <div class="field">
+      <label for="f-si-p">Principal Amount</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-si-p" value="10000" min="1" max="100000000" step="100" inputmode="decimal">
+      </div>
+      <input type="range" id="s-f-si-p" data-sync="f-si-p" min="1" max="250000" step="500" value="10000" aria-label="Principal Amount slider">
+      
+    </div>
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-si-r">Annual Interest Rate</label>
+      <div class="input-wrap"><input type="number" id="f-si-r" value="7.5" min="0" max="50" step="0.1" inputmode="decimal"><span class="affix end">%</span></div>
+      <input type="range" id="s-f-si-r" data-sync="f-si-r" min="0" max="20" step="0.1" value="7.5" aria-label="Annual Interest Rate slider">
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-si-t">Time Period</label>
+      <input type="number" id="f-si-t" value="3" min="0.1" max="10000" step="0.5" inputmode="decimal">
+      
+      
+    </div>
+      </div>
+      <div class="seg" data-target="f-si-unit" role="group" aria-label="Time unit">
+        <button type="button" class="active" data-v="years">Years</button>
+        <button type="button" data-v="months">Months</button>
+        <button type="button" data-v="days">Days</button>
+      </div>
+      <input type="hidden" id="f-si-unit" value="years">
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-finance" href="/compound-interest-calculator.html" data-k="compound interest &amp; wealth growth calculator compound interest project long-term savings growth with monthly deposits and compounding frequency. compound interest calculator wealth growth investment savings apy apr daily monthly quarterly compounding future value finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+    <span class="tool-body">
+      <strong>Compound Interest</strong>
+      <small>Project long-term savings growth with monthly deposits and compounding frequency.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/savings-goal-calculator.html" data-k="savings goal &amp; emergency fund calculator savings goal find the exact monthly deposit needed to reach any target balance on time. savings goal calculator emergency fund monthly deposit target house deposit travel wedding apy finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Savings Goal</strong>
+      <small>Find the exact monthly deposit needed to reach any target balance on time.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/loan-calculator.html" data-k="universal personal &amp; business loan calculator loan calculator fixed monthly payment, total interest, and repayment breakdown for any loan. loan calculator personal loan business loan student loan monthly payment apr interest amortization finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7h18L12 2zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg></span>
+    <span class="tool-body">
+      <strong>Loan Calculator</strong>
+      <small>Fixed monthly payment, total interest, and repayment breakdown for any loan.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/emi-prepayment-calculator.html" data-k="loan &amp; emi prepayment savings calculator emi prepayment see exact interest saved and months cut off your loan with extra payments. emi prepayment calculator extra loan payment mortgage payoff early lump sum interest saved tenure reduction amortization finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+    <span class="tool-body">
+      <strong>EMI Prepayment</strong>
+      <small>See exact interest saved and months cut off your loan with extra payments.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/sip-investment-calculator.html" data-k="step-up sip &amp; monthly investment calculator step-up sip plan recurring monthly investing with annual step-ups and inflation adjustment. sip calculator step up monthly investment etf index fund recurring wealth mutual fund inflation adjusted return finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg></span>
+    <span class="tool-body">
+      <strong>Step-Up SIP</strong>
+      <small>Plan recurring monthly investing with annual step-ups and inflation adjustment.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/inflation-calculator.html" data-k="inflation &amp; purchasing power calculator inflation calculator see how rising prices erode buying power and what future costs may look like. inflation calculator purchasing power future cost value of money cpi erosion savings real value finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+    <span class="tool-body">
+      <strong>Inflation Calculator</strong>
+      <small>See how rising prices erode buying power and what future costs may look like.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/emergency-fund-calculator.html" data-k="emergency fund savings calculator emergency fund calculate your 3–12 month cash safety net and exact months needed to fund it. emergency fund calculator rainy day savings 3 months 6 months cash reserve safety net runway finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <span class="tool-body">
+      <strong>Emergency Fund</strong>
+      <small>Calculate your 3–12 month cash safety net and exact months needed to fund it.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-calculator.html" data-k="instant percentage &amp; percent change calculator percentage calculator compute x% of y, ratio percentage, and percentage increase/decrease at once. percentage calculator percent change increase decrease ratio discount math grade fraction everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Calculator</strong>
+      <small>Compute X% of Y, ratio percentage, and percentage increase/decrease at once.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Simple interest grows strictly on the original principal — unlike compound interest, interest never earns interest on itself.</li><li>Switch effortlessly between Years, Months, and exact Calendar Days to match short-term loans, Treasury bills, or deposits.</li><li>Using a 365-day year divisor ensures clean daily accrual estimates for standard global agreements.</li><li>Compare your simple interest total directly with our Compound Interest Calculator to see how compounding boosts long-term returns.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Simple Interest Calculator Works</h2>
+      <p>Simple interest is the most transparent borrowing and deposit formula in finance. It is widely used for short-term personal notes, auto finance quotes, treasury bills, and textbook deposit calculations.</p><p>Enter your starting principal, annual interest rate, and time duration, then select Years, Months, or Days. The engine converts months (÷ 12) or days (÷ 365) automatically and computes total interest earned or owed plus final maturity value.</p><p>When comparing bank offers, check whether your contract applies simple interest, daily compounding, or monthly compounding—over multi-year periods, compound interest diverges upward noticeably.</p><p>Rates quoted in promotional ads can change with market conditions and exclude taxes, fees, or early-withdrawal penalties.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Simple Interest (I) = P × (R ÷ 100) × T<br>Maturity Total (A) = P + I<br>Months: T = months ÷ 12  |  Days: T = days ÷ 365</div>
+      <p>P = Principal | R = Annual Interest Rate (%) | T = Time in Years.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: 3-Year Deposit at 7.5%</h3><p style="margin:0;">Investing 10,000 at 7.5% simple interest for 3 years generates 10,000 × 0.075 × 3 = 2,250 in interest for a 12,250 maturity balance.</p></div><div class="example-box"><h3>Example 2: 90-Day Short-Term Loan</h3><p style="margin:0;">Borrowing 10,000 at 8% for 90 days (90 ÷ 365 = 0.2466 yrs) produces roughly 197.26 in simple interest.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>What is the difference between simple and compound interest?</summary><p>Simple interest applies strictly to your original principal. Compound interest adds earned interest back into the balance so future periods earn interest on interest.</p></details><details class="faq-item"><summary>Does a 360-day vs. 365-day year change daily results?</summary><p>Yes. Commercial banks sometimes use a 360-day basis (Actual/360), producing slightly higher daily interest than the standard 365-day year.</p></details><details class="faq-item"><summary>Are simple interest savings returns guaranteed?</summary><p>No. Actual returns depend on your contract terms, taxes, inflation, and any early withdrawal penalties.</p></details><details class="faq-item"><summary>Can this tool calculate flat-rate auto loan interest?</summary><p>Yes. Flat-rate car loans calculate total interest using the simple interest formula on the original loan amount before dividing equally by months.</p></details>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Trust &amp; Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/editorial-policy.html">Editorial &amp; Methodology</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Independent global calculator library.</span>
+      <span>Educational estimates only &mdash; not financial, tax, legal, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="Privacy and cookie notice" hidden>
+  <p>We use essential browser storage for your currency and theme preferences, plus Google AdSense cookies where enabled. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <button type="button" class="cookie-btn" id="cookie-accept">Got it</button>
+</div>
+<div class="pwa-banner" id="pwa-banner" role="region" aria-label="Install CalcPointer App" hidden>
+  <span class="pwa-banner-ic" aria-hidden="true">=</span>
+  <div class="pwa-banner-text">
+    <strong>Install CalcPointer App</strong>
+    <small>Instant home-screen access &bull; Works fast on mobile</small>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
+  <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install on iPhone / iPad</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
+  </div>
+</div>
+<script src="/currencies.js?v=6.0" defer></script>
+<script src="/app.js?v=6.0" defer></script>
+</body>
+</html>

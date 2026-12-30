@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise Calorie Burn Calculator (MET Formula) | CalcPointer</title>
+  <meta name="description" content="Free MET-based exercise calorie burn calculator estimating active kcal burned across walking, running, cycling, swimming, weights, HIIT, yoga, and sports.">
+  <link rel="canonical" href="https://calcpointer.com/calorie-burn-exercise-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Exercise Calorie Burn Calculator (MET Formula) | CalcPointer">
+  <meta property="og:description" content="Free MET-based exercise calorie burn calculator estimating active kcal burned across walking, running, cycling, swimming, weights, HIIT, yoga, and sports.">
+  <meta property="og:url" content="https://calcpointer.com/calorie-burn-exercise-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Exercise Calorie Burn Calculator (MET Formula) | CalcPointer">
+  <meta name="twitter:description" content="Free MET-based exercise calorie burn calculator estimating active kcal burned across walking, running, cycling, swimming, weights, HIIT, yoga, and sports.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CalcPointer">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=6.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Exercise Calorie Burn Calculator","url":"https://calcpointer.com/calorie-burn-exercise-calculator.html","applicationCategory":"Health & Wellness","operatingSystem":"Web","description":"Free MET-based exercise calorie burn calculator estimating active kcal burned across walking, running, cycling, swimming, weights, HIIT, yoga, and sports.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Health & Wellness","item":"https://calcpointer.com/health-wellness-calculators.html"},{"@type":"ListItem","position":3,"name":"Calorie Burn (MET)","item":"https://calcpointer.com/calorie-burn-exercise-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a MET value?","acceptedAnswer":{"@type":"Answer","text":"MET (Metabolic Equivalent of Task) measures workout intensity relative to quiet sitting (1 MET). A value of 6.0 means burning roughly 6× resting energy."}},{"@type":"Question","name":"Are these calorie burn numbers exact or guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Individual metabolism, incline, wind, muscle efficiency, and rest pauses can shift real expenditure by ±15%–25%."}},{"@type":"Question","name":"Does burning 3,500 kcal always equal 1 lb of fat loss?","acceptedAnswer":{"@type":"Answer","text":"Only approximately. Human weight change also reflects water balance, glycogen, and metabolic adaptation over weeks."}},{"@type":"Question","name":"Should I eat back every exercise calorie?","acceptedAnswer":{"@type":"Answer","text":"Many nutrition coaches suggest tracking weekly averages alongside our BMR/TDEE Calculator rather than chasing daily workout numbers."}}]}</script>
+</head>
+<body data-calc="calorie-burn">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Menu</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a href="/finance-calculators.html">Finance</a><a href="/currency-metals-calculators.html">FX &amp; Gold</a><a href="/business-salary-calculators.html">Business</a><a href="/health-wellness-calculators.html">Health</a><a href="/home-auto-energy-calculators.html">Home &amp; Auto</a><a href="/everyday-utilities-calculators.html">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
+        <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
+        <span class="country-name" id="cp-country-name">United States</span>
+        <span class="cur-btn-chev" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<div class="country-modal" id="country-modal" role="dialog" aria-modal="true" aria-label="Choose Country" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong>Select Your Country</strong>
+      <button type="button" class="icon-btn" id="country-close" aria-label="Close country selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="country-search" placeholder="Search 195+ countries or currency (USD, INR, SAR, GBP...)" aria-label="Search countries" autocomplete="off">
+    </div>
+    <ul class="country-list" id="country-list" role="listbox" aria-label="Countries"></ul>
+    <div class="country-empty" id="country-empty" hidden>No matching countries found.</div>
+  </div>
+</div>
+<div class="country-modal currency-modal" id="currency-modal" role="dialog" aria-modal="true" aria-label="Choose Currency" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong id="currency-modal-title">Select Currency</strong>
+      <button type="button" class="icon-btn" id="currency-close" aria-label="Close currency selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="currency-search" placeholder="Search country, currency, or code (e.g. SAR, India, USD)..." aria-label="Search currencies" autocomplete="off">
+    </div>
+    <ul class="country-list" id="currency-list" role="listbox" aria-label="Currencies A to Z"></ul>
+    <div class="country-empty" id="currency-empty" hidden>No matching currencies found.</div>
+  </div>
+</div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="home-back-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <a href="/health-wellness-calculators.html" class="bc-cat">Health &amp; Wellness</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-cur">Calorie Burn (MET)</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Exercise Calorie Burn Calculator</h1>
+      <p class="page-lead">Free MET-based exercise calorie burn calculator estimating active kcal burned across walking, running, cycling, swimming, weights, HIIT, yoga, and sports.</p>
+      <div class="eeat-byline">
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg> Formula verified by CalcPointer Editorial</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Updated Dec 2026</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/editorial-policy.html">Methodology</a>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      <div class="field">
+        <label for="f-cb-act">Activity / Exercise Type</label>
+        <select id="f-cb-act">
+          <option value="3.5">Walking — Moderate (5 km/h · MET 3.5)</option>
+          <option value="4.3">Brisk Walking (6 km/h · MET 4.3)</option>
+          <option value="8.0">Jogging / Running Easy (8 km/h · MET 8.0)</option>
+          <option value="11.5" selected>Running Fast (11 km/h · MET 11.5)</option>
+          <option value="6.8">Cycling — Moderate (MET 6.8)</option>
+          <option value="8.0">Swimming — Moderate Laps (MET 8.0)</option>
+          <option value="6.0">Weight Training / Gym (MET 6.0)</option>
+          <option value="10.0">HIIT / Jump Rope (MET 10.0)</option>
+          <option value="7.5">Football / Basketball (MET 7.5)</option>
+          <option value="3.0">Yoga / Stretching (MET 3.0)</option>
+          <option value="8.8">Stair Climbing (MET 8.8)</option>
+        </select>
+      </div>
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-cb-min">Duration</label>
+      <div class="input-wrap"><input type="number" id="f-cb-min" value="45" min="5" max="360" step="5" inputmode="decimal"><span class="affix end">min</span></div>
+      <input type="range" id="s-f-cb-min" data-sync="f-cb-min" min="5" max="180" step="5" value="45" aria-label="Duration slider">
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-cb-wgt">Body Weight</label>
+      <input type="number" id="f-cb-wgt" value="75" min="25" max="350" step="1" inputmode="decimal">
+      
+      
+    </div>
+      </div>
+      <div class="seg" data-target="f-cb-unit" role="group" aria-label="Weight unit">
+        <button type="button" class="active" data-v="kg">Kilograms (kg)</button>
+        <button type="button" data-v="lb">Pounds (lb)</button>
+      </div>
+      <input type="hidden" id="f-cb-unit" value="kg">
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-health" href="/bmr-calorie-tdee-calculator.html" data-k="bmr &amp; daily calorie intake (tdee) calculator bmr &amp; calorie (tdee) mifflin-st jeor calorie targets for maintenance, fat loss, and lean gain. tdee calculator bmr calorie intake maintenance fat loss deficit weight gain protein mifflin st jeor nutrition health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-7 0-4.2-3.5-6.8-4.5-10-1 2.2-2.2 3-3.2 3.3C10.8 5.2 9.5 3.5 8 2c-.5 4.2-3 6.5-3 12 0 4.2 3 8 7 8z"/></svg></span>
+    <span class="tool-body">
+      <strong>BMR &amp; Calorie (TDEE)</strong>
+      <small>Mifflin-St Jeor calorie targets for maintenance, fat loss, and lean gain.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/pace-running-calculator.html" data-k="running pace, speed &amp; race time predictor running pace calculator compute min/km &amp; min/mi pace, speed, and 5k/10k/half/marathon predictions. running pace calculator min per km min per mile marathon predictor 5k 10k half marathon treadmill speed health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Running Pace Calculator</strong>
+      <small>Compute min/km &amp; min/mi pace, speed, and 5K/10K/Half/Marathon predictions.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/heart-rate-zones-calculator.html" data-k="heart rate zones &amp; max hr calculator heart rate zones calculate max hr and all 5 cardio training zones using karvonen or tanaka. heart rate zones calculator max hr karvonen tanaka zone 2 fat burn cardio threshold bpm training running cycling health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+    <span class="tool-body">
+      <strong>Heart Rate Zones</strong>
+      <small>Calculate Max HR and all 5 cardio training zones using Karvonen or Tanaka.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/water-intake-calculator.html" data-k="daily water intake &amp; hydration calculator water intake personalized daily water goal in liters, fl oz, and glasses based on weight &amp; activity. water intake calculator daily hydration liters ounces glasses how much water should i drink health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.4 0L12 2.7z"/></svg></span>
+    <span class="tool-body">
+      <strong>Water Intake</strong>
+      <small>Personalized daily water goal in liters, fl oz, and glasses based on weight &amp; activity.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/bmi-calculator.html" data-k="bmi &amp; ideal body weight calculator (who) bmi calculator instant who body mass index score with healthy weight range in kg and lb. bmi calculator body mass index ideal weight who healthy range kg lb height feet inches weight health screening health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="M6 7l-3 6a3 3 0 0 0 6 0L6 7zM18 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span>
+    <span class="tool-body">
+      <strong>BMI Calculator</strong>
+      <small>Instant WHO Body Mass Index score with healthy weight range in kg and lb.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/macro-calculator.html" data-k="macro &amp; protein split calculator (fat loss &amp; muscle) macro &amp; protein split daily protein, carbs, and healthy fat grams tailored to your fitness goal. macro calculator protein carbs fat split iifym nutrition diet fat loss muscle gain metric imperial health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.8 7-7 0-4.2-3.5-6.8-4.5-10-1 2.2-2.2 3-3.2 3.3C10.8 5.2 9.5 3.5 8 2c-.5 4.2-3 6.5-3 12 0 4.2 3 8 7 8z"/></svg></span>
+    <span class="tool-body">
+      <strong>Macro &amp; Protein Split</strong>
+      <small>Daily protein, carbs, and healthy fat grams tailored to your fitness goal.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/lean-body-mass-calculator.html" data-k="lean body mass (lbm) calculator — boer, james &amp; hume lean body mass estimate muscle, bone &amp; organ mass vs. body fat using boer, james &amp; hume. lean body mass calculator lbm boer james hume muscle mass fat free mass body composition fitness bodybuilding health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+    <span class="tool-body">
+      <strong>Lean Body Mass</strong>
+      <small>Estimate muscle, bone &amp; organ mass vs. body fat using Boer, James &amp; Hume.</small>
+    </span>
+  </a><a class="tool-card c-health" href="/body-fat-calculator.html" data-k="body fat percentage calculator (u.s. navy method) body fat percentage estimate body fat %, good vs. excess fat rating, lean mass &amp; measurement guide. body fat calculator percentage lean mass fat mass navy method waist neck hip cm inches feet lb healthy rating health &amp; wellness">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></svg></span>
+    <span class="tool-body">
+      <strong>Body Fat Percentage</strong>
+      <small>Estimate body fat %, good vs. excess fat rating, lean mass &amp; measurement guide.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Uses standardized MET (Metabolic Equivalent of Task) values from the Compendium of Physical Activities.</li><li>Higher body weight and longer duration burn proportionally more total calories for the exact same activity.</li><li>Switch effortlessly between Kilograms (kg) and Pounds (lb).</li><li>Remember smartwatches and formulas estimate averages—fitness efficiency, terrain, and heart rate affect actual burn.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Calorie Burn (MET) Calculator Works</h2>
+      <p>Whether you walk daily, lift weights, cycle, swim, or play weekend sports, understanding approximate energy expenditure helps align workouts with weight-loss or athletic fueling goals.</p><p>Select your activity (each paired with its peer-reviewed MET intensity value), enter duration in minutes, enter your body weight, and toggle Kilograms or Pounds.</p><p>The calculator applies the clinical energy-expenditure formula (MET × 3.5 × Weight in kg ÷ 200 × Minutes) and reports total calories burned, calories per minute, and an approximate fat-energy equivalent (based on 7,700 kcal per kg of body fat).</p><p>Because this equation includes resting metabolism inside MET values, remember your true extra (&quot;net&quot;) burn above sitting still is roughly (MET − 1). Fitness trackers and real workouts vary significantly.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Calories Burned (kcal) = (MET × 3.5 × Weight_kg ÷ 200) × Minutes<br>Burn Rate = kcal ÷ Minutes<br>Approx. Energy Equivalent = kcal ÷ 7,700 kg (≈ kcal ÷ 3,500 lb)</div>
+      <p>1 MET = resting oxygen uptake (~1 kcal per kg of body weight per hour).</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: 45-Minute Fast Run (75 kg)</h3><p style="margin:0;">Running at MET 11.5 burns roughly (11.5 × 3.5 × 75 ÷ 200) × 45 ≈ 679 kcal total (~15.1 kcal/min).</p></div><div class="example-box"><h3>Example 2: Daily Moderate Walk (60 min, 80 kg)</h3><p style="margin:0;">A steady 60-minute walk at MET 3.5 burns approximately 294 kcal (~4.9 kcal/min) with minimal joint fatigue.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>What is a MET value?</summary><p>MET (Metabolic Equivalent of Task) measures workout intensity relative to quiet sitting (1 MET). A value of 6.0 means burning roughly 6× resting energy.</p></details><details class="faq-item"><summary>Are these calorie burn numbers exact or guaranteed?</summary><p>No. Individual metabolism, incline, wind, muscle efficiency, and rest pauses can shift real expenditure by ±15%–25%.</p></details><details class="faq-item"><summary>Does burning 3,500 kcal always equal 1 lb of fat loss?</summary><p>Only approximately. Human weight change also reflects water balance, glycogen, and metabolic adaptation over weeks.</p></details><details class="faq-item"><summary>Should I eat back every exercise calorie?</summary><p>Many nutrition coaches suggest tracking weekly averages alongside our BMR/TDEE Calculator rather than chasing daily workout numbers.</p></details>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Trust &amp; Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/editorial-policy.html">Editorial &amp; Methodology</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Independent global calculator library.</span>
+      <span>Educational estimates only &mdash; not financial, tax, legal, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="Privacy and cookie notice" hidden>
+  <p>We use essential browser storage for your currency and theme preferences, plus Google AdSense cookies where enabled. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <button type="button" class="cookie-btn" id="cookie-accept">Got it</button>
+</div>
+<div class="pwa-banner" id="pwa-banner" role="region" aria-label="Install CalcPointer App" hidden>
+  <span class="pwa-banner-ic" aria-hidden="true">=</span>
+  <div class="pwa-banner-text">
+    <strong>Install CalcPointer App</strong>
+    <small>Instant home-screen access &bull; Works fast on mobile</small>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
+  <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install on iPhone / iPad</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
+  </div>
+</div>
+<script src="/currencies.js?v=6.0" defer></script>
+<script src="/app.js?v=6.0" defer></script>
+</body>
+</html>

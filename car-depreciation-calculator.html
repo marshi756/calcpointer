@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Value &amp; Depreciation Calculator | CalcPointer</title>
+  <meta name="description" content="Calculate projected car resale value, annual depreciation percentage, and total value lost over 1 to 15 years of vehicle ownership.">
+  <link rel="canonical" href="https://calcpointer.com/car-depreciation-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcPointer">
+  <meta property="og:title" content="Car Value &amp; Depreciation Calculator | CalcPointer">
+  <meta property="og:description" content="Calculate projected car resale value, annual depreciation percentage, and total value lost over 1 to 15 years of vehicle ownership.">
+  <meta property="og:url" content="https://calcpointer.com/car-depreciation-calculator.html">
+  <meta property="og:image" content="https://calcpointer.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Car Value &amp; Depreciation Calculator | CalcPointer">
+  <meta name="twitter:description" content="Calculate projected car resale value, annual depreciation percentage, and total value lost over 1 to 15 years of vehicle ownership.">
+  <meta name="twitter:image" content="https://calcpointer.com/og-image.png">
+  <meta name="theme-color" content="#1D4ED8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CalcPointer">
+  <meta name="google-adsense-account" content="ca-pub-9098954460540267">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <script>(function(){try{var t=localStorage.getItem('cp_theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/style.css?v=6.0">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9098954460540267" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Car Value & Depreciation Calculator","url":"https://calcpointer.com/car-depreciation-calculator.html","applicationCategory":"Home, Auto & Energy","operatingSystem":"Web","description":"Calculate projected car resale value, annual depreciation percentage, and total value lost over 1 to 15 years of vehicle ownership.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcpointer.com/"},{"@type":"ListItem","position":2,"name":"Home, Auto & Energy","item":"https://calcpointer.com/home-auto-energy-calculators.html"},{"@type":"ListItem","position":3,"name":"Car Depreciation","item":"https://calcpointer.com/car-depreciation-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do new cars depreciate faster in Year 1?","acceptedAnswer":{"@type":"Answer","text":"Once registered and driven off the lot, a new car immediately competes in the used-vehicle market, creating a steep initial drop."}},{"@type":"Question","name":"Which annual depreciation rate should I enter?","acceptedAnswer":{"@type":"Answer","text":"Typical averages range from 10%–12% for high-resale hybrids/trucks, 14%–16% for mainstream cars, and 18%–22% for luxury sedans."}},{"@type":"Question","name":"Is the projected resale value guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Market shortages, fuel prices, EV shifts, mileage, condition, and regional demand heavily alter real trade-in prices."}},{"@type":"Question","name":"Does this include loan interest or maintenance?","acceptedAnswer":{"@type":"Answer","text":"No. Pair this estimate with our Auto Loan and Trip Fuel Cost Calculators for complete ownership budgeting."}}]}</script>
+</head>
+<body data-calc="depreciation">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="CalcPointer Home">
+      <span class="brand-mark" aria-hidden="true">=</span>
+      <span class="brand-name">CalcPointer</span>
+    </a>
+    <nav class="top-nav" id="top-nav" aria-label="Calculator categories">
+      <div class="drawer-head">
+        <strong>Menu</strong>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <a href="/" class="nav-home-link"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a href="/finance-calculators.html">Finance</a><a href="/currency-metals-calculators.html">FX &amp; Gold</a><a href="/business-salary-calculators.html">Business</a><a href="/health-wellness-calculators.html">Health</a><a href="/home-auto-energy-calculators.html">Home &amp; Auto</a><a href="/everyday-utilities-calculators.html">Utilities</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="country-btn" id="country-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="country-modal" aria-label="Choose Country" title="Choose Country">
+        <span class="country-flag" id="cp-country-flag" aria-hidden="true">🇺🇸</span>
+        <span class="country-name" id="cp-country-name">United States</span>
+        <span class="cur-btn-chev" aria-hidden="true">▾</span>
+      </button>
+      <button type="button" class="theme-circle-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <span class="ic-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
+        <span class="ic-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+      </button>
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="top-nav"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="nav-scrim" id="nav-scrim"></div>
+<div class="country-modal" id="country-modal" role="dialog" aria-modal="true" aria-label="Choose Country" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong>Select Your Country</strong>
+      <button type="button" class="icon-btn" id="country-close" aria-label="Close country selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="country-search" placeholder="Search 195+ countries or currency (USD, INR, SAR, GBP...)" aria-label="Search countries" autocomplete="off">
+    </div>
+    <ul class="country-list" id="country-list" role="listbox" aria-label="Countries"></ul>
+    <div class="country-empty" id="country-empty" hidden>No matching countries found.</div>
+  </div>
+</div>
+<div class="country-modal currency-modal" id="currency-modal" role="dialog" aria-modal="true" aria-label="Choose Currency" hidden>
+  <div class="country-modal-card">
+    <div class="country-modal-head">
+      <strong id="currency-modal-title">Select Currency</strong>
+      <button type="button" class="icon-btn" id="currency-close" aria-label="Close currency selector"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="country-search-wrap">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="currency-search" placeholder="Search country, currency, or code (e.g. SAR, India, USD)..." aria-label="Search currencies" autocomplete="off">
+    </div>
+    <ul class="country-list" id="currency-list" role="listbox" aria-label="Currencies A to Z"></ul>
+    <div class="country-empty" id="currency-empty" hidden>No matching currencies found.</div>
+  </div>
+</div>
+<main id="main" class="page-main">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="home-back-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <a href="/home-auto-energy-calculators.html" class="bc-cat">Home, Auto &amp; Energy</a>
+      <span class="bc-sep" aria-hidden="true">/</span>
+      <span class="bc-cur">Car Depreciation</span>
+    </nav>
+
+    <div class="page-head">
+      <h1>Car Value &amp; Depreciation Calculator</h1>
+      <p class="page-lead">Calculate projected car resale value, annual depreciation percentage, and total value lost over 1 to 15 years of vehicle ownership.</p>
+      <div class="eeat-byline">
+        <span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.4 9.5-8 10-4.6-.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg> Formula verified by CalcPointer Editorial</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>Updated Dec 2026</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="/editorial-policy.html">Methodology</a>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <section class="card-input" aria-label="Calculator inputs">
+        <div class="calc-cur-bar">
+          <label for="calc-cur-override">Currency</label>
+          <button type="button" class="cur-picker-btn compact" id="calc-cur-override" aria-haspopup="dialog" aria-expanded="false" aria-controls="currency-modal" aria-label="Override calculation currency">
+            <span class="cp-btn-flag" id="calc-cur-flag" aria-hidden="true">🇺🇸</span>
+            <span class="cp-btn-text"><strong id="calc-cur-code">USD</strong> &mdash; <span id="calc-cur-name">US Dollar</span></span>
+            <span class="cur-btn-chev" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <form id="calc-form" novalidate autocomplete="off">
+          
+      
+    <div class="field">
+      <label for="f-cd-price">Purchase Price (New or Used)</label>
+      <div class="input-wrap">
+        <span class="affix" data-cur-sym>$</span>
+        <input type="number" id="f-cd-price" value="30000" min="500" max="5000000" step="500" inputmode="decimal">
+      </div>
+      <input type="range" id="s-f-cd-price" data-sync="f-cd-price" min="500" max="120000" step="1000" value="30000" aria-label="Purchase Price (New or Used) slider">
+      
+    </div>
+      <div class="field-row">
+        
+    <div class="field">
+      <label for="f-cd-rate">Annual Depreciation Rate</label>
+      <div class="input-wrap"><input type="number" id="f-cd-rate" value="15" min="1" max="40" step="0.5" inputmode="decimal"><span class="affix end">%</span></div>
+      <input type="range" id="s-f-cd-rate" data-sync="f-cd-rate" min="1" max="30" step="0.5" value="15" aria-label="Annual Depreciation Rate slider">
+      
+    </div>
+        
+    <div class="field">
+      <label for="f-cd-yrs">Years Owned</label>
+      <div class="input-wrap"><input type="number" id="f-cd-yrs" value="5" min="1" max="15" step="1" inputmode="decimal"><span class="affix end">yrs</span></div>
+      <input type="range" id="s-f-cd-yrs" data-sync="f-cd-yrs" min="1" max="12" step="1" value="5" aria-label="Years Owned slider">
+      
+    </div>
+      </div>
+      <div class="field">
+        <label for="f-cd-first">First-Year Extra Drop (Optional %)</label>
+        <div class="input-wrap">
+          <input type="number" id="f-cd-first" value="5" min="0" max="25" step="0.5" inputmode="decimal">
+          <span class="affix end">%</span>
+        </div>
+        <div class="hint">New cars typically lose an extra 5%–10% right after leaving the dealership. Set 0 for used cars.</div>
+      </div>
+        </form>
+      </section>
+
+      <section class="card-result" aria-live="polite" aria-label="Live calculation result">
+        <p class="res-eyebrow">Live Result</p>
+        <p class="res-label" id="res-label">Calculating...</p>
+        <p class="big-val" id="res-big">&mdash;</p>
+        <div class="res-status" id="res-status" hidden></div>
+        <div class="breakdown-box" id="res-breakdown" hidden></div>
+        <div class="res-rows" id="res-rows"></div>
+        <p class="res-note" id="res-note"></p>
+        <div class="res-guidance" id="res-guidance" hidden></div>
+        <div id="res-extra"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn-share" id="btn-share"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share Result</button>
+          <a class="btn-wa" id="btn-wa" href="https://wa.me/?text=CalcPointer" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp</a>
+          <button type="button" class="btn-copy" id="btn-copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Copy Summary</button>
+          <button type="button" class="btn-reset" id="btn-reset"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel-box tinted" aria-label="Similar calculators">
+      <h2>Check out similar calculators</h2>
+      <div class="tool-grid"><a class="tool-card c-home" href="/auto-loan-calculator.html" data-k="auto loan &amp; monthly car payment calculator auto loan calculator monthly payment, trade-in tax credit, total interest, and all-in vehicle cost. auto loan calculator car payment vehicle finance trade in down payment apr sales tax monthly installment home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><path d="M3 17h18"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Auto Loan Calculator</strong>
+      <small>Monthly payment, trade-in tax credit, total interest, and all-in vehicle cost.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/fuel-cost-calculator.html" data-k="trip fuel cost &amp; mpg / l100km mileage calculator trip fuel cost one-way and round-trip gas cost across l/100km, km/l, and us mpg. fuel cost calculator gas trip mileage mpg l100km kml road trip petrol diesel economy commute home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h12M4 9h10M4 22V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v17"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9l-3-3"/></svg></span>
+    <span class="tool-body">
+      <strong>Trip Fuel Cost</strong>
+      <small>One-way and round-trip gas cost across L/100km, km/L, and US MPG.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/loan-calculator.html" data-k="universal personal &amp; business loan calculator loan calculator fixed monthly payment, total interest, and repayment breakdown for any loan. loan calculator personal loan business loan student loan monthly payment apr interest amortization finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L3 7h18L12 2zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg></span>
+    <span class="tool-body">
+      <strong>Loan Calculator</strong>
+      <small>Fixed monthly payment, total interest, and repayment breakdown for any loan.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/savings-goal-calculator.html" data-k="savings goal &amp; emergency fund calculator savings goal find the exact monthly deposit needed to reach any target balance on time. savings goal calculator emergency fund monthly deposit target house deposit travel wedding apy finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Savings Goal</strong>
+      <small>Find the exact monthly deposit needed to reach any target balance on time.</small>
+    </span>
+  </a><a class="tool-card c-home" href="/electricity-cost-calculator.html" data-k="home electricity &amp; appliance power cost calculator electricity cost estimate daily, monthly, and annual kwh usage and utility cost per appliance. electricity cost calculator kwh power watts appliance energy bill ev charger ac heater utility tariff home, auto &amp; energy">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+    <span class="tool-body">
+      <strong>Electricity Cost</strong>
+      <small>Estimate daily, monthly, and annual kWh usage and utility cost per appliance.</small>
+    </span>
+  </a><a class="tool-card c-tools" href="/percentage-change-calculator.html" data-k="percentage change, increase &amp; decrease calculator percentage change compute % growth, % decline, increase/decrease by %, and symmetric % difference. percentage change calculator percent increase decrease percent difference growth rate markup discount everyday utilities">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
+    <span class="tool-body">
+      <strong>Percentage Change</strong>
+      <small>Compute % growth, % decline, increase/decrease by %, and symmetric % difference.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/inflation-calculator.html" data-k="inflation &amp; purchasing power calculator inflation calculator see how rising prices erode buying power and what future costs may look like. inflation calculator purchasing power future cost value of money cpi erosion savings real value finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg></span>
+    <span class="tool-body">
+      <strong>Inflation Calculator</strong>
+      <small>See how rising prices erode buying power and what future costs may look like.</small>
+    </span>
+  </a><a class="tool-card c-finance" href="/net-worth-calculator.html" data-k="net worth &amp; asset-debt calculator net worth calculator total your assets minus liabilities with debt-to-asset ratio and visual breakdown. net worth calculator assets liabilities wealth tracker balance sheet debt ratio financial health finance &amp; investing">
+    <span class="tool-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2M2 9h20"/></svg></span>
+    <span class="tool-body">
+      <strong>Net Worth Calculator</strong>
+      <small>Total your assets minus liabilities with debt-to-asset ratio and visual breakdown.</small>
+    </span>
+  </a></div>
+    </section>
+
+    <section class="takeaways" aria-label="Key takeaways">
+      <h2>Key Takeaways</h2>
+      <ul><li>Vehicles are depreciating assets—most new cars lose 15%–25% of their value in Year 1 and roughly 12%–18% annually thereafter.</li><li>Set the First-Year Extra Drop to 0% when estimating depreciation for an already-used car.</li><li>Knowing projected resale value helps you choose between buying new, buying 2–3 years used, or leasing.</li><li>Compare depreciation loss against fuel and loan interest to see true total cost of ownership.</li></ul>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <strong>Table of Contents</strong>
+      <ol>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#formula">Formula &amp; Method</a></li>
+        <li><a href="#examples">Worked Examples</a></li>
+        <li><a href="#faqs">Frequently Asked Questions</a></li>
+      </ol>
+    </nav>
+
+    <article class="article-body">
+      <h2 id="how-it-works">How the Car Depreciation Calculator Works</h2>
+      <p>For most households, depreciation—not fuel or insurance—is the single largest hidden cost of owning a car. Modeling value loss before purchasing prevents overpaying and helps plan smarter trade-in timing.</p><p>Enter the vehicle purchase price, expected average annual depreciation rate (commonly 15% for standard sedans/SUVs, lower for high-resale models, higher for luxury cars), ownership horizon in years, and optional first-year new-car drop.</p><p>The calculator applies declining-balance compounding each year to project future resale value, total currency lost, percentage retained, average monthly depreciation cost, and a concise year-by-year resale milestone summary.</p><p>Real-world used-car prices shift sharply with mileage, accident history, trim level, service records, brand reliability, and market supply—use this projection for planning only.</p>
+
+      <h2 id="formula">Formula &amp; Calculation Method</h2>
+      <div class="formula-box">Year 1 Value = Price × (1 − (Annual Rate + First-Year Extra) ÷ 100)<br>Subsequent Years: Value_t = Value_(t−1) × (1 − Annual Rate ÷ 100)<br>Total Depreciation = Purchase Price − Projected Resale Value</div>
+      <p>Declining-balance depreciation models realistic market curves where dollar losses shrink each year.</p>
+
+      <h2 id="examples">Worked Examples</h2>
+      <div class="example-box"><h3>Example 1: $30,000 New Car Over 5 Years</h3><p style="margin:0;">At 15% annual depreciation plus a 5% extra first-year drop (20% Year 1), the car falls to ~$24,000 after Year 1 and ~$12,528 after Year 5 (~$291/month value loss).</p></div><div class="example-box"><h3>Example 2: Buying 3 Years Used</h3><p style="margin:0;">Purchasing the same model at 3 years old lets the first owner absorb the steepest Year 1–3 drop, slashing your personal depreciation cost dramatically.</p></div>
+
+      <h2 id="faqs">Frequently Asked Questions</h2>
+      <details class="faq-item" open><summary>Why do new cars depreciate faster in Year 1?</summary><p>Once registered and driven off the lot, a new car immediately competes in the used-vehicle market, creating a steep initial drop.</p></details><details class="faq-item"><summary>Which annual depreciation rate should I enter?</summary><p>Typical averages range from 10%–12% for high-resale hybrids/trucks, 14%–16% for mainstream cars, and 18%–22% for luxury sedans.</p></details><details class="faq-item"><summary>Is the projected resale value guaranteed?</summary><p>No. Market shortages, fuel prices, EV shifts, mileage, condition, and regional demand heavily alter real trade-in prices.</p></details><details class="faq-item"><summary>Does this include loan interest or maintenance?</summary><p>No. Pair this estimate with our Auto Loan and Trip Fuel Cost Calculators for complete ownership budgeting.</p></details>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">=</span><span class="brand-name">CalcPointer</span></a>
+        <p style="margin:12px 0 0;font-size:15px;line-height:1.55;max-width:34ch;">Fast, accurate, mobile-first calculators for personal finance, global currencies, tax, health, home, and everyday decisions.</p>
+      </div>
+      <div>
+        <h4>Finance</h4>
+        <ul><li><a href="/compound-interest-calculator.html">Compound Interest</a></li><li><a href="/sip-investment-calculator.html">Step-Up SIP</a></li><li><a href="/retirement-savings-calculator.html">Retirement Planner</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/credit-card-payoff-calculator.html">Credit Card Payoff</a></li></ul>
+      </div>
+      <div>
+        <h4>FX, Tax &amp; Business</h4>
+        <ul><li><a href="/currency-converter.html">Currency Converter</a></li><li><a href="/gold-price-calculator.html">Gold &amp; Silver Price</a></li><li><a href="/hourly-to-salary-calculator.html">Hourly to Salary</a></li><li><a href="/salary-raise-calculator.html">Salary Raise</a></li><li><a href="/vat-sales-tax-calculator.html">VAT / GST &amp; Sales Tax</a></li></ul>
+      </div>
+      <div>
+        <h4>Trust &amp; Company</h4>
+        <ul>
+          <li><a href="/about.html">About CalcPointer</a></li>
+          <li><a href="/editorial-policy.html">Editorial &amp; Methodology</a></li>
+          <li><a href="/disclaimer.html">Disclaimer</a></li>
+          <li><a href="/contact.html">Contact Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 CalcPointer. Independent global calculator library.</span>
+      <span>Educational estimates only &mdash; not financial, tax, legal, or medical advice.</span>
+    </div>
+  </div>
+</footer>
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="Privacy and cookie notice" hidden>
+  <p>We use essential browser storage for your currency and theme preferences, plus Google AdSense cookies where enabled. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <button type="button" class="cookie-btn" id="cookie-accept">Got it</button>
+</div>
+<div class="pwa-banner" id="pwa-banner" role="region" aria-label="Install CalcPointer App" hidden>
+  <span class="pwa-banner-ic" aria-hidden="true">=</span>
+  <div class="pwa-banner-text">
+    <strong>Install CalcPointer App</strong>
+    <small>Instant home-screen access &bull; Works fast on mobile</small>
+  </div>
+  <button type="button" class="pwa-install-btn" id="pwa-install-btn">Install</button>
+  <button type="button" class="pwa-close-btn" id="pwa-close-btn" aria-label="Dismiss install banner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+<div class="pwa-ios-modal" id="pwa-ios-modal" role="dialog" aria-modal="true" aria-label="Install on iPhone or iPad" hidden>
+  <div class="pwa-ios-card">
+    <h3>Install on iPhone / iPad</h3>
+    <p>1. Tap the <strong>Share</strong> button in Safari&rsquo;s toolbar.<br>2. Scroll down and tap <strong>Add to Home Screen</strong>.<br>3. Tap <strong>Add</strong> for instant one-tap access.</p>
+    <button type="button" class="pwa-install-btn" id="pwa-ios-close">Got it</button>
+  </div>
+</div>
+<script src="/currencies.js?v=6.0" defer></script>
+<script src="/app.js?v=6.0" defer></script>
+</body>
+</html>

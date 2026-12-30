@@ -719,62 +719,177 @@
   function initHomeSearch() {
     var input = document.getElementById('cp-search');
     if (!input) return;
+    var box = input.closest('.search-box');
+    var dropdown = document.getElementById('cp-search-suggest');
+    if (!dropdown && box) {
+      dropdown = document.createElement('div');
+      dropdown.id = 'cp-search-suggest';
+      dropdown.className = 'search-suggest';
+      dropdown.setAttribute('role', 'listbox');
+      dropdown.hidden = true;
+      box.appendChild(dropdown);
+    }
     var wrap = document.getElementById('search-results-wrap');
     var grid = document.getElementById('search-results-grid');
     var count = document.getElementById('search-count');
     var none = document.getElementById('search-none');
     var mainDir = document.getElementById('home-browse');
-    if (!wrap || !grid) return;
-    var cards = [].slice.call(grid.querySelectorAll('.tool-card'));
+    var index = window.CP_SEARCH_INDEX || [];
+    var activeIdx = -1;
+    var lastMatches = [];
 
     function normSearch(s) {
       return (s || '').toLowerCase().replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
     }
+    function escH(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
 
-    function runSearch() {
-      var q = normSearch(input.value);
+    function findMatches(rawQ) {
+      var q = normSearch(rawQ);
+      if (!q) return [];
+      var tokens = q.split(' ').filter(Boolean);
+      var out = [];
+      for (var i = 0; i < index.length; i++) {
+        var it = index[i];
+        var t = normSearch(it.t);
+        var d = normSearch(it.d);
+        var k = normSearch(it.k);
+        var c = normSearch(it.cName);
+        var hay = t + ' ' + d + ' ' + k + ' ' + c;
+        var ok = tokens.every(function (tok) { return hay.indexOf(tok) > -1; });
+        if (ok) {
+          var score = 0;
+          if (t === q) score += 200;
+          else if (t.indexOf(q) === 0) score += 140;
+          else if (t.indexOf(q) > -1) score += 100;
+          else if (d.indexOf(q) > -1) score += 50;
+          else if (k.indexOf(q) > -1) score += 35;
+          tokens.forEach(function (tok) { if (t.indexOf(tok) > -1) score += 25; });
+          out.push({ item: it, score: score });
+        }
+      }
+      out.sort(function (a, b) { return b.score - a.score; });
+      return out.map(function (x) { return x.item; });
+    }
+
+    function renderDropdown(matches, rawQ) {
+      if (!dropdown) return;
+      var q = normSearch(rawQ);
+      activeIdx = -1;
+      if (!q) {
+        dropdown.hidden = true;
+        dropdown.innerHTML = '';
+        return;
+      }
+      var top = matches.slice(0, 8);
+      if (!top.length) {
+        dropdown.innerHTML = '<div class="sug-empty">No calculators matched &ldquo;' + escH(rawQ) + '&rdquo;. Try <strong>days</strong>, <strong>salary</strong>, <strong>loan</strong>, <strong>tax</strong>, or <strong>BMI</strong>.</div>';
+        dropdown.hidden = false;
+        return;
+      }
+      var html = '<div class="sug-head">' + matches.length + ' suggestion' + (matches.length === 1 ? '' : 's') + (matches.length > 8 ? ' (showing top 8)' : '') + '</div>';
+      for (var i = 0; i < top.length; i++) {
+        var m = top[i];
+        html += '<a class="sug-item c-' + escH(m.c) + '" role="option" href="' + escH(m.u) + '" data-idx="' + i + '">' +
+          '<span class="sug-body"><strong>' + escH(m.t) + '</strong><small>' + escH(m.d) + '</small></span>' +
+          '<span class="sug-cat">' + escH(m.cName) + '</span>' +
+          '</a>';
+      }
+      dropdown.innerHTML = html;
+      dropdown.hidden = false;
+    }
+
+    function renderFullGrid(matches, rawQ) {
+      if (!wrap || !grid) return;
+      var q = normSearch(rawQ);
       if (!q) {
         wrap.hidden = true;
         if (mainDir) mainDir.hidden = false;
         if (none) none.hidden = true;
-        return [];
+        return;
       }
-      var tokens = q.split(' ').filter(Boolean);
-      var matches = [];
-      cards.forEach(function (card) {
-        var titleTxt = normSearch((card.querySelector('strong') || {}).textContent || '');
-        var rawK = normSearch(card.getAttribute('data-k') || '');
-        var hay = titleTxt + ' ' + rawK;
-        var ok = tokens.every(function (tok) { return hay.indexOf(tok) > -1; });
-        card.hidden = !ok;
-        if (ok) {
-          var score = 0;
-          if (titleTxt.indexOf(q) > -1) score += 100;
-          else if (rawK.indexOf(q) > -1) score += 40;
-          if (titleTxt.indexOf(tokens[0]) === 0) score += 20;
-          matches.push({ card: card, score: score });
-        }
-      });
-      matches.sort(function (a, b) { return b.score - a.score; });
-      var frag = document.createDocumentFragment();
-      matches.forEach(function (m) { frag.appendChild(m.card); });
-      grid.appendChild(frag);
+      var html = '';
+      for (var i = 0; i < matches.length; i++) {
+        var m = matches[i];
+        html += '<a class="tool-card c-' + escH(m.c) + '" href="' + escH(m.u) + '">' +
+          '<span class="tool-ic sug-tile-ic" aria-hidden="true">' + escH((m.t || '?').charAt(0)) + '</span>' +
+          '<span class="tool-body"><strong>' + escH(m.t) + '</strong><small>' + escH(m.d) + '</small></span>' +
+          '</a>';
+      }
+      grid.innerHTML = html;
       wrap.hidden = false;
       if (mainDir) mainDir.hidden = true;
       if (count) count.textContent = '(' + matches.length + ' found)';
       if (none) none.hidden = matches.length > 0;
-      return matches;
     }
 
-    input.addEventListener('input', runSearch);
+    function update() {
+      lastMatches = findMatches(input.value);
+      renderDropdown(lastMatches, input.value);
+      // Only swap full page grid if user has cleared dropdown OR keep homepage grid synced smoothly
+      if (wrap && !normSearch(input.value)) renderFullGrid([], '');
+    }
+
+    function setActive(idx) {
+      if (!dropdown) return;
+      var items = dropdown.querySelectorAll('.sug-item');
+      if (!items.length) return;
+      if (idx < 0) idx = items.length - 1;
+      if (idx >= items.length) idx = 0;
+      activeIdx = idx;
+      items.forEach(function (el, i) { el.classList.toggle('is-active', i === activeIdx); });
+    }
+
+    input.addEventListener('input', update);
+    input.addEventListener('focus', function () {
+      if (normSearch(input.value)) renderDropdown(findMatches(input.value), input.value);
+    });
     input.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') {
-        var matches = runSearch();
-        if (matches.length && matches[0].card && matches[0].card.href) {
+      if (e.key === 'ArrowDown' && dropdown && !dropdown.hidden) {
+        e.preventDefault();
+        setActive(activeIdx + 1);
+      } else if (e.key === 'ArrowUp' && dropdown && !dropdown.hidden) {
+        e.preventDefault();
+        setActive(activeIdx - 1);
+      } else if (e.key === 'Escape') {
+        if (dropdown) dropdown.hidden = true;
+      } else if (e.key === 'Enter') {
+        var items = dropdown ? dropdown.querySelectorAll('.sug-item') : [];
+        if (activeIdx >= 0 && items[activeIdx]) {
           e.preventDefault();
-          location.href = matches[0].card.href;
+          location.href = items[activeIdx].href;
+          return;
+        }
+        var matches = findMatches(input.value);
+        if (matches.length === 1 && matches[0].u) {
+          e.preventDefault();
+          location.href = matches[0].u;
+        } else if (matches.length > 1) {
+          e.preventDefault();
+          if (wrap && grid) {
+            renderFullGrid(matches, input.value);
+            if (dropdown) dropdown.hidden = true;
+          } else {
+            location.href = matches[0].u;
+          }
         }
       }
+    });
+    document.addEventListener('click', function (e) {
+      if (dropdown && box && !box.contains(e.target)) dropdown.hidden = true;
+    });
+  }
+
+  function initCookieNotice() {
+    var bar = document.getElementById('cookie-bar');
+    var btn = document.getElementById('cookie-accept');
+    if (!bar || !btn) return;
+    if (lsGet('cp_cookie_ok') === '1') return;
+    bar.hidden = false;
+    btn.addEventListener('click', function () {
+      lsSet('cp_cookie_ok', '1');
+      bar.hidden = true;
     });
   }
 
@@ -1205,6 +1320,42 @@
           'Always confirm the exact conversion formula accepted by your target university or employer.'
         ],
         disclaimer: 'Reference estimate only: Institutions apply unique rounding, honors weighting, and transcript policies. Official evaluations supersede calculator estimates.'
+      },
+      'simple-interest': {
+        title: 'Simple interest check',
+        tone: 'info',
+        items: [
+          'Compare simple interest side by side with our Compound Interest Calculator for multi-year deposits.',
+          'Verify whether your bank uses a 365-day or 360-day year basis on daily contracts.'
+        ],
+        disclaimer: 'Estimate only: Excludes taxes, fees, inflation, and compounding clauses. Deposit returns and loan charges are not guaranteed.'
+      },
+      'take-home': {
+        title: 'Paycheck planning tip',
+        tone: 'info',
+        items: [
+          'Use your effective (average) tax rate rather than your top marginal tax bracket.',
+          'Add non-taxable housing or meal stipends separately in Tax-Free Allowances.'
+        ],
+        disclaimer: 'Planning estimate only — not tax advice. Actual payroll withholdings vary by country, filing status, benefit caps, and local taxes and are not guaranteed.'
+      },
+      'depreciation': {
+        title: 'Resale value planning note',
+        tone: 'info',
+        items: [
+          'Set First-Year Extra Drop to 0% when evaluating used vehicles.',
+          'Compare total depreciation against loan interest and fuel cost to judge true ownership expense.'
+        ],
+        disclaimer: 'Projection only: Real resale prices vary widely by mileage, condition, service history, brand demand, and market cycles and are not guaranteed.'
+      },
+      'calorie-burn': {
+        title: 'Workout estimate note',
+        tone: 'info',
+        items: [
+          'Uses peer-reviewed MET intensity values from the Compendium of Physical Activities.',
+          'Consistency over weeks matters far more than any single workout calorie reading.'
+        ],
+        disclaimer: 'Wellness estimate only — not medical advice. Actual expenditure varies ±15%–25% with fitness level, terrain, heat, and pacing and is not guaranteed.'
       }
     };
     return map[calcId] || {
@@ -4020,6 +4171,180 @@
           disclaimer: 'Reference estimate only: Universities, credential evaluators, and employers apply unique official conversion tables and rounding policies — results are not guaranteed.'
         }
       };
+    },
+
+    'simple-interest': function () {
+      var p = Math.max(0, val('f-si-p'));
+      var r = Math.max(0, val('f-si-r'));
+      var tRaw = Math.max(0, val('f-si-t'));
+      var unit = strVal('f-si-unit') || 'years';
+      var yrs = unit === 'months' ? (tRaw / 12) : unit === 'days' ? (tRaw / 365) : tRaw;
+      var interest = p * (r / 100) * yrs;
+      var total = p + interest;
+      var monthlyAvg = yrs > 0 ? interest / (yrs * 12) : 0;
+      return {
+        label: 'Total maturity amount (Principal + Interest)',
+        big: fmtCur2(total),
+        status: {
+          text: 'Simple interest: ' + fmtCur2(interest) + ' over ' + fmtNum(tRaw, tRaw % 1 === 0 ? 0 : 1) + ' ' + unit,
+          tone: interest > 0 ? 'good' : 'info'
+        },
+        segments: [
+          { name: 'Principal', val: Math.max(0.01, p) },
+          { name: 'Simple interest', val: Math.max(0, interest) }
+        ],
+        rows: [
+          ['Principal amount', fmtCur2(p)],
+          ['Simple interest earned / owed', fmtCur2(interest)],
+          ['Equivalent years', fmtNum(yrs, 2) + ' yrs'],
+          ['Average monthly interest', fmtCur2(monthlyAvg) + '/mo']
+        ],
+        note: 'Formula: P × R × T ÷ 100 (' + (unit === 'days' ? '365-day' : unit === 'months' ? '12-month' : 'annual') + ' basis).',
+        guidance: {
+          title: 'Simple interest check',
+          tone: 'info',
+          items: [
+            'Simple interest never compounds—use Compound Interest Calculator to compare multi-year growth.',
+            'Check whether your bank uses a 365-day or 360-day year divisor on daily interest agreements.'
+          ],
+          disclaimer: 'Estimate only: Excludes taxes, fees, inflation, and compounding terms. Interest projections are not guaranteed.'
+        }
+      };
+    },
+
+    'take-home': function () {
+      var period = strVal('f-th-period') || 'monthly';
+      var grossIn = Math.max(0, val('f-th-gross'));
+      var taxPct = Math.max(0, Math.min(80, val('f-th-tax')));
+      var socPct = Math.max(0, Math.min(50, val('f-th-soc')));
+      var fixed = Math.max(0, val('f-th-fixed'));
+      var allow = Math.max(0, val('f-th-allow'));
+      var taxAmt = grossIn * (taxPct / 100);
+      var socAmt = grossIn * (socPct / 100);
+      var totalDed = taxAmt + socAmt + fixed;
+      var netIn = Math.max(0, grossIn - totalDed + allow);
+      var monthlyNet = period === 'annual' ? (netIn / 12) : netIn;
+      var annualNet = monthlyNet * 12;
+      var effDedPct = grossIn > 0 ? (totalDed / grossIn) * 100 : 0;
+      return {
+        label: 'Estimated net take-home pay (' + (period === 'annual' ? 'annual' : 'monthly') + ')',
+        big: fmtCur2(netIn),
+        status: {
+          text: 'Total deductions: ' + fmtCur2(totalDed) + ' (' + fmtNum(effDedPct, 1) + '% of gross)',
+          tone: 'good'
+        },
+        segments: [
+          { name: 'Net take-home', val: Math.max(0.01, netIn) },
+          { name: 'Income tax', val: Math.max(0, taxAmt) },
+          { name: 'Social & fixed', val: Math.max(0, socAmt + fixed) }
+        ],
+        rows: [
+          ['Monthly net paycheck', fmtCur2(monthlyNet)],
+          ['Bi-weekly net (÷ 26)', fmtCur2(annualNet / 26)],
+          ['Weekly net (÷ 52)', fmtCur2(annualNet / 52)],
+          ['Annual net income', fmtCur(annualNet)],
+          ['Income tax (' + fmtNum(taxPct, 1) + '%)', fmtCur2(taxAmt)]
+        ],
+        note: 'Add non-taxable housing or transport stipends separately in Tax-Free Allowances.',
+        guidance: {
+          title: 'Paycheck planning tip',
+          tone: 'info',
+          items: [
+            'Enter your effective (average) income tax rate rather than your top marginal tax bracket.',
+            'Review exact statutory social-insurance ceilings with your employer HR or local payroll guide.'
+          ],
+          disclaimer: 'Estimate only — not tax advice. Actual net pay depends on progressive brackets, filing status, local surcharges, and employer benefits and is not guaranteed.'
+        }
+      };
+    },
+
+    'depreciation': function () {
+      var price = Math.max(1, val('f-cd-price'));
+      var rate = Math.max(0, Math.min(60, val('f-cd-rate')));
+      var yrs = Math.max(1, Math.min(20, Math.round(val('f-cd-yrs') || 5)));
+      var extra1 = Math.max(0, Math.min(40, val('f-cd-first')));
+      var cur = price;
+      var y1Val = price;
+      var y3Val = price;
+      for (var y = 1; y <= yrs; y++) {
+        var yrDrop = y === 1 ? Math.min(80, rate + extra1) : rate;
+        cur = cur * (1 - yrDrop / 100);
+        if (y === 1) y1Val = cur;
+        if (y === 3) y3Val = cur;
+      }
+      var lost = Math.max(0, price - cur);
+      var keptPct = (cur / price) * 100;
+      var perMonth = lost / (yrs * 12);
+      var rows = [
+        ['Total value lost (' + yrs + ' yrs)', fmtCur(lost) + ' (' + fmtNum(100 - keptPct, 1) + '%)'],
+        ['Avg. monthly depreciation', fmtCur2(perMonth) + '/mo'],
+        ['Estimated value after Year 1', fmtCur(y1Val)]
+      ];
+      if (yrs >= 3) rows.push(['Estimated value after Year 3', fmtCur(y3Val)]);
+      rows.push(['Retained resale share', fmtNum(keptPct, 1) + '% of purchase price']);
+      return {
+        label: 'Projected resale value after ' + yrs + (yrs === 1 ? ' year' : ' years'),
+        big: fmtCur(cur),
+        status: {
+          text: 'Est. value lost: ' + fmtCur(lost) + ' · ~' + fmtCur2(perMonth) + '/mo',
+          tone: 'info'
+        },
+        segments: [
+          { name: 'Resale value kept', val: Math.max(0.01, cur) },
+          { name: 'Depreciation loss', val: Math.max(0, lost) }
+        ],
+        rows: rows,
+        note: 'Declining-balance model with ' + fmtNum(rate, 1) + '% annual drop' + (extra1 > 0 ? (' + ' + fmtNum(extra1, 1) + '% first-year drop.') : '.'),
+        guidance: {
+          title: 'Resale value planning note',
+          tone: 'info',
+          items: [
+            'Most new vehicles absorb their steepest drop during the first 1–3 years of ownership.',
+            'Set First-Year Extra Drop to 0% when modeling a used car purchase.'
+          ],
+          disclaimer: 'Projection only: Real resale prices vary widely with mileage, condition, trim, accident history, and local market demand and are not guaranteed.'
+        }
+      };
+    },
+
+    'calorie-burn': function () {
+      var met = Math.max(1, parseFloat(strVal('f-cb-act') || '6'));
+      var mins = Math.max(1, val('f-cb-min') || 30);
+      var wRaw = Math.max(20, val('f-cb-wgt') || 70);
+      var unit = strVal('f-cb-unit') || 'kg';
+      var kg = unit === 'lb' ? (wRaw * 0.45359237) : wRaw;
+      var kcal = (met * 3.5 * kg / 200) * mins;
+      var netKcal = Math.max(0, ((met - 1) * 3.5 * kg / 200) * mins);
+      var perMin = kcal / mins;
+      var fatGrams = (kcal / 7700) * 1000;
+      return {
+        label: 'Estimated total calories burned',
+        big: fmtNum(kcal, 0) + ' kcal',
+        status: {
+          text: fmtNum(perMin, 1) + ' kcal/min · Active net above rest: ' + fmtNum(netKcal, 0) + ' kcal',
+          tone: 'good'
+        },
+        segments: [
+          { name: 'Active exercise burn', val: Math.max(0.1, netKcal) },
+          { name: 'Resting baseline', val: Math.max(0.1, kcal - netKcal) }
+        ],
+        rows: [
+          ['Activity intensity (MET)', fmtNum(met, 1) + ' METs'],
+          ['Duration & body weight', fmtNum(mins, 0) + ' min · ' + fmtNum(wRaw, 1) + ' ' + unit],
+          ['Active net burn (excl. rest)', fmtNum(netKcal, 0) + ' kcal'],
+          ['Approx. energy equivalent', fmtNum(fatGrams, 0) + ' g body fat eq.']
+        ],
+        note: 'Calculated with the standard MET equation: (MET × 3.5 × weight_kg ÷ 200) × minutes.',
+        guidance: {
+          title: 'Workout estimate note',
+          tone: 'info',
+          items: [
+            'Total calories include your resting baseline; Active Net Burn shows the extra energy above sitting quietly.',
+            'Pair weekly workouts with our BMR/TDEE Calculator for sustainable nutrition planning.'
+          ],
+          disclaimer: 'Wellness estimate only — not medical advice. Real calorie burn varies ±15%–25% with pace, terrain, fitness efficiency, and heat and is not guaranteed.'
+        }
+      };
     }
   };
 
@@ -4880,6 +5205,7 @@
     initHeader();
     initCategoryAccordions();
     initHomeSearch();
+    initCookieNotice();
     initCalculator();
   }
 
